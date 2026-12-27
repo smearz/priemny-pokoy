@@ -1,0 +1,300 @@
+'use strict';
+(async function () {
+const $ = s => document.querySelector(s), main = $('#main'), modal = $('#modal');
+function warn(text) {
+  const b=document.createElement('button');
+  b.innerText=text+'  ×'; b.onclick=()=>b.remove(); $('#errors').append(b);
+}
+const data={}, backups=window.GAME_DATA||{}, failures=[];
+const names=['dialogue','balance','tools','patients'];
+const fetched=await Promise.all(names.map(async name=>{
+  try {
+    const response=await fetch('data/'+name+'.json',{cache:'no-store'});
+    if(!response.ok) throw Error(response.status);
+    return {value:await response.json()};
+  } catch(e) {return {error:e};}
+}));
+for(const [i,key] of names.entries()){
+  const {value,error}=fetched[i];
+  try {
+    if(error) throw error;
+    validate(key,value,backups[key],data); data[key]=value;
+  }catch(e){
+    try {
+      check(backups[key],key);
+      validate(key,backups[key],backups[key],data);
+      data[key]=backups[key];
+      if(!error||location.protocol!=='file:'||error instanceof SyntaxError) {
+        let field=e.message;
+        if(e instanceof SyntaxError)field=(e.message.match(/position (\d+)/)?.[1]||'')+' · '+(data.dialogue?.jsonError||'синтаксис JSON');
+        else if(error)field=key;
+        failures.push([key,field]);
+      }
+    }catch(bad){warn('Ошибка в data/'+key+'.js, поле '+bad.message+'. Проверьте копию данных и обновите страницу.');return;}
+  }
+}
+const {dialogue:D,patients:P,balance:B,tools:T}=data;
+for(const [key,f] of failures) warn(D.fileError+' data/'+key+'.json, '+D.field+' '+f+'. '+D.fallback);
+const storageKey='priem-1986.1', clean=()=>({best:{},completed:[],volume:B.volume,mute:false,music:true,pressure:{},seen:[],length:B.dayLength,days:0,guide:true});
+let save=clean(), warned=false;
+function storageFail(){if(!warned)warn(D.savedFail);warned=true;}
+try{
+  const prev=JSON.parse(localStorage.getItem(storageKey));
+  if(prev && ['seen','completed'].every(k=>Array.isArray(prev[k]))&&prev.best&&prev.pressure) Object.assign(save,prev);
+} catch {storageFail();}
+function store(){try{localStorage.setItem(storageKey,JSON.stringify(save));}catch{storageFail();}}
+let ctx,out,music;
+function mix(){
+  music?.set(save.music&&!save.mute&&save.volume>0&&!document.hidden,state,paused);
+}
+document.addEventListener('visibilitychange',mix);
+window.addEventListener('pagehide',()=>music?.set(false,state,false));
+window.addEventListener('pageshow',mix);
+const samples={}; // Assign a decoded AudioBuffer by sound id here to override synthesis.
+function volume(){if(out) out.gain.setTargetAtTime(save.mute?0:save.volume/100,ctx.currentTime,.018);mix();}
+function audioStart(){
+  if(ctx){
+    if(ctx.state==='suspended')ctx.resume();
+    return;
+  }
+  if(!window.AudioContext)return;
+  ctx=new AudioContext();out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination);music=window.createClinicMusic(ctx,out,B.music);volume();
+  for(const hz of [65,97.6]){
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.frequency.value=hz;gain.gain.value=.014;osc.connect(gain);gain.connect(out);osc.start();
+  }
+}
+function sound(id='click'){
+  if(!out||save.mute)return;
+  if(samples[id]){const source=ctx.createBufferSource();source.buffer=samples[id];source.connect(out);source.start();return;}
+  const [hz,length,level]=({monitor:[580,.115,.095],done:[435,.18,.18],snip:[360,.056,.21],clink:[820,.09,.13],rub:[136,.09,.14],electric:[245,.13,.11]})[id]||[300,.065,.16];
+  const a=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+  a.frequency.value=hz;if(id!=='monitor')a.frequency.exponentialRampToValueAtTime(hz*.65,t+length);
+  g.gain.value=0;g.gain.linearRampToValueAtTime(level,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+length);
+  a.connect(g);g.connect(out);a.start();a.stop(t+length+.01);
+}
+document.addEventListener('click',()=>{audioStart();sound();},true);
+const paths={music:'M9 17V6L20 3V14M9 10L20 7M9 17C9 13 2 15 2 19S9 21 9 17M20 14C20 10 13 12 13 16S20 18 20 14',sound:'M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 4Q27 12 19 20',mute:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15',list:'M3 5H5M3 12H5M3 19H5M9 5H22M9 12H22M9 19H22',next:'M2 12H21M13 4L21 12L13 20',back:'M22 12H3M11 4L3 12L11 20',pause:'M8 4V20M16 4V20',book:'M3 4H11L12 6L14 4H21V19H14L12 21L10 19H3ZM12 6V21',pen:'M4 16L16 4L20 8L8 20L3 21ZM13 7L17 11',cassette:'M2 5H22V19H2ZM6 19L8 15H16L18 19M7 9H17V11H7Z',clock:'M12 6V12L16 14M12 2A10 10 0 1 0 12.01 2'};
+const icon=id=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[id]+'"/></svg>';
+const btn=(a,t,c='',extra='')=>'<button data-act="'+a+'" class="'+c+'" '+extra+'>'+t+'</button>';
+const primary=(a,t)=>btn(a,t+icon('next'),'primary');
+const img=(name,c='')=>'<img draggable="false" class="'+c+'" src="assets/'+name+'.svg" alt="">';
+const num=n=>String(n).padStart(2,'0');
+let state='',life,session,run,paused=false,debug=false,zones=false,op,idleTimer,lastActive;
+const listen=(target,type,fn,opts={})=>target.addEventListener(type,fn,{...opts,signal:life.signal});
+function go(next){
+  if(life){screens[state].exit();life.abort();clearTimeout(idleTimer);main.replaceChildren();}
+  if(modal.open)modal.close();paused=false;
+  state=next;life=new AbortController();main.className=next;
+  mix();chrome();screens[next].enter();debugUI();window.scrollTo(0,0);
+}
+function chrome(){
+  const home=state==='menu', hard=state==='operation'&&session.pressure==='hard';
+  $('#top').innerHTML='<div class="brand"><i></i>'+D.clinic+'</div><div class="date">'+D.date+'</div><div class="audio">'+btn('music',icon('music')+'<span>'+D.music+'</span>','plain soundtrack','aria-pressed="'+save.music+'" aria-label="'+D.music+'" title="'+(save.music?D.musicOn:D.musicOff)+'"')+btn('mute',icon(save.mute?'mute':'sound'),'plain','title="'+(save.mute?D.soundOff:D.soundOn)+'"')+'<input type="range" min="0" max="100" value="'+save.volume+'" aria-label="'+D.volume+'"></div>'+
+    (home?'':(!hard&&state!=='epilogue'?btn('pause',icon('pause')+D.pause,'plain'):'')+btn('leave',D.menu,'outline compact'));
+  $('#foot').innerHTML=(home?btn('lesson',icon('book')+(save.completed.includes(1)?D.repeat:D.lesson),'plain'):progress())+btn('author',icon('pen')+D.author,'plain'+(debug?' on':''));
+}
+function progress(){
+  const pos=['interview','card','operation','epilogue'].indexOf(state);
+  return '<div class="route">'+(run.day?D.day+' '+(run.index+1)+' / '+run.ids.length:D.solo)+
+    (pos>=0?D.phases.map((t,i)=>'<span class="'+(pos===i?'now':'')+'">'+t+'</span>').join(''):'')+'</div>';
+}
+document.addEventListener('input',e=>{
+  if(e.target.matches('.audio input')){save.volume=+e.target.value;save.mute=false;volume();store();const b=$('#top [data-act=mute]');b.innerHTML=icon('sound');b.title=D.soundOn;}
+});
+function newRun(ids,day=false,guide=false){
+  run={ids,index:0,results:[],day,guide};newPatient();
+}
+function newPatient(){
+  const id=run.ids[run.index],p=P[id-1];
+  session={p,lesson:run.guide&&id===1,trust:100,asked:[],line:p.story,shown:[],proof:false,
+    tests:[],vouchers:p.vouchers,diagnosis:'',risk:false,pressure:save.pressure[id]||p.pressure,
+    errors:0,precision:100,handled:0,incidents:0,compLoss:0,time:0,step:0,pulse:B.firstPulse,branch:-1};
+  go(run.day?'corridor':'interview');
+}
+function score(){
+  const s=session,p=s.p,[dx,invest,saved]=B.diagnosticPoints;
+  const grades=[s.precision/100,Math.max(0,1-s.compLoss/B.weights[1]),
+    ((s.diagnosis===p.diagnosis?dx:0)+(s.risk?invest:0)+saved*(p.vouchers?s.vouchers/p.vouchers:1))/(dx+invest+saved),
+    s.trust/100,Math.max(0,1-Math.max(0,s.time-p.tools.length*B.secondsPerStep)*B.pressure[s.pressure][1]/100)];
+  const parts=grades.map((v,i)=>Math.round(v*B.weights[i])||0);
+  const total=parts.reduce((a,b)=>a+b,0);
+  return {parts,total,grade:B.grades.filter(n=>total>=n).length};
+}
+function rows(){
+  const sc=score();
+  return sc.parts.map((v,i)=>'<div class="row"><span>'+D.components[i]+'</span><b>'+v+' / '+B.weights[i]+'</b></div>').join('');
+}
+function pressure(allowNone=true){
+  return '<div class="label">'+D.pressure+'</div><div class="seg">'+Object.entries(D.pressures).filter(([v])=>allowNone||v!=="none"||session.pressure===v).map(([v,t])=>btn('pressure:'+v,t,session.pressure===v?'active':'')).join('')+'</div>';
+}
+function setPressure(v){
+  session.pressure=v;save.pressure[session.p.id]=v;store();chrome();debugUI();
+  if(state==='card')card();if(op)op.refresh();
+}
+function popupBox(body){
+  paused=state!=='operation'||session.pressure!=='hard';
+  mix();op?.cancel();modal.innerHTML=body;
+  if(!modal.open)modal.showModal();
+}
+function closeBox(){modal.close();paused=false;mix();lastActive=Date.now();}
+modal.oncancel=e=>{e.preventDefault();closeBox();};
+function pause(){
+  if(state==='operation'&&session.pressure==='hard')return;
+  popupBox('<h2>'+D.pause+'</h2><p>'+D.pauseLine+'</p><div class="actions">'+primary('close',D.resume)+btn('leave',D.menu,'outline')+'</div>');
+}
+function home(){
+  main.innerHTML='<div class="heroArt">'+img('clinic')+img('intern')+'</div><section class="intro"><h1>'+img('wordmark')+'<span>'+D.title+'</span></h1><p>'+D.intro+'</p><div class="actions">'+primary('day',D.start)+btn('list',icon('list')+D.list,'outline')+'</div><div class="dayOpts" title="'+D.dayHelp+'"><div class="seg">'+[3,4,5].map(n=>btn('length:'+n,n,save.length===n?'active':'')).join('')+'</div>'+D.size+'</div><label class="guide"><input type="checkbox" '+(save.guide?'checked':'')+' id="guide">'+D.lessonToggle+'</label></section>';
+  $('#guide').onchange=e=>{save.guide=e.target.checked;store();};
+}
+function menuList(){
+  main.innerHTML='<div class="titlebar"><h2>'+D.patients+'</h2>'+btn('back',icon('back')+D.back,'plain')+'</div><div class="roster">'+P.map(p=>btn('patient:'+p.id,img('person'+p.id)+'<div><small>№ '+num(p.id)+'</small><strong>'+p.name+'</strong><span>'+(save.best[p.id]?D.grades[save.best[p.id].grade]+' · '+save.best[p.id].total:D.unseen)+'</span></div>'+icon('next'),'entry')).join('')+'</div>';
+}
+function startDay(){
+  const pool=P.slice(1,-1).map(p=>p.id),take=save.length-2;
+  const mid=Array.from({length:take},(_,i)=>pool[(save.days*take+i)%pool.length]).sort((a,b)=>a-b);
+  newRun([1,...mid,P.length],true,save.guide);
+}
+function corridor(){
+  const i=run.index,last=i===run.ids.length-1,mid=i>=Math.floor(run.ids.length/2);
+  const [who,line]=!i?['tamara',D.first]:last?D.scenes[4]:D.scenes[(i-1+save.days)% (mid?4:2)];
+  const id={tamara:9,boss:10,inspector:8}[who];
+  main.innerHTML='<div class="scene"><div class="hall">'+img('corridor')+(mid&&!last&&who!=='inspector'?img('inspector','shadowMan'):'')+img('person'+id,'speaker')+'</div><section><div class="label">'+D.corridor+' · '+D.day+' '+(i+1)+' / '+run.ids.length+'</div><h2>'+D[who]+'</h2><blockquote>'+line+'</blockquote><div class="label">'+D.patients+' · № '+num(session.p.id)+'</div><h3>'+session.p.name+'</h3>'+primary('accept',D.accept)+'</section></div>';
+}
+function hint(text,who='tamara'){
+  return '<div class="note">'+(who==='tamara'?img('person9'):icon('cassette'))+'<div><strong>'+D[who]+'</strong>'+text+'</div></div>';
+}
+function idle(){
+  clearTimeout(idleTimer);
+  lastActive=Date.now();
+  function checkIdle(){
+    if(!paused&&Date.now()-lastActive>=B.hintSeconds*1000 && $('#idle')){
+      $('#idle').innerHTML=hint(session.p.professor,'prof');return;
+    }
+    idleTimer=setTimeout(checkIdle,1000);
+  }
+  idleTimer=setTimeout(checkIdle,B.hintSeconds*1000);
+}
+function interview(){
+  const s=session,p=s.p;
+  let right='';
+  if(s.proof) right='<div class="label">'+D.newTruth+'</div><blockquote>'+p.truth+'</blockquote>'+primary('card',D.next);
+  else if(s.evidence)right='<div class="label">'+D.evidenceTitle+'</div>'+p.evidence.map((c,i)=>btn('present:'+i,'<b>'+c.title+' <span>'+D.present+' →</span></b>'+c.text,'paperChoice',''+(s.shown.includes(i)?'disabled':''))).join('')+btn('ask',icon('back')+D.back,'plain');
+  else right=p.questions.map(([q],i)=>btn('question:'+i,q+icon('next'),'choice '+(s.asked.includes(i)?'asked':''))).join('')+'<div class="actions">'+btn('evidence',icon('book')+D.inspect,'primary')+(p.id===1?'':btn('card',D.noProof,'plain'))+'</div>';
+  main.innerHTML='<div class="conversation"><section class="portrait">'+img('person'+p.id)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech"><div class="label">№ '+num(p.id)+' / '+p.name+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+s.line+'</blockquote>')+right+
+    (s.proof?'':'<div id="idle">'+(s.lesson?hint(D.evidenceGuide):'')+'</div>'+btn('prof',icon('cassette')+D.cassette,'plain prof'))+'</section></div>';
+  idle();
+}
+function card(){
+  const s=session,p=s.p;
+  const tests=p.tests.map((t,i)=>btn('test:'+i,'<span>'+t.name+(t.cost===2?'<small>'+D.shortage+'</small>':'')+'</span><b>'+(s.tests.includes(i)?'✓':t.cost||D.free)+'</b>','choice test '+(s.tests.includes(i)?'checked':''),s.tests.includes(i)||s.vouchers<t.cost?'disabled':'')).join('');
+  const results=s.tests.map(i=>'<p><b>'+p.tests[i].name+'</b> '+p.tests[i].result+'</p>').join('');
+  const choice=p.hypotheses.map((t,i)=>btn('dx:'+i,t,'choice diagnosis '+(s.diagnosis===t?'checked':''))).join('');
+  main.innerHTML='<div class="titlebar"><div><div class="label">'+D.book+' № '+num(p.id)+' · '+D.age+' '+p.age+'</div><h2>'+p.fullName+'</h2></div>'+btn('prof',icon('cassette')+D.cassette,'plain prof')+'</div><div class="cardGrid"><section><div class="label">'+D.tests+'</div><h3>'+(p.vouchers?D.vouchers+' · '+s.vouchers:D.free)+'</h3>'+tests+'</section><section class="results"><div class="label">'+D.results+'</div><p>'+ (s.proof?p.truth:p.story)+'</p>'+(results||'<em>'+D.empty+'</em>')+(s.risk?'<div class="warning">'+D.risk+'<strong>'+riskText()+'</strong></div>':'')+'</section><section><div class="label">'+D.diagnose+'</div>'+choice+
+    (p.tools.includes('syringe')?'<p>'+D.prescription+' — <b>'+D.drugs[p.drug]+'</b></p>':'')+(p.id===8?pressure(false)+'<small>'+D.hardNote+'</small>':'')+btn('operate',D.operation+icon('next'),'primary',s.diagnosis&&(!s.lesson||s.tests.length)?'':'disabled')+'</section></div><div id="idle">'+(s.lesson?hint(D.cardGuide):p.id===2?hint(D.voucherGuide):!s.tests.length?hint(D.diagnosticsGuide):'')+'</div>';
+  idle();
+}
+function riskText(){return [...new Set(session.p.complications.map(c=>D.riskSigns[c.type]))].join(' · ');}
+function epilogue(){
+  const s=session,p=s.p,sc=score();
+  if(p.pretty&&s.branch<0){
+    main.innerHTML='<div class="conversation"><div class="portrait">'+img('person8')+'</div><section class="speech"><div class="label">'+D.phases[3]+'</div><h2>'+D.treat+'</h2><blockquote>'+D.finalNote+'</blockquote>'+D.choices.map((t,i)=>btn('branch:'+i,t+icon('next'),'choice')).join('')+'</section></div>';return;
+  }
+  if(!s.logged){
+    run.results.push({id:p.id,...sc});s.logged=true;
+    if(!save.best[p.id]||save.best[p.id].total<sc.total)save.best[p.id]=sc;
+    if(!save.completed.includes(p.id))save.completed.push(p.id);
+    store();
+  }
+  main.innerHTML='<div class="wrapup"><div><div class="label">'+D.phases[3]+' · '+p.fullName+'</div><h2>'+p.name+'</h2><blockquote>'+(s.branch===1?p.pretty:p.epilogues)[sc.grade]+'</blockquote>'+(s.lesson?hint(D.tutorialDone):'')+'<div class="actions">'+primary('next',run.day?(run.index===run.ids.length-1?D.finish:D.after):D.menu)+(!run.day?btn('retry',D.retry,'outline'):'')+'</div></div><section class="report"><div class="stamp">'+D.grades[sc.grade]+'</div><h2>'+sc.total+' / 100</h2>'+rows()+'<p>'+(s.diagnosis===p.diagnosis?D.correct:D.incorrect)+' '+p.diagnosis+'.</p><small>'+D.stampTime+' '+Math.floor(s.time/60)+' '+D.minutes+' '+Math.floor(s.time%60)+' '+D.seconds+'</small></section></div>';
+}
+function summary(){
+  const avg=Math.round(run.results.reduce((n,r)=>n+r.total,0)/run.ids.length);
+  save.days++;store();
+  main.innerHTML='<div class="summary report"><div class="label">'+D.total+'</div><h2>'+D.mean+' · '+avg+'</h2>'+run.results.map(r=>'<div class="row">'+P[r.id-1].name+'<b>'+(r.skipped?D.failed:D.grades[r.grade]+' · '+r.total)+'</b></div>').join('')+(avg>=B.commendation?'<div class="stamp">'+D.thanks+'</div>':'')+primary('home',D.menu)+'</div>';
+}
+function next(){
+  if(!run.day)return go('menu');
+  if(run.index+1<run.ids.length){run.index++;newPatient();}
+  else go('summary');
+}
+function debugStats(){
+  if(!debug||!$('#stats'))return;
+  const s=session;
+  $('#stats').innerHTML=rows()+'<p>'+D.stats+' '+score().total+' · '+D.mistakes+' '+s.errors+' · '+D.incidents+' '+s.handled+'/'+s.incidents+' · '+Math.floor(s.time)+' '+D.seconds+'</p>'+(op?op.stats():'');
+}
+function debugUI(){
+  const active=!['menu','summary'].includes(state);
+  $('#debug').hidden=!debug;
+  $('#debug').innerHTML=debug?'<div class="titlebar"><b>'+D.author+'</b>'+btn('author','×','plain')+'</div>'+(active?pressure()+'<div id="stats"></div><div class="actions">'+btn('step',D.skipStep,'outline compact')+btn('skip',D.skipCase,'outline compact')+'</div>'+(op?btn('zones',(zones?'✓ ':'')+D.zones,'plain'):''):'')+btn('reset',D.reset,'plain danger'):'';
+  debugStats();
+}
+const screens={
+  menu:{enter(){session=null;run=null;home();},exit(){}},
+  corridor:{enter:corridor,exit(){}},
+  interview:{enter:interview,exit(){}},
+  card:{enter:card,exit(){}},
+  operation:{enter(){op=window.startOperation({main,$,session,D,B,T,btn,img,icon,listen,sound,store,save,riskText,paused:()=>paused,zones:()=>zones,stats:debugStats,finish:()=>go('epilogue')});},exit(){op.destroy();op=null;}},
+  epilogue:{enter:epilogue,exit(){}},
+  summary:{enter:summary,exit(){}}
+};
+document.addEventListener('keydown',e=>{
+  if(e.key==='F2'){e.preventDefault();if(!modal.open)act('author');}
+  if(e.key==='Escape'&&!modal.open){e.preventDefault();if(op)op.cancel();else if(state==='menu')home();else if(!['summary','epilogue'].includes(state))pause();}
+});
+document.addEventListener('click',e=>{
+  const target=e.target.closest('button[data-act]');
+  if(target&&!target.disabled){act(target.dataset.act);debugStats();}
+});
+function act(action){
+  const [key,v]=action.split(':'),i=+v,s=session,p=s?.p;
+  lastActive=Date.now();
+  switch(key){
+    case 'music':save.music=!save.music;mix();store();chrome();break;
+    case 'mute':if(save.volume===0){save.volume=B.volume;save.mute=false;}else save.mute=!save.mute;volume();store();chrome();break;
+    case 'lesson':newRun([1],false,true);break;
+    case 'day':startDay();break;
+    case 'length':save.length=i;store();home();break;
+    case 'list':menuList();break;
+    case 'back':home();break;
+    case 'patient':newRun([i],false,save.guide);break;
+    case 'retry':newRun([p.id],false,s.lesson);break;
+    case 'pause':pause();break;
+    case 'close':closeBox();break;
+    case 'home':go('menu');break;
+    case 'leave':
+      if(['summary','epilogue'].includes(state)&&(!p?.pretty||s.branch>=0))go('menu');
+      else popupBox('<h2>'+D.exit+'</h2><p>'+D.lose+'</p><div class="actions">'+btn('close',D.resume,'primary')+btn('home',D.menu,'outline')+'</div>');break;
+    case 'accept':go('interview');break;
+    case 'question':
+      if(!s.asked.includes(i)){s.asked.push(i);s.trust=Math.min(100,s.trust+B.bonusTrust);}
+      s.line=p.questions[i][1];interview();break;
+    case 'evidence':s.evidence=true;interview();break;
+    case 'ask':s.evidence=false;s.line=p.story;interview();break;
+    case 'present':
+      s.shown.push(i);
+      if(p.evidence[i].contradiction)s.proof=true;
+      else {s.trust=Math.max(0,s.trust-B.trustLoss);s.line=p.wrong;}
+      interview();break;
+    case 'prof':$('#idle').innerHTML=hint(p.professor,'prof');$('#idle').scrollIntoView({block:'nearest'});break;
+    case 'card':go('card');break;
+    case 'test':s.tests.push(i);s.vouchers-=p.tests[i].cost;s.risk||=p.tests[i].useful;card();break;
+    case 'dx':s.diagnosis=p.hypotheses[i];card();break;
+    case 'pressure':setPressure(v);break;
+    case 'operate':go('operation');break;
+    case 'branch':s.branch=i;epilogue();break;
+    case 'next':next();break;
+    case 'author':debug=!debug;if(!debug)zones=false;op?.cancel();chrome();debugUI();op?.refresh();break;
+    case 'zones':zones=!zones;op.refresh();debugUI();break;
+    case 'reset':popupBox('<h3>'+D.confirm+'</h3><p>'+D.resetMore+'</p><div class="actions">'+btn('erase',D.yes,'primary')+btn('close',D.no,'outline')+'</div>');break;
+    case 'erase':save=clean();store();volume();go('menu');break;
+    case 'skip':if(!s.logged)run.results.push({id:p.id,total:0,skipped:true});next();break;
+    case 'step':
+      if(op)op.skip();
+      else if(state==='epilogue'){if(!s.logged){s.branch=0;epilogue();}else next();}
+      else go(({corridor:'interview',interview:'card',card:'operation'})[state]);break;
+    default:op?.action(key,v);
+  }
+}
+go('menu');
+})();

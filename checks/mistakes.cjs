@@ -1,0 +1,77 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('node:url');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
+ try{
+  const page=await browser.newPage({viewport:{width:1360,height:800}});
+  const errors=[];page.on('pageerror',err=>errors.push(err.stack));page.setDefaultTimeout(3500);
+  await page.addInitScript(()=>{Math.random=()=>.51;});
+  await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+  const click=a=>page.locator('[data-act="'+a+'"]').first().click();
+  const wait=ms=>page.waitForTimeout(ms);
+  const choose=async name=>{
+   for(let j=0;j<28;j++){
+    const current=await page.locator('#instruments .expected, #instruments .selected').getAttribute('data-act');
+    if(current==='tool:'+name&&!await page.locator('.incident').count())return click(current);
+    await click('step');
+   }
+   throw Error(name);
+  };
+  const rect=async()=>await page.locator('#board').boundingBox();
+  let b;
+  const move=(x,y)=>page.mouse.move(b.x+x*b.width/760,b.y+y*b.height/490);
+  const down=async(x,y)=>{await move(x,y);await page.mouse.down();};
+  const up=()=>page.mouse.up();
+  const mistakes=async()=>Number((await page.locator('#stats').innerText()).match(/Ошибки (\d+)/)[1]);
+  const start=async id=>{
+   await click('list');await click('patient:'+id);
+   if(!await page.locator('#debug').isVisible())await click('author');
+   await click('step');await click('step');
+  };
+  const bad=async (tool,gesture)=>{
+   await choose(tool);b=await rect();
+   const n=await mistakes();
+   await gesture();await up();await wait(150);
+   assert((await mistakes())>n,tool+' penalty');
+   console.log('PASS',tool);
+  };
+  await start(8);
+  await bad('scissors',async()=>{await down(160,235);await move(190,340);});
+  await bad('pressure_pad',()=>down(340,235));
+  await bad('tourniquet',async()=>{await down(603,406);await move(145,231);await wait(3070);});
+  await bad('syringe',()=>click('vial:0'));
+  await bad('gauze_wipe',()=>down(86,110));
+  b=await rect();await down(244,235);await move(298,235);await up();await wait(100);
+  assert.match(await page.locator('#reading').innerText(),/[1-9]\d?%/);
+  console.log('PASS partial wipe retained');
+  await bad('applicator',async()=>{await down(340,235);await move(520,235);});
+  await bad('scalpel',async()=>{await down(213,235);await wait(680);});
+  await bad('tweezers',async()=>{await down(340,235);await move(509,235);});
+  await page.locator('.incident').waitFor();
+  await click('tool:pressure_pad');b=await rect();await down(340,235);await wait(2330);await up();await wait(950);
+  assert.equal(await page.locator('#instruments .selected').getAttribute('data-act'),'tool:tweezers');
+  await click('step');
+  await bad('electrocautery',async()=>{await down(424,235);await move(413,264);await wait(1590);});
+  await page.locator('.incident').waitFor();
+  await click('tool:applicator');b=await rect();
+  await down(254,196);for(const [x,y] of [[426,196],[426,235],[254,235],[254,274],[426,274]])await move(x,y);
+  await up();await wait(2400);
+  assert.equal(await page.locator('#instruments .selected').getAttribute('data-act'),'tool:electrocautery');
+  assert.match(await page.locator('#reading').innerText(),/ 0%/);
+  const x=+await page.locator('#scene circle').first().getAttribute('cx');
+  assert(x<424&&x>390,'Contour position restored');
+  await click('step');
+  await bad('needle_holder',()=>down(429,282));
+  await bad('dressing_pad',async()=>{await down(603,406);await move(340,235);});
+  await bad('medical_tape',async()=>{await down(246,147);await move(316,177);});
+  await bad('splint',async()=>{await down(603,406);await move(340,318);});
+  await bad('bandage',async()=>{await down(535,235);await move(390,235);});
+  await click('step');
+  await page.locator('[data-act="branch:0"]').waitFor();await click('branch:0');
+  await page.locator('.report').waitFor();
+  assert.deepEqual(errors,[]);
+  console.log('PASS recovery, low score, finale');
+ }finally{await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

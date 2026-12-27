@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="2" cy="2" r="1.25" fill="#172c29"/></pattern></defs>
+<path fill="#d89a42" stroke="#172c29" stroke-width="3" d="M10 28L17 33V10H24V22L27 5H34V22L39 11H44V36L37 51H19Z"/>
+
+</svg>

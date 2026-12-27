@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500">
+<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="2" cy="2" r="1.25" fill="#172c29"/></pattern></defs>
+<path fill="#f4e3bf" stroke="#172c29" stroke-width="0" d="M0 0H840V500H0Z"/>
+<path fill="#c09555" stroke="#172c29" stroke-width="0" d="M0 0L490 148H640L840 0ZM0 500L490 315H640L840 500Z"/>
+<path fill="#39786c" stroke="#172c29" stroke-width="0" d="M0 200L490 230H640L840 200V500L640 315H490L0 500Z"/>
+<path fill="none" stroke="#172c29" stroke-width="8" d="M0 200L490 230H640L840 200M0 500L490 315H640L840 500"/>
+<path fill="#172c29" stroke="#172c29" stroke-width="0" d="M15 31l179 46V418L15 494Z"/>
+<path fill="#bc8e52" stroke="#172c29" stroke-width="0" d="M24 46l161 42V413L24 483Z"/>
+<circle cx="170" cy="290" r="7" fill="#172c29" stroke="#172c29" stroke-width="0"/><path fill="#172c29" stroke="#172c29" stroke-width="0" d="M299 113l91 25V349L299 386Z"/>
+<path fill="#bc8e52" stroke="#172c29" stroke-width="0" d="M308 128l73 21V344L308 375Z"/>
+<circle cx="366" cy="277" r="7" fill="#172c29" stroke="#172c29" stroke-width="0"/><path fill="#172c29" stroke="#172c29" stroke-width="0" d="M426 159l42 12V324L426 338Z"/>
+<path fill="#bc8e52" stroke="#172c29" stroke-width="0" d="M435 174l24 8V319L435 327Z"/>
+<circle cx="444" cy="276" r="7" fill="#172c29" stroke="#172c29" stroke-width="0"/><path fill="#172c29" stroke="#172c29" stroke-width="0" d="M689 129l75 -40V421L689 349Z"/>
+<path fill="#bc8e52" stroke="#172c29" stroke-width="0" d="M698 144l57 -44V416L698 338Z"/>
+<circle cx="740" cy="267" r="7" fill="#172c29" stroke="#172c29" stroke-width="0"/><path fill="#ffefd2" stroke="#172c29" stroke-width="5" d="M502 163H627V293H502Z"/>
+<path fill="none" stroke="#172c29" stroke-width="4" d="M565 163V293M502 201H628M91 500L509 316M427 500L556 316M736 500L605 316M214 420H751M358 365H699"/>
+<path fill="#ffefd2" stroke="#172c29" stroke-width="3" d="M40 488H223V500H40ZM229 33H572L578 57H327ZM418 88H592V101H456Z"/>
+
+</svg>
