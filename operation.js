@@ -1,6 +1,5 @@
 'use strict';
 window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,store,save,riskText,visitHeader,paused,zones,stats,finish,converse,passage}){
-  const fx=window.clinicFX;
   const p=s.p,C=[340,235],tray=[603,406],tableTools=p.tools.slice();
   const exam=p.finalExam,late=B.endOfWeek,notes=D.closingExam;
   const finalWrap=!!exam||p.id===14;
@@ -97,11 +96,9 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   let id,t,tol,z,down=null,active=false,event=null,interrupted=null,help=false;
   let message='',messageUntil=0,advance=null,frame,closed=false,previous=performance.now(),used=0,beep=0,monitor=-1,statAt=0,flash=0;
   let performed=[],fixed=[],dirty=false,monitorDrop=false;
-  main.innerHTML='<div class="opHead"><div><span class="label">'+(p.beats?(p.inpatient?D.hospitalStage:D.clinicRoom):D.phases[2])+' / № '+String(p.id).padStart(2,'0')+'</span><h2>'+p.name+'</h2></div><div class="opStage"></div><div id="tip"></div><div class="vital">'+fx.monitor+'<span>'+D.pulse+'<b id="bpm"></b></span></div></div>'+
+  main.innerHTML='<div class="opHead"><div><span class="label">'+(p.beats?(p.inpatient?D.hospitalStage:D.clinicRoom):D.phases[2])+' / № '+String(p.id).padStart(2,'0')+'</span><h2>'+p.name+'</h2></div><div class="opStage"></div><div id="tip"></div><div class="vital"><svg viewBox="0 0 124 40"><path d="M0 22H22L28 18L36 24L41 22H49L55 33L61 4L66 34L73 22H85L94 16L100 22H124"/></svg><span>'+D.pulse+'<b id="bpm"></b></span></div></div>'+
     '<div class="desk"><nav id="instruments"></nav><div class="field"><div class="workArea"><svg id="board" viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg"><g id="base"></g><g id="overlay"><g id="scene"></g><g id="zones"></g><g id="marks"></g></g></svg></div><div id="meter" title="'+D.disclaimer+'"><div id="reading"></div><div class="track"><div id="safe"></div><i id="bar"></i></div></div></div><aside class="orders"><div id="task"></div><div id="options"></div><div id="extra"></div><div class="smallButtons">'+btn('help',D.help,'plain')+btn('cancel',D.cancel,'plain')+'</div></aside></div><div class="opBottom"><div id="toast" role="status"></div><div id="risk"></div><small>'+D.instrumentNote+'</small></div>';
   const board=$('#board'), bar=$('#bar'),read=$('#reading'),safe=$('#safe'),toast=$('#toast');
-  board.insertAdjacentHTML('beforebegin','<div class="headrest">'+figures.table(p.id)+'</div>');
-  const patientView=main.querySelector('.headrest');
   const stains=p.id===13?[[279,217],[318,246],[373,249]]:[[243,232],[294,218],[339,244],[389,227],[440,243]];
   let blood=stains;
   const coating=(p.id===10?[-2,-1,1,2]:[-2,-1,0,1,2]).flatMap(j=>[-1,0,1].map(i=>[340+j*43,235+i*39]));
@@ -291,46 +288,10 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(is('applicator')&&z.dose<=0)content=btn('refill',D.refill,'primary');
     $('#options').innerHTML=content;
   }
-  let pointer=null,ring,pen;
-  let movingInk=[],nextInk=0,pulses=[];
-  function collectMotion(){
-    movingInk=board.querySelectorAll('.seep,.sheen,.swelling,.nodePulse,.rim,.warmEdge');
-    pulses=board.querySelectorAll('.beat,.stream');
-    nextInk=0;
-  }
-  // Attribute transforms avoid compositing the whole SVG at a different pixel origin.
-  function breathe(){
-    if(s.time<nextInk)return;
-    nextInk=s.time+.032;
-    const wave=reduced.matches?0:(1-Math.cos(s.time*1.22))*.5;
-    for(const el of movingInk){
-      const name=el.getAttribute('class');
-      if(name==='seep')el.setAttribute('transform','scale(1 '+(1+.15*wave)+')');
-      else if(name==='swelling'||name==='nodePulse')el.setAttribute('transform','scale('+(1+.035*wave)+')');
-      else el.setAttribute('opacity',1-wave*.32);
-    }
-  }
-  const marks=$('#marks'),vital=$('.vital'),scope=vital.querySelector('.trace');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  function handState(){
-    if(!pen)return;
-    const mode=z.lock?'cooldown':is('applicator')&&z.dose<=0?'empty':down?'holding':
-      flash&&message&&s.time<messageUntil?'forbidden':'active';
-    if(pen.dataset.mode!==mode)pen.dataset.mode=mode;
-    if(down&&is('scissors'))pen.style.setProperty('--swing',(.5-.5*Math.cos(z.index*.53)).toFixed(2));
-    if(is('electrocautery'))pen.style.setProperty('--warm',clamp(z.hot/B.heatLimit).toFixed(2));
-  }
-  function showPointer(pt){
-    const ratio=760/box.width;
-    marks.setAttribute('transform',move(pt)+' scale('+ratio+')');
-    if(marks.getAttribute('visibility')!=='visible')marks.setAttribute('visibility','visible');
-  }
+  let pointer=null,ring;
   function cursor(){
     pointer=null;
-    marks.innerHTML=active?'<circle cx="23" cy="-23" r="20" fill="var(--paper)" fill-opacity=".54" stroke="var(--ink)" stroke-width="1"/>'+fx.sprite(toolIcon(id))+
-      '<circle id="arc" cx="23" cy="-23" r="20" fill="none" stroke="'+dim+'" stroke-width="3" pathLength="100" stroke-dasharray="0 100"/>':'';
-    pen=marks.querySelector('.handTool');
-    handState();
+    $('#marks').innerHTML=active?circles(28,-29,21,cream,dim,2)+image('tools/'+toolIcon(id),28,-29,32,32)+'<circle id="arc" cx="28" cy="-29" r="21" fill="none" stroke="'+dim+'" stroke-width="5" pathLength="100" stroke-dasharray="0 100"/>':'';
     ring=$('#arc');
     $('#marks').setAttribute('visibility','hidden');
     board.classList.toggle('using',active);
@@ -346,10 +307,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       bar.dataset.color=color;
     }
     const dash=n+' 100';
-    if(ring&&ring.getAttribute('stroke-dasharray')!==dash){
-      ring.setAttribute('stroke-dasharray',dash);
-      pen.style.setProperty('--fraction',String(n/100));
-    }
+    if(ring&&ring.getAttribute('stroke-dasharray')!==dash)ring.setAttribute('stroke-dasharray',dash);
     const tag=range?range.join(','):'';
     if(safe.dataset.range!==tag){
       safe.dataset.range=tag;safe.hidden=!range;
@@ -400,21 +358,16 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     down.pos=down.last.map((v,i)=>v-offset[i]);
   }
   function base(){
-    patientView.firstElementChild.classList.toggle('openedCoat',has('scissors'));
-    figures.react(patientView,event?'pain':'neutral',event?.type==='drop'||s.pulse>B.riskPulse);
-    patientView.classList.toggle('flinch',event?.type==='move');
-    board.dataset.stage=id;
     let body='<g id="background">'+image('drape')+'</g><g id="body">'+image(p.id===10?'arm':p.body)+'</g><g id="wound-and-organ">';
     if(p.id===10&&!has('dressing_pad')){
       for(const [x,y] of [[275,236],[404,234]]){
         if(x>340&&(!uncovered&&!s.proof&&!effects.has('cover')))continue;
         body+='<ellipse cx="'+x+'" cy="'+y+'" rx="46" ry="57" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="4"/>';
-        body+=circles(x-6,y-23,20,'var(--skin)')+circles(x+16,y+18,18,'var(--skin)')+circles(x-15,y+20,10,'var(--skin)')+fx.shine(x-9,y-25);
+        body+=circles(x-6,y-23,20,'var(--skin)')+circles(x+16,y+18,18,'var(--skin)')+circles(x-15,y+20,10,'var(--skin)');
       }
     }
     const cut=(!p.pivot&&p.body!=='stomach'&&!p.followUp&&!p.sector)||!!p.woundCare||has('scalpel');
-    body+=fx.tissue({p,has,id,later:later(),event:event?.type,cut});
-    if(cut && p.body!=='burn'&&!has('dressing_pad'))body+='<g id="incision">'+image('wound')+'</g>';
+    if(cut && p.body!=='burn'&&!has('dressing_pad'))body+=image('wound');
     if(has('tourniquet')&&!has('dressing_pad'))body+=image('tourniquet',145,231,54,208);
     if((has('needle_holder')||event?.seam)&&!has('dressing_pad'))body+=fixed.join('');
     if(exam&&is('needle_holder')&&(hand||s.seam==='nurse'))body+=circles(218,248,20,green,dim)+text(218,253,'Т',cream);
@@ -465,18 +418,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       body+=rect(454,336,298,145,'var(--work)',dim)+rect(465,347,276,123,'var(--wash)','var(--accent-green)');
       if(is('tweezers'))body+=text(603,413,D.tray,dim,'lg');
     }
-    if(!p.woundCare&&(is('electrocautery')||savedArc&&is('gauze_wipe')))body+=fx.lump(...C);
     $('#base').innerHTML=body+'</g>';
-    closeEdges();
-  }
-  function closeEdges(){
-    const wound=$('#incision');
-    if(wound&&fixed.length){
-      const pairs=p.stitches??(p.beats?(p.id===9||p.id===14?2:3):T.needle_holder.pairs+(p.difficulty>=B.extraStitch?1:0));
-      const scale=1-.86*clamp(Math.floor(fixed.length/2)/pairs);
-      wound.style.setProperty('--ridge','1');
-      wound.setAttribute('transform','translate(0 235) scale(1 '+scale+') translate(0 -235)');
-    }
   }
   function targets(){
     let a='',bounds='',tip='';
@@ -488,12 +430,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       if((p.id===4&&is('scalpel')&&!returning)||(p.sector&&is('electrocautery')&&returning!=='arc')||(p.pivot&&is('bandage')&&!returning))
         a+=circles(...last,24,'none',gold,5)+circles(...last,30,'none',dim,3);
       if(is('bandage'))a+=path(pts.slice(0,z.index+1),cream,25)+path(pts.slice(0,z.index+1),'var(--paper-shade)',2);
-      else{
-        const done=pts.slice(0,z.index+1);
-        if(is('scalpel','scissors'))a+=path(done,is('scalpel')?'var(--mark)':dim,14);
-        a+=path(done,is('scalpel')?red:green,11);
-        if(is('scalpel','scissors'))a+=path(done,is('scalpel')?dim:cream,2);
-      }
+      else a+=path(pts.slice(0,z.index+1),is('scalpel')?red:green,11);
       const rest=pts.slice(z.index);
       a+=path(rest,dim,8)+path(rest,cream,4,'11 9')+rect(last[0]-10,last[1]-10,20,20,cream,dim);
       if(is('electrocautery','bandage')&&rest.length>9){
@@ -513,8 +450,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(is('gauze_wipe')){
       blood.forEach(([u,v],j)=>{
         const r=(1-z.wipes[j])*34;
-        if(r>0)a+='<g opacity="'+Math.min(1,r/15)+'">'+circles(u,v,r,red,cream,Math.min(2,r*.18))+circles(u-r*.25,v-r*.22,r*.27,'var(--skin)')+circles(u+r*.6,v+r*.86,r*.36,red)+
-          (j%2===0?'<g transform="translate('+u+' '+v+') scale('+r/34+')">'+fx.pool(17,21)+'</g>':'')+'</g>';
+        if(r>0)a+=circles(u,v,r,red,cream,Math.min(2,r*.18))+circles(u-r*.25,v-r*.22,r*.27,'var(--skin)')+circles(u+r*.6,v+r*.86,r*.36,red);
         bounds+=zone([u,v]);
       });
       tip=t.gesture;
@@ -523,15 +459,13 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       if(heatMap())a+=rect(190,138,300,194,cream,dim);
       a+='<ellipse cx="340" cy="235" rx="'+t.radiusX+'" ry="'+t.radiusY+'" fill="var(--zone)" stroke="'+dim+'" stroke-width="5"/>';
       coating.forEach((pt,j)=>{
-        a+=z.spots.includes(j)?circles(...pt,22,'var(--wash)')+circles(...pt,6,green)+(heatMap()?'':fx.gel(...pt)):marker(pt,'',9);
+        a+=z.spots.includes(j)?circles(...pt,22,'var(--wash)')+circles(...pt,6,green):marker(pt,'',9);
         bounds+=zone(pt);
       });
       tip=heatMap()?D.heatMap:z.dose<=0?D.depleted:p.id===5?D.focus:D.gel;
     }
     if(is('needle_holder')){
-      closeEdges();
       a+=fixed.join('');
-      if(down&&z.lastMark&&z.index%2)a+=path([z.lastMark,[(z.lastMark[0]+down.pos[0])/2+10,(z.lastMark[1]+down.pos[1])/2],down.pos],dim,3);
       z.pts.forEach((pt,j)=>{
         if(j>=z.index)a+=marker(pt,j+1,17,j===z.index?gold:cream);
         bounds+=zone(pt);
@@ -546,8 +480,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       if(effects.has('xray'))a+=circles(...z.origin,t.extract,'none',green,2);
       const size=p.object==='roll'?62:80;
       const center=p.id===4?[z.pos[0]-25,z.pos[1]-29]:z.pos;
-      // Only the ink lags. The capture ring and wire coordinates remain exact.
-      a+=down?'<g class="picked" style="translate:'+center[0]+'px '+center[1]+'px">'+image(p.object,0,0,size,size)+'</g>':image(p.object,...center,size,size);
+      a+=image(p.object,...center,size,size);
       if(p.object==='roll'&&rolls.includes(upper)&&z.origin!==upper&&!down)a+=image('roll',...upper,62,62);
       const exposed=p.id!==9||s.proof||effects.has('xray')||help||!!down;
       if(exposed){
@@ -580,7 +513,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     }
     if(is('syringe','support','pressure_pad')){
       const pt=loc[id];
-      if(is('pressure_pad'))a+=circles(...pt,38,red)+circles(pt[0]+22,pt[1]-17,19,'var(--accent-red)')+fx.jet(pt[0]+17,pt[1]-11);
+      if(is('pressure_pad'))a+=circles(...pt,38,red)+circles(pt[0]+22,pt[1]-17,19,'var(--accent-red)');
       a+=spot(pt);
       if(down)a+=circles(...pt,31,'none',green,6);
       if(is('pressure_pad')&&!down)a+='<circle class="beat" cx="'+pt[0]+'" cy="'+pt[1]+'" r="36" fill="none" stroke="'+cream+'" stroke-width="4"/>';
@@ -590,14 +523,8 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(advance)tip=D.done;
     const lineTip=!choose()&&(help||!active||event||advance)?tip:'';
     if($('#tip').textContent!==lineTip)$('#tip').textContent=lineTip;
-    if(advance&&is('dressing_pad','tourniquet','splint')){
-      a='<g class="laid">'+image(id,...loc[id],...dimensions[id])+'</g>';
-    }
-    const scene=$('#scene');
-    fx.paint(scene,a);
-    collectMotion();
-    const mask=zones()?bounds:'';
-    fx.paint($('#zones'),mask);
+    $('#scene').innerHTML=a;
+    $('#zones').innerHTML=zones()?bounds:'';
     dirty=false;
   }
   function refresh(){layout();base();targets();feedback();updateToast();}
@@ -677,9 +604,8 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       else if(!assisted&&!event.missed&&s.time-event.start>B.lateSeconds)s.compLoss+=B.lateLoss;
     }
     s.pulse=Math.max(B.firstPulse,s.pulse-B.settle);
-    figures.react(patientView,'relieved');
     sound('done');advance=s.time+B.delay/1000;notify(event?(assisted?D.relief:D.recovered):rushedNow?D.rushed:D.done);dirty=true;
-    pointer=null;pen=ring=null;board.classList.remove('using');marks.replaceChildren();stats();
+    pointer=null;board.classList.remove('using');$('#marks').replaceChildren();stats();
   }
   function advanceStep(){
     advance=null;message='';down=null;
@@ -935,7 +861,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       }else{
         if(h<t.min||h>t.max)return fail(h<t.min?D.early:is('tourniquet')?D.tightHarm:D.late);
         if(is('needle_holder')){
-          fixed.push((z.index%2?path([z.lastMark,pt],dim,5)+fx.stitch(...pt):'')+circles(...pt,5,dim));
+          fixed.push((z.index%2?path([z.lastMark,pt],dim,5):'')+circles(...pt,5,dim));
           z.lastMark=pt;
           z.index++;
           if(exam&&z.index===2&&!s.seam){
@@ -989,15 +915,8 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       s.pulse=Math.min(B.pulseLimit,s.pulse+B.pressure[s.pressure][0]*dt*(p.unstable?B.unstableFactor:1));
       if(s.time-beep>=B.monitorSeconds*B.firstPulse/s.pulse){beep=s.time;sound('monitor');}
       const drop=event?.type==='drop';
-      const phase=(s.time-beep)*s.pulse/(B.monitorSeconds*B.firstPulse);
-      const beat=reduced.matches?'1':(.6+.4*Math.pow(Math.cos(Math.PI*phase),6)).toFixed(2);
-      if(scope.style.opacity!==beat){
-        scope.style.opacity=beat;
-        for(const pulse of pulses)pulse.style.opacity=beat;
-      }
       if(Math.round(s.pulse)!==monitor||drop!==monitorDrop){
         monitorDrop=drop;
-        if(!advance)figures.react(patientView,event?'pain':'neutral',drop||s.pulse>B.riskPulse);
         monitor=Math.round(s.pulse);$('#bpm').textContent=monitor;
         $('.vital').classList.toggle('high',monitor>B.riskPulse||drop);
         $('.vital').title=drop?D.vitalDrop:monitor>B.riskPulse&&monitor<B.pulseLimit?D.pressureAlert:monitor+' '+D.rate;
@@ -1005,14 +924,17 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       tick(dt,now/1000);
       if(closed)return;
       if(s.time-statAt>.5){statAt=s.time;stats();}
-      if(pointer&&box){showPointer(pointer);pointer=null;}
-      handState();
+      if(pointer){
+        const cursor=$('#marks');
+        cursor.setAttribute('transform',move(pointer));
+        if(cursor.getAttribute('visibility')!=='visible')cursor.setAttribute('visibility','visible');
+        pointer=null;
+      }
       if(dirty)targets();
-      breathe();
       if(down||is('electrocautery')||advance||feedbackNeeded){feedback();feedbackNeeded=false;}
       updateToast();
     }
-    if(!paused())frame=requestAnimationFrame(draw);
+    frame=requestAnimationFrame(draw);
   }
   let box,feedbackNeeded=true;
   function point(e){return [(e.clientX-box.left)*760/box.width,(e.clientY-box.top)*490/box.height];}
@@ -1023,8 +945,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     e.preventDefault();
     if(e.button!==0){cancel();return;}
     box=board.getBoundingClientRect();
-    if(active&&!advance&&!paused())showPointer(point(e));
-    gestureStart(point(e),now());feedbackNeeded=true;handState();
+    gestureStart(point(e),now());feedbackNeeded=true;
   });
   listen(window,'mousemove',e=>{
     if(active && !advance && !paused() && e.target===board){
@@ -1035,8 +956,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     gestureMove(point(e),now());feedbackNeeded=true;
   });
   listen(window,'mouseup',e=>{
-    if(e.button===0&&down){gestureEnd(point(e),now());feedbackNeeded=true;handState();}
-    if(e.target!==board){pointer=null;marks.setAttribute('visibility','hidden');}
+    if(e.button===0&&down){gestureEnd(point(e),now());feedbackNeeded=true;}
   });
   listen(board,'mouseleave',()=>{
     pointer=null;$('#marks').setAttribute('visibility','hidden');
@@ -1052,10 +972,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     e.preventDefault();tune(-Math.sign(e.deltaY));
   },{passive:false});
   begin();frame=requestAnimationFrame(draw);
-  const api={cancel,refresh,action,
-    freeze(){cancelAnimationFrame(frame);},
-    resume(){if(!closed){cancelAnimationFrame(frame);previous=performance.now();frame=requestAnimationFrame(draw);}},
-    skip(){if(!advance)success(true);advanceStep();},
+  const api={cancel,refresh,action,skip(){if(!advance)success(true);advanceStep();},
     destroy(){closed=true;cancelAnimationFrame(frame);down=null;},
     stats:()=>D.tolerance+' ±'+tol.toFixed(1)+(t.min?' · '+t.min+'–'+t.max+' '+D.seconds:'')+' · '+D.progress+' '+z.index};
   if(new URLSearchParams(location.search).get('test')==='1'){

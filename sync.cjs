@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const validate=require('./validate.js');
 const data={};
-const names=['dialogue','balance','tools','patients','characters'];
+const names=['dialogue','balance','tools','patients'];
 const path=name=>__dirname+'/data/'+name;
 for(const name of names){
   const window={};

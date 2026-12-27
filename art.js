@@ -11,10 +11,10 @@ window.printKit=(()=>{
   const ns='http://www.w3.org/2000/svg',plate=document.createElementNS(ns,'svg');
   plate.setAttribute('class','plates');plate.setAttribute('aria-hidden','true');
   plate.innerHTML='<defs>'+xml+'</defs>';document.body.prepend(plate);
-  const fallback=()=>'<svg viewBox="0 0 220 140" aria-hidden="true"><rect class="f-paper s-stamp-blue" x="4" y="4" width="212" height="132" stroke-width="5"/><text class="f-stamp-blue imprint print-sm" x="110" y="75" text-anchor="middle">РИСУНОК НЕ ГОТОВ</text></svg>';
   function url(name){
     if(cache.has(name))return cache.get(name);
-    const src=sheets[name]||fallback().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
+    const src=sheets[name];
+    if(!src)throw new Error('Missing art: '+name);
     const doc=src.replace(/<svg[^>]*>/,s=>s+'<style>:root{'+colors+'}</style>'+(/print-|f-(dots|slash|bar|win)/.test(src)?'<defs>'+xml+'</defs>':paint));
     const res=URL.createObjectURL(new Blob([doc],{type:'image/svg+xml'}));
     cache.set(name,res);return res;
@@ -22,7 +22,7 @@ window.printKit=(()=>{
   function symbol(name){
     const id='art-'+name.replaceAll('/','-');
     if(!document.getElementById(id)){
-      const part=document.createElementNS(ns,'symbol'),src=sheets[name]||fallback();
+      const part=document.createElementNS(ns,'symbol'),src=sheets[name];
       part.id=id;part.setAttribute('viewBox',src.match(/viewBox="([^"]+)"/)[1]);
       part.innerHTML=src.replace(/^<svg[^>]+>|<\/svg>$/g,'');
       plate.firstChild.append(part);
@@ -32,9 +32,5 @@ window.printKit=(()=>{
   document.documentElement.style.setProperty('--grain','url("'+url('paper')+'")');
   const icon=document.querySelector('link[rel=icon]');
   if(icon)icon.href=url('tools/dressing_pad');
-  // Hold references so the first frame of a visit can use a decoded tray and thumbnail.
-  const preloaded=Object.keys(sheets).filter(k=>/^(tools\/|person|visit|week\/|clinic$|corridor$|wordmark$|inspector$)/.test(k)).map(k=>{
-    const i=new Image();i.src=url(k);return i;
-  });
-  return {url,symbol,fallback,ready:Promise.allSettled(preloaded.map(i=>i.decode()))};
+  return {url,symbol};
 })();

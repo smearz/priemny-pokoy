@@ -2,10 +2,4 @@
 <path class="f-shade" d="M199 225Q283 222 329 196L408 218L485 231L417 258L331 279L256 249Z"/>
 <path class="f-accent-red s-ink" stroke-width="4" d="M208 229Q281 229 326 207L402 231L481 232L414 246L333 265L275 242Z"/>
 <path class="f-ink" d="M244 231L330 222L403 237L333 251Z"/>
-<g style="opacity:var(--ridge,1)">
-<path class="f-shade" d="M199 225Q283 222 329 196L408 218L485 231L417 258L331 279L256 249Z"/>
-<path class="f-accent-red s-ink" stroke-width="4" d="M208 229Q269 226 304 212L324 207L350 214L370 213L405 230L481 232L413 246L359 254L333 265L301 255L275 242Z"/>
-<path class="f-ink" d="M244 231L315 220L334 225L369 223L405 237L365 241L333 253L313 244Z"/>
-<path class="s-skin" stroke-width="3" d="M270 227L308 217M360 249L390 241" fill="none" stroke-linecap="round"/>
-</g>
 </svg>

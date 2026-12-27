@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-155 -23 310 46">
 <path class="f-ochre s-ink" stroke-width="4" d="M-153-21H153V21H-153Z"/>
 <path class="s-ink-soft" fill="none" stroke-width="3" d="M-140-8H67M-78 10H141"/>
-<g style="opacity:var(--rungs,1)"><path class="s-ink" stroke-width="4" d="M-144 -19v38M-126 -19v38M-108 -19v38M-90 -19v38M-72 -19v38M-54 -19v38M54 -19v38M72 -19v38M90 -19v38M108 -19v38M126 -19v38M144 -19v38" fill="none" stroke-linecap="round"/><path class="s-ink" stroke-width="3" d="M-144 -15H-49M49 -15H144M-144 15H-49M49 15H144" fill="none" stroke-linecap="round"/><path class="s-paper" stroke-width="2" d="M-139 -12H-51M51 -12H139" fill="none" stroke-linecap="round"/></g>
 </svg>

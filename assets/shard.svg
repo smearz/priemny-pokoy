@@ -2,7 +2,4 @@
 <path class="f-ink-soft s-ink" d="M5 57L31 18L74 14L50 31L61 43L25 67Z" stroke-width="4" stroke-linejoin="bevel"/>
 <path class="f-paper-shade" d="M9 55L33 21L64 17L31 34L22 53Z"/>
 <path class="f-ink-soft" d="M19 48L42 34L52 43L27 61Z"/>
-<path class="s-ink" d="M31 58L48 46" stroke-width="3" stroke-dasharray="2 3"/><g style="opacity:var(--lift,1)"><path class="s-paper" stroke-width="3" d="M14 47L36 24L52 22" fill="none" stroke-linecap="round"/>
-
-</g>
-</svg>
+<path class="s-ink" d="M31 58L48 46" stroke-width="3" stroke-dasharray="2 3"/></svg>
