@@ -44,7 +44,17 @@ async function play(browser,number,dayPage){
     const tool=await page.locator('#instruments .expected').getAttribute('data-act');
     const name=tool.slice(5);
     const emergency=await page.locator('.incident').count();
-    if(name==='syringe')shots++;
+    if(name==='syringe'){assert(!emergency);shots++;}
+    if(emergency&&(await page.locator('.incident').textContent()).includes('Давление'))assert.equal(name,'pressure_pad');
+    if(id===6){
+      const late=Number(stage.split(' ')[1])>3;
+      assert.equal(await page.locator('#top .date').textContent(),late?p.followUp.when:require('../data/dialogue.json').date);
+      if(late)assert.equal(await page.locator('#base image[href="assets/splint.svg"]').count(),0);
+    }
+    if(id===8&&name==='electrocautery'){
+      assert.equal(await page.locator('#base image[href="assets/node.svg"]').getAttribute('width'),'62');
+      assert.equal(await page.locator('#task p').textContent(),p.woundCare.gesture);
+    }
     if(name==='pressure_pad')presses++;
     if(name==='electrocautery'||name==='applicator')assert(!emergency,'No random heat');
     step=[stage,name,emergency].join(' ');
@@ -115,7 +125,7 @@ async function play(browser,number,dayPage){
       return !el||el.innerText!==stage||document.querySelectorAll('.incident').length!==emergency||document.querySelector('#task h3')?.textContent!==name;
     },[stage,emergency,tools[name]?.name||require('../data/dialogue.json').support],{timeout:3200});
   }
-  if([3,8].includes(id))assert.equal(shots,1);
+  if([3,7,8].includes(id))assert.equal(shots,1);
   if(id===7)assert.equal(presses,2);
   if(id===5)assert.equal(rolls,3);
   if(id===8)await click('branch:'+(number===9?1:0));

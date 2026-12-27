@@ -249,6 +249,7 @@ dialog::backdrop{background:#102320ad}
 @media(min-aspect-ratio:17/10){
   .menu:has(.intro){min-height:44vw}
   .intro{padding-block:2.5vw}
+  .intro p{max-width:27em}
   .operation{padding:.8vw 0}
   .opHead{margin-bottom:.75em}
   .opBottom{margin-top:.7em}

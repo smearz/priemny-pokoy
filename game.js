@@ -116,10 +116,17 @@ function go(next){
   state=next;life=new AbortController();main.className=next;
   mix();chrome();screens[next].enter();debugUI();window.scrollTo(0,0);
 }
+function visitHeader(){
+  const p=session?.p, treating=state==='operation'||state==='epilogue';
+  const later=treating&&p?.followUp&&session.step>=p.followUp.after;
+  $('#top .brand span').textContent=treating&&p?.inpatient?D.hospital:D.clinic;
+  $('#top .date').textContent=later?p.followUp.when:D.date;
+}
 function chrome(){
   const home=state==='menu', hard=state==='operation'&&session.pressure==='hard';
-  $('#top').innerHTML='<div class="brand"><i></i>'+D.clinic+'</div><div class="date">'+D.date+'</div><div class="audio">'+btn('music',icon('music')+'<span>'+D.music+'</span>','plain soundtrack','aria-pressed="'+save.music+'" aria-label="'+D.music+'" title="'+(save.music?D.musicOn:D.musicOff)+'"')+btn('mute',icon(save.mute?'mute':'sound'),'plain','title="'+(save.mute?D.soundOff:D.soundOn)+'"')+'<input type="range" min="0" max="100" value="'+save.volume+'" aria-label="'+D.volume+'"></div>'+
+  $('#top').innerHTML='<div class="brand"><i></i><span></span></div><div class="date"></div><div class="audio">'+btn('music',icon('music')+'<span>'+D.music+'</span>','plain soundtrack','aria-pressed="'+save.music+'" aria-label="'+D.music+'" title="'+(save.music?D.musicOn:D.musicOff)+'"')+btn('mute',icon(save.mute?'mute':'sound'),'plain','title="'+(save.mute?D.soundOff:D.soundOn)+'"')+'<input type="range" min="0" max="100" value="'+save.volume+'" aria-label="'+D.volume+'"></div>'+
     (home?'':(!hard&&state!=='epilogue'?btn('pause',icon('pause')+D.pause,'plain'):'')+btn('leave',D.menu,'outline compact'));
+  visitHeader();
   const room=home&&Object.keys(save.keepsakes).length?btn('room',D.room+icon('next'),'plain roomLink'):'';
   $('#foot').innerHTML=(home?btn('lesson',icon('book')+(save.completed.includes(1)?D.repeat:D.lesson),'plain')+room:progress())+btn('author',icon('pen')+D.author,'plain'+(debug?' on':''));
 }
@@ -255,7 +262,7 @@ function interview(){
 }
 function card(){
   const s=session,p=s.p;
-  const tests=p.tests.map((t,i)=>btn('test:'+i,'<span>'+t.name+(t.cost===2?'<small>'+D.shortage+'</small>':'')+'</span><b>'+(s.tests.includes(i)?'✓':t.cost||D.free)+'</b>','choice test '+(s.tests.includes(i)?'checked':''),s.tests.includes(i)||s.vouchers<t.cost?'disabled':'')).join('');
+  const tests=p.tests.map((t,i)=>btn('test:'+i,'<span>'+t.name+(t.cost===2?'<small>'+(t.note||D.shortage)+'</small>':'')+'</span><b>'+(s.tests.includes(i)?'✓':t.cost||D.free)+'</b>','choice test '+(s.tests.includes(i)?'checked':''),s.tests.includes(i)||s.vouchers<t.cost?'disabled':'')).join('');
   const results=s.tests.map(i=>{
     const t=p.tests[i];
     return '<p><b>'+t.name+'</b> '+t.result+(t.effect?'<small>✓ '+D.perks[t.effect]+'</small>':'')+'</p>';
@@ -338,7 +345,7 @@ const screens={
   corridor:{enter:corridor,exit(){}},
   interview:{enter:interview,exit(){}},
   card:{enter:card,exit(){}},
-  operation:{enter(){op=window.startOperation({main,$,session,D,B,T,btn,img,icon,listen,sound,store,save,riskText,paused:()=>paused,zones:()=>zones,stats:debugStats,finish:()=>go('epilogue')});},exit(){op.destroy();op=null;}},
+  operation:{enter(){op=window.startOperation({main,$,session,D,B,T,btn,img,icon,listen,sound,store,save,riskText,visitHeader,paused:()=>paused,zones:()=>zones,stats:debugStats,finish:()=>go('epilogue')});},exit(){op.destroy();op=null;}},
   epilogue:{enter:epilogue,exit(){}},
   summary:{enter:summary,exit(){}}
 };

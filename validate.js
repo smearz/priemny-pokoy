@@ -30,6 +30,14 @@ function validate(key,value,base,data) {
       test(['none','soft','hard'].includes(p.pressure),'pressure');
       test(p.evidence?.some(c=>c.contradiction&&c.text),'evidence.contradiction');
       test(p.tools?.length && p.tools.every(id=>Object.hasOwn(data.tools,id)),'tools');
+      if('inpatient' in p)test(typeof p.inpatient==='boolean','inpatient');
+      if(p.followUp){
+        const {after,when,label,note}=p.followUp;
+        test(Number.isInteger(after)&&after>0&&after<p.tools.length,'followUp.after');
+        test([when,label,note].every(v=>typeof v==='string'&&v.trim()),'followUp');
+        test(p.tools.indexOf('splint')>=0&&p.tools.indexOf('splint')<after&&p.tools.indexOf('scalpel')>=after,'followUp.tools');
+      }
+      if(p.woundCare)test(p.tools.includes('electrocautery')&&['gesture','hint','lesson'].every(k=>typeof p.woundCare[k]==='string'&&p.woundCare[k].trim()),'woundCare');
       test(p.difficulty>=1&&Number.isInteger(p.difficulty),'difficulty');
       test(Number.isInteger(p.vouchers)&&p.vouchers>=0,'vouchers');
       test(!p.tools.includes('tweezers')||data.dialogue.objectNames[p.object],'object');
@@ -54,7 +62,7 @@ function validate(key,value,base,data) {
     });
   }
   if(key==='dialogue') {
-    for(const k of ['bleeding','move','drop','heat'])check(value.events[k]?.[2]===({bleeding:'pressure_pad',move:'support',drop:'syringe',heat:'applicator'})[k],'events.'+k);
+    for(const k of ['bleeding','move','drop','heat'])check(value.events[k]?.[2]===({bleeding:'pressure_pad',move:'support',drop:'pressure_pad',heat:'applicator'})[k],'events.'+k);
   }
   if(key==='tools') for(const [id,t] of Object.entries(value)){
     check(t.id===id&&t.tolerance>0,id+'.tolerance');

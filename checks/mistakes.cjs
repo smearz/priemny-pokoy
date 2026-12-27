@@ -67,6 +67,8 @@ const {pathToFileURL}=require('node:url');
   await click('step');
   await bad('electrocautery',async()=>{await down(424,235);await move(413,264);await wait(1590);});
   await page.locator('.incident').waitFor();
+  assert.equal(await page.locator('#task p').textContent(),require('../data/dialogue.json').events.heat[1]);
+  assert.equal(await page.locator('#instruments .expected span').textContent(),'Схема');
   await click('tool:applicator');b=await rect();
   await down(254,196);for(const [x,y] of [[426,196],[426,235],[254,235],[254,274],[426,274]])await move(x,y);
   await up();await wait(2400);
