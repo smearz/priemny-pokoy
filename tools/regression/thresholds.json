@@ -1,0 +1,7 @@
+{
+  "enforce": false,
+  "maxS0": 0,
+  "minSpread": 40,
+  "belowGood": ["P1", "P2"],
+  "domGrowthUnder": 10
+}

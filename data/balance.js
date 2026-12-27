@@ -14,11 +14,11 @@ window.GAME_DATA.balance = {
   ],
   "commendation": 95,
   "trustLoss": 24,
-  "precisionLoss": 5,
+  "precisionLoss": 11,
   "diagnosticPoints": [
-    10,
-    6,
-    4
+    9,
+    9,
+    2
   ],
   "complicationLoss": 6,
   "lateLoss": 3,
@@ -26,7 +26,6 @@ window.GAME_DATA.balance = {
   "hintSeconds": 22,
   "volume": 28,
   "monitorSeconds": 3,
-  "dayLength": 4,
   "firstPulse": 76,
   "pulseLimit": 136,
   "riskPulse": 106,
@@ -66,7 +65,7 @@ window.GAME_DATA.balance = {
     0.8
   ],
   "speedLoss": 0.36,
-  "markTolerance": 0.65,
+  "markTolerance": 0.54,
   "adjustMin": 0.6,
   "adjustMax": 1.3,
   "bandMore": 6,
@@ -74,7 +73,7 @@ window.GAME_DATA.balance = {
   "extraTape": 5,
   "heatLimit": 100,
   "noticeTime": 2.6,
-  "threadPenalty": 0.45,
+  "threadPenalty": 0.6,
   "supportTolerance": 32,
   "overheatWarning": 0.77,
   "finishRadius": 0.62,
@@ -95,5 +94,24 @@ window.GAME_DATA.balance = {
     "epilogue": 0.85,
     "summary": 0.9,
     "pause": 0.18
+  },
+  "reliefSeconds": 24,
+  "rushCost": 4,
+  "fastMotion": {
+    "medical_tape": 1150,
+    "scissors": 2250,
+    "bandage": 2300,
+    "dressing_pad": 2700,
+    "splint": 2400,
+    "applicator": 1450,
+    "gauze_wipe": 2200
+  },
+  "endOfWeek": {
+    "wrapSpeed": 2250,
+    "wrapLead": 85,
+    "turnWarn": 0.6,
+    "rollDrag": 0.55,
+    "arcHeat": 0.62,
+    "restHeat": 0.32
   }
 };

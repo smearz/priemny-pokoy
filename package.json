@@ -1,0 +1,16 @@
+{
+  "name": "priemny-pokoy",
+  "private": true,
+  "scripts": {
+    "validate": "node tools/validate-data.js",
+    "test": "node --test tools/tests/*.test.js",
+    "regression": "node tools/regression",
+    "smoke": "node tools/regression smoke",
+    "matrix": "node tools/regression matrix",
+    "tools": "node tools/regression tools",
+    "leaks": "node tools/regression leaks"
+  },
+  "devDependencies": {
+    "playwright": "1.64.0"
+  }
+}

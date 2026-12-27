@@ -19,7 +19,7 @@ button.plain{padding:.5em 0;gap:.55em}
 .compact{font-size:.92em;padding:.6em 1em}
 .icon{width:1.22em;height:1.22em;flex:none;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:square}
 #shell{width:min(94%,1660px);min-height:100svh;margin:auto;display:flex;flex-direction:column}
-header,footer,.titlebar,.row,.actions,.audio,.brand,.dayOpts,.route,.guide{display:flex;align-items:center}
+header,footer,.titlebar,.row,.actions,.audio,.brand,.route,.guide{display:flex;align-items:center}
 header,footer,.titlebar,.row{justify-content:space-between;gap:1em}
 header,footer{min-height:clamp(64px,9vh,98px);flex:none;font-size:clamp(15px,1.17vw,20px)}
 header{border-bottom:var(--line);font-weight:bold;gap:2em}
@@ -49,12 +49,11 @@ h1 img{display:block;width:100%}
 .intro p{font-size:1.16em;line-height:1.39;max-width:22em;margin:1.42em 0 1.55em}
 .intro .actions button{min-height:3.3em;padding:1em 1.25em}
 .intro .primary{gap:1.4em}
-.dayOpts,.guide{font-size:.89em;gap:.8em;margin-top:1.7em;font-weight:bold}
+.guide{font-size:.89em;gap:.8em;margin-top:1.7em;font-weight:bold}
 .guide{cursor:pointer;display:inline-flex;margin-top:1em}
 .guide input{width:1.2em;height:1.2em;margin:0}
 .seg{display:flex;flex-wrap:wrap}
 .seg button{font-size:.94em;padding:.55em .75em;border:1.5px solid var(--ink);margin-right:-1px}
-.dayOpts button{width:2.45em;height:2.15em;min-height:32px;min-width:32px;padding:0}
 .roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;margin-top:1.7em}
 .entry{border-bottom:var(--line);background:#fff5da99;justify-content:flex-start;text-align:left;padding:.6em 1em 0 0;gap:1em}
 .entry img{height:clamp(84px,12vh,155px);align-self:flex-end;background:radial-gradient(circle at 50% 58%,var(--ochre) 55%,transparent 56%)}
@@ -185,6 +184,10 @@ dialog::backdrop{background:#102320ad}
 .track{flex:1;position:relative;height:1.1em;background:#435952}
 #bar,#safe{position:absolute;inset:0 auto 0 0}
 #safe{background:#51e69988;border-inline:2px solid #64ffbe}
+#meter.heat #safe{background:#ffbf4088;border-color:#ffc647 #ff6952}
+.examReview{font-size:.92em;line-height:1.32;border-left:3px solid var(--ochre);padding-left:1em}
+.examReview ol{padding-left:1.45em;margin:.4em 0}
+.examReview li+li{margin-top:.22em}
 #bar{height:57%;margin-block:auto;transition:none}
 .orders{border-top:5px solid var(--ink);overflow-wrap:anywhere}
 .orders h3{margin:.48em 0;font-size:1.38em}
@@ -279,7 +282,7 @@ dialog::backdrop{background:#102320ad}
 /* Things the patients left behind */
 .roomLink,.gift.new em,.results p small,.diary{color:var(--green)}
 .gift{padding:0;gap:.45em;position:relative}
-.gift img{display:block;width:100%;transition:transform .18s ease}
+.gift img{display:block;width:100%;aspect-ratio:4/3;transition:transform .18s ease}
 .gift:hover img,.gift:focus-visible img{transform:translateY(-5%) rotate(-3deg)}
 .gift.new{width:100%;border-block:1px dashed var(--dim);text-align:left;justify-content:flex-start;gap:1em;padding:.35em 0;font-size:1.13em}
 .gift.new img{width:24%;max-width:170px}
@@ -345,3 +348,159 @@ dialog .actions{margin-top:1em}
 .menu:has(.staffroom)+footer .roomLink{display:none}
 .exam:has(.choice){display:block}
 .exam .choice:disabled{opacity:1;color:var(--red);border-style:dashed}
+
+/* Ряд приёмов и два участка на столе */
+main.menu:has(.roster),main.menu:has(.staffroom){justify-content:flex-start;padding-block:1.2em}
+.roster{gap:.65em;margin-top:1em}
+.entry{gap:.7em;padding-top:.28em}
+.entry img{height:clamp(72px,9vh,115px)}
+.entry div{padding:.32em 0;min-width:0}
+.entry strong{font-size:1.14em}
+.entry small,.entry span{font-size:.84em}
+.exchange,.copyNote{border-left:4px solid var(--green);padding:.45em .8em;margin:0 0 1em;background:#e8d9ae}
+.exchange b{display:block;color:var(--green);font-family:var(--mono)}
+.scene blockquote{margin:.5em 0 .75em;font-size:1.24em}
+.scene h2{font-size:2em;margin-bottom:.3em}
+.scene .actions{gap:.5em}
+.scene button.compact{font-size:.82em}
+.copyNote{font: bold .85em var(--mono);color:var(--green)}
+.sites{display:grid;grid-template-columns:1fr 1fr;gap:.22em;margin:.55em 0 .25em}
+.site{display:grid;font-size:.81em;padding:.6em .2em;line-height:1.16;color:var(--green);border:1.5px solid var(--ink);background:var(--light);min-height:4.7em;gap:.25em}
+.site.now{background:#ffcf47;color:var(--ink)}
+.site.here{box-shadow:inset 0 -4px 0 var(--ink)}
+.holdSite{font-size:.88em;color:var(--green)}
+.rescueNote{display:block;font-size:.82em;padding-block:.4em}
+#extra .mini+button{margin-top:.6em}
+#risk{max-width:45em}
+#task:has(.sites) h3{margin-bottom:0}
+@media(min-width:1250px){.roster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:711px) and (max-height:900px){
+ .corridor,.interview,.card{padding-block:.8em}
+ .scene .hall{max-height:68vh}
+ .scene .speaker{max-height:100%;object-fit:contain;object-position:bottom}
+ .exchange{font-size:.92em;margin-bottom:.65em}
+ .speech h2{font-size:2.05em}
+ .reviewing .recalled{font-size:.92em}
+ .speech .choice{padding:.7em}
+ .speech .label{font-size:.86em}
+ .desk .orders{font-size:.95em}
+ .orders #task{padding:.45em 0}
+ .orders #extra .mini{padding:.58em .72em;font-size:.94em}
+ .orders .smallButtons{margin-top:.5em}
+}
+@media(max-width:710px){.scene .hall{width:100%}.entry img{height:76px}.entry .icon{display:none}.entry{padding-right:.4em}.entry small{font-size:.78em}}
+
+.marginNote{margin:0 0 1.2em;padding:.8em 1em;color:var(--ink);border-left:4px solid var(--red);background:repeating-linear-gradient(transparent 0 1.48em,#20382e15 1.48em 1.55em),#ebdcb1;line-height:1.55}
+.marginNote b{display:block;color:var(--red);font-family:var(--mono)}
+.scene .copyNote{margin:0}
+.recalled small{display:block;padding:.16em .5em;border-left:3px solid #609085;margin:.25em 0;line-height:1.26}
+.reviewing .recalled{margin-bottom:.75em}
+.speech.reviewing .label:first-child{line-height:1.28}
+@media(min-width:711px) and (max-height:800px){.speech.reviewing{font-size:.94em}.scene{font-size:.94em}.desk .orders:has(.incident){font-size:.9em}}
+/* Five days in the district clinic. */
+.weekName,.weekstrip,.wire{font:bold .9em var(--mono);letter-spacing:.045em}
+.weekName,.wire{color:var(--green)}
+.weekstrip{display:flex;max-width:31em;border-block:1.5px solid var(--ink);margin:.65em 0 1.55em}
+.weekstrip span{flex:1;white-space:nowrap;text-align:center;padding:.5em 0}
+.weekstrip .current{background:var(--red);color:var(--light)}
+.weekstrip .past{background:var(--green);color:var(--light)}
+.settings{display:flex;gap:1.3em;flex-wrap:wrap;align-items:center;margin-top:1.1em}
+.settings .guide{margin:0}.settings .compact{font-size:.85em;color:var(--green)}
+.intro p{margin-block:1em;font-size:1.1em;max-width:26em}
+.intro .actions button{padding-inline:1em}
+.spread,.evening{display:grid;grid-template-columns:minmax(0,51fr) minmax(0,44fr);align-items:center;gap:5%}
+.still{display:block;position:relative;overflow:hidden;aspect-ratio:760/620;border:3px solid var(--ink);box-shadow:6px 6px var(--ink);background:#dca34e;width:100%;padding:0}
+.still img:first-child{width:100%;height:100%;object-fit:cover;display:block}
+.still .actor{position:absolute;height:92%;bottom:-1%;left:0}
+.still.office .actor,.still.receipt .actor{height:81%;left:-5%}
+.still.desk .actor{height:69%;left:13%}
+.still.desk::after{content:'РЕГИСТРАТУРА';position:absolute;inset:auto 0 0;background:#255b51;border-top:9px solid var(--ink);text-align:center;color:var(--light);letter-spacing:.19em;font:bold 1.32em var(--mono);padding:.7em}
+.still.last .actor{height:99%;left:9%}
+.still.tableStill .prop{position:absolute;width:50%;right:12%;bottom:16%;transform:rotate(11deg)}
+.still.film img:first-child{filter:sepia(.4) brightness(.78)}
+.still.tape:hover{border-color:var(--red)}
+.still.playing::before{content:'';position:absolute;top:11.35%;right:19.1%;border-radius:50%;width:2.5%;aspect-ratio:1;background:#ff7848;box-shadow:0 0 13px #fa7817}
+.spread h2,.evening h2{margin-block:.29em .55em}
+.spread section,.evening section{font-size:1.08em}
+.spread .exchange,.evening .exchange,.narration{font:1.1em/1.39 Georgia,serif;margin:0 0 1.1em}
+.spread .exchange,.evening .exchange{border:0;background:transparent;padding:0}
+.spread .exchange b,.evening .exchange b{font:bold .84em var(--mono);margin-bottom:.28em;color:var(--green)}
+.spread .actions{margin-top:1em;font-size:.94em}
+.spread .row{font-size:.88em}
+.spread .row+.exchange{margin-top:1em}
+.spread .diary{font-weight:bold;font-size:.94em}
+.spread .label,.evening .label{font-size:.87em}
+.evening{grid-template-columns:46fr 49fr}
+.evening .report{margin:0}
+.evening .report .label:last-child{margin:1em 0 .2em;color:var(--green)}
+.evening section{border-top:5px solid var(--ink);padding-top:1.25em}
+.evening section .exchange:last-child{margin-bottom:0}
+.evening .narration{font-style:italic}
+.hall .handset{height:auto;max-height:80%;bottom:3%;left:0}
+.story .spread,.evening{animation:arrival .28s ease-out}
+@keyframes arrival{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.story .spread,.evening{animation:none}}
+@media(min-width:711px) and (max-height:810px){
+ .story,.summary{padding-block:.8em}
+ .spread section,.evening section{font-size:1em}
+ .spread .exchange,.evening .exchange,.narration{margin-bottom:.78em}
+ .intro{padding-block:1.1em}
+ .intro .actions button{padding:.8em;font-size:.93em}
+ .weekstrip{margin-bottom:1em}
+ .scene:has(.exchange:nth-of-type(3)){font-size:.89em}
+}
+@media(min-width:711px) and (max-width:1040px){
+ .intro .actions button{padding-inline:.6em;font-size:.86em}
+ .weekstrip{font-size:.8em}
+ .spread .exchange,.evening .exchange,.narration{font-size:1em}
+ .route{letter-spacing:.01em}
+}
+@media(max-width:710px){
+ .spread,.evening{display:flex;flex-direction:column;gap:1.6em}
+ .still{width:min(97%,390px)}
+ .spread section,.evening section{width:100%;font-size:.96em}
+ .weekstrip{font-size:.78em}
+ .intro .actions button{font-size:.85em}
+ .settings{gap:.5em}
+}
+
+main.summary{max-width:none}
+.evening{width:min(100%,72em);margin:auto}
+.evening .report .row b{white-space:nowrap}
+.evening .report h2{font-size:clamp(25px,2.52vw,44px)}
+@media(max-width:710px){.evening .report .row{flex-wrap:wrap;gap:.2em}}
+
+/* Журнал практики и выдача инструментов */
+.kitNote{color:var(--green);margin:.65em 0}
+.roster button:disabled{opacity:.64;cursor:default}
+.roster button:disabled img{filter:grayscale(1)}
+.roster .entry:disabled strong{font-family:inherit}
+#instruments button.newTool{position:relative;box-shadow:inset 4px 0 var(--green)}
+#instruments button.newTool::after{display:grid;place-items:center;content:"+";position:absolute;top:-.35em;right:-.2em;background:var(--green);color:var(--light);width:1.28em;height:1.28em;line-height:1.2em;border-radius:50%;font-weight:bold}
+.fold{display:block;color:var(--green);font-family:var(--mono);font-size:.77em;margin-top:.4em}
+.sheet{font-size:.88em;border-top:var(--line);margin:.6em 0;padding-top:.45em}
+.sheet .choice,.tapeChoice,.speech .actBranch,.speech .diary+.choice{padding:.52em .7em;font-size:.95em}
+.sheet .choice.checked,.speech .choice.checked,.tapeChoice.chosen{background:var(--green);color:var(--light)}
+.sheet .choice.checked::after,.speech .choice.checked::after,.tapeChoice.chosen::after{content:"✓";margin-left:auto}
+.tapeChoice{margin-top:.4em}
+.today,.diary{color:var(--green);margin:.55em 0 1em;font-size:.96em}
+.speech:has(.diary){font-size:.95em}
+.speech:has(.diary) .choice{padding:.64em}
+.speech .actBranch{border-left:5px solid var(--red)}
+.epilogue .wrapup blockquote{margin:.45em 0 1em}
+@media(min-width:960px) and (max-height:850px){
+ .cardGrid:has(.sheet),.conversation:has(.diary),.scene:has(.narration),.spread:has(.tapeChoice){font-size:.85em}
+ .wrapup:has(.today){font-size:.91em}
+}
+@media(min-width:960px){
+ .cardGrid .results{font-size:.92em}
+ .cardGrid .results .copyNote{font-size:.9em;padding:.35em .6em;margin-bottom:.55em}
+ .cardGrid:has(.sheet){margin-top:.7em}
+ .cardGrid:has(.sheet) .results{font-size:.85em}
+ .cardGrid:has(.sheet) .results .choice{margin-top:.24em}
+ .cardGrid:has(.sheet) .results p{margin-block:.45em}
+ .speech.reviewing{font-size:.94em}
+ .speech.reviewing .paperChoice{padding:.68em .93em}
+}
+
+.mayFile{margin:.65em 0;line-height:1.35}.mayFile summary{font-weight:bold;cursor:pointer;color:var(--green)}

@@ -36,10 +36,11 @@ for(const name of ['dialogue','tools','balance','patients']){
   console.log('PASS HTTP data, syntax and field errors');
   await page.goto(file);await scene('menu');assert.equal(await page.locator('#errors').innerText(),'');
   await screenshot('small');
-  await click('length:5');await click('mute');await click('day');
+  assert.equal(await page.locator('[data-act^="length:"]').count(),0);
+  await click('mute');await click('day');await click('skipIntro');
   await screenshot('hall');
   await click('author');
-  for(const id of [1,2,3,4,8]){
+  for(const id of [1,9]){
     await scene('corridor');
     assert.match(await page.locator('h3').innerText(),new RegExp(P[id-1].name));
     await click('accept');await scene('interview');
@@ -51,23 +52,17 @@ for(const name of ['dialogue','tools','balance','patients']){
     if(id===1){assert(await page.locator('#zones *').count()>0);await screenshot('author');}
     await click('pressure:hard');assert.equal(await page.locator('[data-act=pause]').count(),0);
     await click('pressure:soft');await click('pause');await click('close');
-    if(id===3){await click('skip');continue;}
+    if(id===9){await click('skip');continue;}
     for(let i=0;i<30&&await page.locator('#board').count();i++)await click('step');
     await scene('epilogue');
-    if(id===8){
-      await click('branch:1');await click('leave');
-      assert.equal(await page.locator('#modal[open] h2').innerText(),require('../data/dialogue.json').exitDay);
-      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('priem-1986.1')).days),0);
-      await click('close');
-    }
     await click('next');
   }
   await scene('summary');await screenshot('summary');
-  assert.equal(await page.locator('.summary .row').count(),5);
-  await click('home');await page.reload();await scene('menu');
+  assert.equal(await page.locator('.summary .row').count(),2);
+  await click('leave');await page.reload();await scene('menu');
   const save=await page.evaluate(()=>JSON.parse(localStorage.getItem('priem-1986.1')));
-  assert.equal(save.days,1);assert.deepEqual(save.completed,[1,2,4,8]);assert(save.mute);
-  assert.equal(save.pressure[8],'soft');
+  assert.equal(save.days,1);assert.deepEqual(save.completed,[1]);assert(save.mute);
+  assert.equal(save.pressure[9],'soft');
   await click('author');await click('reset');await click('erase');await click('author');
   const reset=await page.evaluate(()=>JSON.parse(localStorage.getItem('priem-1986.1')));
   assert.equal(reset.days,0);assert.deepEqual(reset.completed,[]);assert(!reset.mute);
@@ -77,7 +72,7 @@ for(const name of ['dialogue','tools','balance','patients']){
   await page.evaluate(()=>localStorage.setItem('priem-1986.1',JSON.stringify({
     completed:[2],best:{2:{total:99,grade:3}},pressure:{1:'legacy',2:'soft'},days:'legacy',volume:'high'
   })));
-  await page.reload();await scene('menu');await click('length:3');
+  await page.reload();await scene('menu');await click('mute');
   const repaired=await page.evaluate(()=>JSON.parse(localStorage.getItem('priem-1986.1')));
   assert.deepEqual(repaired.pressure,{2:'soft'});assert.equal(repaired.best[2].total,99);
   assert.equal(repaired.days,0);assert.equal(repaired.volume,require('../data/balance.json').volume);
@@ -87,7 +82,7 @@ for(const name of ['dialogue','tools','balance','patients']){
   assert.equal(await page.locator('.trust b').innerText(),'100');
   assert.equal(await page.locator('.speech blockquote').textContent(),P[0].story);
   await click('present:0');await click('card');
-  await click('test:2');await click('dx:1');await click('operate');await screenshot('desk');
+  await click('test:'+P[0].tests.findIndex(t=>t.useful));await click('dx:1');await click('operate');await screenshot('desk');
   await click('leave');await click('close');await click('leave');await click('home');
   await scene('menu');
   assert.equal(await page.locator('#board,#scene,#instruments,#bpm').count(),0);

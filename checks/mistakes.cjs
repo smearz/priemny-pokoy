@@ -13,6 +13,7 @@ const {pathToFileURL}=require('node:url');
   const wait=ms=>page.waitForTimeout(ms);
   const choose=async name=>{
    for(let j=0;j<28;j++){
+    if(await page.locator('.sites').count()){await click('step');continue;}
     const current=await page.locator('#instruments .expected, #instruments .selected').getAttribute('data-act');
     if(current==='tool:'+name&&(name==='syringe'||!await page.locator('.incident').count()))return click(current);
     await click('step');
@@ -26,8 +27,7 @@ const {pathToFileURL}=require('node:url');
   const up=()=>page.mouse.up();
   const mistakes=async()=>Number((await page.locator('#stats').innerText()).match(/Ошибки (\d+)/)[1]);
   const start=async id=>{
-   await click('list');await click('patient:'+id);
-   if(!await page.locator('#debug').isVisible())await click('author');
+   await page.keyboard.press('F2');await click('list');await click('patient:'+id);
    await click('step');await click('step');
   };
   const bad=async (tool,gesture)=>{
@@ -60,12 +60,12 @@ const {pathToFileURL}=require('node:url');
   assert.match(await page.locator('#reading').innerText(),/100%/);
   await bad('applicator',async()=>{await down(340,235);await move(520,235);});
   await bad('scalpel',async()=>{await down(213,235);await wait(680);});
-  await bad('tweezers',async()=>{await down(340,235);await move(509,235);});
+  await bad('tweezers',async()=>{await down(411,230);await move(591,235);});
   await page.locator('.incident').waitFor();
-  await click('tool:pressure_pad');b=await rect();await down(340,235);await wait(2330);await up();await wait(950);
+  await click('tool:pressure_pad');b=await rect();await down(238,247);await wait(2330);await up();await wait(950);
   assert.equal(await page.locator('#instruments .selected').getAttribute('data-act'),'tool:tweezers');
   await click('step');
-  await bad('electrocautery',async()=>{await down(424,235);await move(413,264);await wait(1590);});
+  await bad('electrocautery',async()=>{await down(342,256);await move(330,279);await wait(1590);});
   await page.locator('.incident').waitFor();
   assert.equal(await page.locator('#task p').textContent(),require('../data/dialogue.json').events.heat[1]);
   assert.equal(await page.locator('#instruments .expected span').textContent(),'Схема');
@@ -74,8 +74,8 @@ const {pathToFileURL}=require('node:url');
   await up();await wait(2400);
   assert.equal(await page.locator('#instruments .selected').getAttribute('data-act'),'tool:electrocautery');
   assert.match(await page.locator('#reading').innerText(),/ 0%/);
-  const x=+await page.locator('#scene circle').first().getAttribute('cx');
-  assert(x<424&&x>390,'Contour position restored');
+  const x=+await page.locator('#scene circle[r="17"]').first().getAttribute('cx');
+  assert(x<342&&x>315,'Contour position restored');
   await click('step');
   await bad('needle_holder',()=>down(429,282));
   await bad('dressing_pad',async()=>{await down(603,406);await move(340,235);});
@@ -92,7 +92,8 @@ const {pathToFileURL}=require('node:url');
   assert.equal(await mistakes(),prior+1);
   await bad('bandage',async()=>{await down(535,235);await move(390,235);});
   await click('step');
-  await page.locator('[data-act="branch:0"]').waitFor();await click('branch:0');
+  for(let i=0;i<4&&await page.locator('#board').count();i++)await click('step');
+  await click('paper:2');await click('branch:0');
   await page.locator('.report').waitFor();
   assert.deepEqual(errors,[]);
   console.log('PASS recovery, low score, finale');

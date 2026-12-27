@@ -1,0 +1,8000 @@
+{
+  "date": "20261227",
+  "modes": {
+    "tools": {
+      "at": "2026-12-27T18:09:56.313Z",
+      "limits": {
+        "enforce": false,
+        "maxS0": 0,
+        "minSpread": 40,
+        "belowGood": [
+          "P1",
+          "P2"
+        ],
+        "domGrowthUnder": 10,
+        "good": 72
+      },
+      "stats": {
+        "s0": 0,
+        "warnings": [],
+        "failures": []
+      },
+      "rows": [
+        {
+          "tool": "scissors",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "gauze_wipe",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "applicator",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "tweezers",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "needle_holder",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "dressing_pad",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "medical_tape",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "bandage",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "pressure_pad",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "tourniquet",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "splint",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "syringe",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "scalpel",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "electrocautery",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        },
+        {
+          "tool": "support",
+          "complete": true,
+          "Esc": true,
+          "right": true,
+          "switch": true,
+          "outside": true,
+          "blur": true,
+          "problems": [],
+          "issue": null
+        }
+      ]
+    },
+    "smoke": {
+      "at": "2026-12-27T18:10:03.759Z",
+      "limits": {
+        "enforce": false,
+        "maxS0": 0,
+        "minSpread": 40,
+        "belowGood": [
+          "P1",
+          "P2"
+        ],
+        "domGrowthUnder": 10,
+        "good": 72
+      },
+      "stats": {
+        "s0": 0,
+        "warnings": [],
+        "failures": []
+      },
+      "rows": [
+        {
+          "protocol": "file:",
+          "patient": 1,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 17.609,
+          "errors": 0,
+          "issue": null
+        },
+        {
+          "protocol": "file:",
+          "patient": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 10.492,
+          "errors": 0,
+          "issue": null
+        },
+        {
+          "protocol": "http:",
+          "patient": 1,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 17.609,
+          "errors": 0,
+          "issue": null
+        },
+        {
+          "protocol": "http:",
+          "patient": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 10.492,
+          "errors": 0,
+          "issue": null
+        }
+      ]
+    },
+    "leaks": {
+      "at": "2026-12-27T18:10:03.759Z",
+      "limits": {
+        "enforce": false,
+        "maxS0": 0,
+        "minSpread": 40,
+        "belowGood": [
+          "P1",
+          "P2"
+        ],
+        "domGrowthUnder": 10,
+        "good": 72
+      },
+      "stats": {
+        "s0": 0,
+        "warnings": [],
+        "failures": [],
+        "growth": {
+          "dom": 0,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 0,
+          "audioNodes": 0
+        }
+      },
+      "rows": [
+        {
+          "replay": 1,
+          "dom": 130,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 20,
+          "audioNodes": 10
+        },
+        {
+          "replay": 2,
+          "dom": 130,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 20,
+          "audioNodes": 10
+        },
+        {
+          "replay": 3,
+          "dom": 130,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 20,
+          "audioNodes": 10
+        },
+        {
+          "replay": 4,
+          "dom": 130,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 20,
+          "audioNodes": 10
+        },
+        {
+          "replay": 5,
+          "dom": 130,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 20,
+          "audioNodes": 10
+        },
+        {
+          "replay": 6,
+          "dom": 130,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 20,
+          "audioNodes": 10
+        },
+        {
+          "replay": 7,
+          "dom": 130,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 20,
+          "audioNodes": 10
+        },
+        {
+          "replay": 8,
+          "dom": 130,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 20,
+          "audioNodes": 10
+        },
+        {
+          "replay": 9,
+          "dom": 130,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 20,
+          "audioNodes": 10
+        },
+        {
+          "replay": 10,
+          "dom": 130,
+          "timeouts": 0,
+          "intervals": 0,
+          "listeners": 20,
+          "audioNodes": 10
+        }
+      ]
+    },
+    "matrix": {
+      "at": "2026-12-27T18:10:03.759Z",
+      "seeds": 5,
+      "tremor": 2,
+      "limits": {
+        "enforce": false,
+        "maxS0": 0,
+        "minSpread": 40,
+        "belowGood": [
+          "P1",
+          "P2"
+        ],
+        "domGrowthUnder": 10,
+        "good": 72
+      },
+      "stats": {
+        "s0": 26,
+        "warnings": [
+          "S0 — 26 при допустимых 0",
+          "P5 − P2 — 18.675, нужно ≥ 40",
+          "P1 — 86, нужно < 72 («Хорошо»)",
+          "P2 — 80.45, нужно < 72 («Хорошо»)"
+        ],
+        "failures": [],
+        "averages": {
+          "P1": 86,
+          "P2": 80.45,
+          "P3": 95.8,
+          "P4": 99.125,
+          "P5": 99.125,
+          "spread": 18.675,
+          "pairs": 40
+        },
+        "profiles": [
+          {
+            "profile": "P1",
+            "runs": 40,
+            "completed": 15,
+            "s0": 25,
+            "operation": 70,
+            "total": 86
+          },
+          {
+            "profile": "P2",
+            "runs": 40,
+            "completed": 40,
+            "s0": 1,
+            "operation": 60.575,
+            "total": 80.45
+          },
+          {
+            "profile": "P3",
+            "runs": 40,
+            "completed": 40,
+            "s0": 0,
+            "operation": 66.675,
+            "total": 95.8
+          },
+          {
+            "profile": "P4",
+            "runs": 40,
+            "completed": 40,
+            "s0": 0,
+            "operation": 70,
+            "total": 99.125
+          },
+          {
+            "profile": "P5",
+            "runs": 40,
+            "completed": 40,
+            "s0": 0,
+            "operation": 70,
+            "total": 99.125
+          }
+        ],
+        "byPatient": [
+          {
+            "patient": 1,
+            "P1": 84,
+            "P2": 73.4,
+            "P3": 98.4,
+            "P4": 100,
+            "P5": 100,
+            "spread": 26.6,
+            "pairs": 5
+          },
+          {
+            "patient": 2,
+            "P1": 94,
+            "P2": 92.8,
+            "P3": 97.8,
+            "P4": 99,
+            "P5": 99,
+            "spread": 6.2,
+            "pairs": 5
+          },
+          {
+            "patient": 3,
+            "P1": null,
+            "P2": 89,
+            "P3": 95.4,
+            "P4": 99,
+            "P5": 99,
+            "spread": 10,
+            "pairs": 5
+          },
+          {
+            "patient": 4,
+            "P1": 84,
+            "P2": 73.6,
+            "P3": 98.2,
+            "P4": 99,
+            "P5": 99,
+            "spread": 25.4,
+            "pairs": 5
+          },
+          {
+            "patient": 5,
+            "P1": null,
+            "P2": 81.2,
+            "P3": 94,
+            "P4": 99,
+            "P5": 99,
+            "spread": 17.8,
+            "pairs": 5
+          },
+          {
+            "patient": 6,
+            "P1": 84,
+            "P2": 74,
+            "P3": 98,
+            "P4": 99,
+            "P5": 99,
+            "spread": 25,
+            "pairs": 5
+          },
+          {
+            "patient": 7,
+            "P1": null,
+            "P2": 76.8,
+            "P3": 94.8,
+            "P4": 99,
+            "P5": 99,
+            "spread": 22.2,
+            "pairs": 5
+          },
+          {
+            "patient": 8,
+            "P1": null,
+            "P2": 82.8,
+            "P3": 89.8,
+            "P4": 99,
+            "P5": 99,
+            "spread": 16.2,
+            "pairs": 5
+          }
+        ],
+        "matched": 200
+      },
+      "rows": [
+        {
+          "patient": 1,
+          "profile": "P1",
+          "seed": 0,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "move",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 34.914,
+          "errors": 0,
+          "issue": "no epilogue: P1 / move",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P1",
+          "seed": 1,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.726,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P1",
+          "seed": 2,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.726,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P1",
+          "seed": 3,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.726,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P1",
+          "seed": 4,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.726,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P2",
+          "seed": 0,
+          "operation": 59,
+          "total": 73,
+          "parts": [
+            29,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 5,
+            "handled": 5,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 26.945,
+          "errors": 6,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              29,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 73,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P2",
+          "seed": 1,
+          "operation": 64,
+          "total": 78,
+          "parts": [
+            34,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 14.189,
+          "errors": 4,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              34,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 78,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P2",
+          "seed": 2,
+          "operation": 62,
+          "total": 76,
+          "parts": [
+            32,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 17.571,
+          "errors": 5,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              32,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 76,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P2",
+          "seed": 3,
+          "operation": 60,
+          "total": 74,
+          "parts": [
+            30,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.953,
+          "errors": 6,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              30,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 74,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P2",
+          "seed": 4,
+          "operation": 52,
+          "total": 66,
+          "parts": [
+            22,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Удовлетворительно",
+          "complications": {
+            "active": null,
+            "count": 6,
+            "handled": 6,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 31.099,
+          "errors": 11,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              22,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 66,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P3",
+          "seed": 0,
+          "operation": 67,
+          "total": 97,
+          "parts": [
+            40,
+            17,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 35.55,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              20,
+              10,
+              10
+            ],
+            "total": 97,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P3",
+          "seed": 1,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.358,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P3",
+          "seed": 2,
+          "operation": 65,
+          "total": 95,
+          "parts": [
+            38,
+            17,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 36.77,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              38,
+              17,
+              20,
+              10,
+              10
+            ],
+            "total": 95,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P3",
+          "seed": 3,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.358,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P3",
+          "seed": 4,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.448,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P4",
+          "seed": 0,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 18.306,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P4",
+          "seed": 1,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.636,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P4",
+          "seed": 2,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.636,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P4",
+          "seed": 3,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.636,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P4",
+          "seed": 4,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.636,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P5",
+          "seed": 0,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 17.609,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P5",
+          "seed": 1,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.726,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P5",
+          "seed": 2,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.726,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P5",
+          "seed": 3,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.726,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 1,
+          "profile": "P5",
+          "seed": 4,
+          "operation": 70,
+          "total": 100,
+          "parts": [
+            40,
+            20,
+            20,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.726,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              20,
+              10,
+              10
+            ],
+            "total": 100,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P1",
+          "seed": 0,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "move",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 33.881,
+          "errors": 0,
+          "issue": "no epilogue: P1 / move",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P1",
+          "seed": 1,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "move",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 33.881,
+          "errors": 0,
+          "issue": "no epilogue: P1 / move",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P1",
+          "seed": 2,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.609,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P1",
+          "seed": 3,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.609,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P1",
+          "seed": 4,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.609,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P2",
+          "seed": 0,
+          "operation": 70,
+          "total": 93,
+          "parts": [
+            40,
+            20,
+            13,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.547,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              13,
+              10,
+              10
+            ],
+            "total": 93,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P2",
+          "seed": 1,
+          "operation": 70,
+          "total": 93,
+          "parts": [
+            40,
+            20,
+            13,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.547,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              13,
+              10,
+              10
+            ],
+            "total": 93,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P2",
+          "seed": 2,
+          "operation": 69,
+          "total": 92,
+          "parts": [
+            39,
+            20,
+            13,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 5.937,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              39,
+              20,
+              13,
+              10,
+              10
+            ],
+            "total": 92,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P2",
+          "seed": 3,
+          "operation": 70,
+          "total": 93,
+          "parts": [
+            40,
+            20,
+            13,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 5.937,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              13,
+              10,
+              10
+            ],
+            "total": 93,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P2",
+          "seed": 4,
+          "operation": 70,
+          "total": 93,
+          "parts": [
+            40,
+            20,
+            13,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 5.937,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              13,
+              10,
+              10
+            ],
+            "total": 93,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P3",
+          "seed": 0,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 27.308,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P3",
+          "seed": 1,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 27.308,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P3",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.903,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P3",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.993,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P3",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.993,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P4",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 10.402,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P4",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 10.402,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P4",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.519,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P4",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.609,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P4",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.609,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P5",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 10.492,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P5",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 10.492,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P5",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.609,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P5",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.609,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 2,
+          "profile": "P5",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 8.609,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P1",
+          "seed": 0,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "drop",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 35.7,
+          "errors": 0,
+          "issue": "no epilogue: P1 / drop",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P1",
+          "seed": 1,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 39.431,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P1",
+          "seed": 2,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 39.431,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P1",
+          "seed": 3,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 39.431,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P1",
+          "seed": 4,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 39.431,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P2",
+          "seed": 0,
+          "operation": 70,
+          "total": 89,
+          "parts": [
+            40,
+            20,
+            9,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 17.066,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              9,
+              10,
+              10
+            ],
+            "total": 89,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P2",
+          "seed": 1,
+          "operation": 70,
+          "total": 89,
+          "parts": [
+            40,
+            20,
+            9,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.886,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              9,
+              10,
+              10
+            ],
+            "total": 89,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P2",
+          "seed": 2,
+          "operation": 70,
+          "total": 89,
+          "parts": [
+            40,
+            20,
+            9,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.886,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              9,
+              10,
+              10
+            ],
+            "total": 89,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P2",
+          "seed": 3,
+          "operation": 70,
+          "total": 89,
+          "parts": [
+            40,
+            20,
+            9,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.886,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              9,
+              10,
+              10
+            ],
+            "total": 89,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P2",
+          "seed": 4,
+          "operation": 70,
+          "total": 89,
+          "parts": [
+            40,
+            20,
+            9,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.886,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              9,
+              10,
+              10
+            ],
+            "total": 89,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P3",
+          "seed": 0,
+          "operation": 64,
+          "total": 93,
+          "parts": [
+            40,
+            14,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 6
+          },
+          "completed": true,
+          "duration": 53.351,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              14,
+              19,
+              10,
+              10
+            ],
+            "total": 93,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P3",
+          "seed": 1,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 36.851,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P3",
+          "seed": 2,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 36.851,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P3",
+          "seed": 3,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 36.851,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P3",
+          "seed": 4,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 36.851,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P4",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.877,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P4",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.877,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P4",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.877,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P4",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.877,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P4",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.877,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P5",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.877,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P5",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.877,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P5",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.877,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P5",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.877,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 3,
+          "profile": "P5",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.877,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P1",
+          "seed": 0,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 33.739,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P1",
+          "seed": 1,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P1",
+          "seed": 2,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P1",
+          "seed": 3,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P1",
+          "seed": 4,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P2",
+          "seed": 0,
+          "operation": 59,
+          "total": 72,
+          "parts": [
+            29,
+            20,
+            3,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 5,
+            "handled": 5,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 25.431,
+          "errors": 7,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              29,
+              20,
+              3,
+              10,
+              10
+            ],
+            "total": 72,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P2",
+          "seed": 1,
+          "operation": 66,
+          "total": 79,
+          "parts": [
+            36,
+            20,
+            3,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.125,
+          "errors": 3,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              36,
+              20,
+              3,
+              10,
+              10
+            ],
+            "total": 79,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P2",
+          "seed": 2,
+          "operation": 63,
+          "total": 76,
+          "parts": [
+            33,
+            20,
+            3,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.507,
+          "errors": 5,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              33,
+              20,
+              3,
+              10,
+              10
+            ],
+            "total": 76,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P2",
+          "seed": 3,
+          "operation": 60,
+          "total": 73,
+          "parts": [
+            30,
+            20,
+            3,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 18.889,
+          "errors": 7,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              30,
+              20,
+              3,
+              10,
+              10
+            ],
+            "total": 73,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P2",
+          "seed": 4,
+          "operation": 55,
+          "total": 68,
+          "parts": [
+            25,
+            20,
+            3,
+            10,
+            10
+          ],
+          "grade": "Удовлетворительно",
+          "complications": {
+            "active": null,
+            "count": 6,
+            "handled": 6,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 29.035,
+          "errors": 9,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              25,
+              20,
+              3,
+              10,
+              10
+            ],
+            "total": 68,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P3",
+          "seed": 0,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 32.687,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P3",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 13.035,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P3",
+          "seed": 2,
+          "operation": 69,
+          "total": 98,
+          "parts": [
+            39,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 13.035,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              39,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 98,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P3",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 13.035,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P3",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 13.035,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P4",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.603,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P4",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P4",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P4",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P4",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P5",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 15.603,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P5",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P5",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P5",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 4,
+          "profile": "P5",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 12.473,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P1",
+          "seed": 0,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "move",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 33.232,
+          "errors": 0,
+          "issue": "no epilogue: P1 / move",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P1",
+          "seed": 1,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "move",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 33.232,
+          "errors": 0,
+          "issue": "no epilogue: P1 / move",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P1",
+          "seed": 2,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 37.993,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P1",
+          "seed": 3,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 37.993,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P1",
+          "seed": 4,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 37.993,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P2",
+          "seed": 0,
+          "operation": 49,
+          "total": 78,
+          "parts": [
+            19,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 8,
+            "handled": 8,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 39.249,
+          "errors": 13,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              19,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 78,
+            "equal": true
+          },
+          "firstAttempt": {
+            "operation": 49,
+            "total": 78,
+            "parts": [
+              19,
+              20,
+              19,
+              10,
+              10
+            ],
+            "grade": "Хорошо",
+            "complications": {
+              "active": null,
+              "count": 8,
+              "handled": 8,
+              "loss": 0
+            },
+            "completed": false,
+            "duration": 34.261,
+            "errors": 13,
+            "issue": "freeze: timeout"
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P2",
+          "seed": 1,
+          "operation": 57,
+          "total": 86,
+          "parts": [
+            27,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.421,
+          "errors": 9,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              27,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 86,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P2",
+          "seed": 2,
+          "operation": 56,
+          "total": 85,
+          "parts": [
+            26,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 19.685,
+          "errors": 11,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              26,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 85,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P2",
+          "seed": 3,
+          "operation": 48,
+          "total": 77,
+          "parts": [
+            18,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 8,
+            "handled": 8,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 39.249,
+          "errors": 14,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              18,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 77,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P2",
+          "seed": 4,
+          "operation": 51,
+          "total": 80,
+          "parts": [
+            21,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 6,
+            "handled": 6,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 32.707,
+          "errors": 12,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              21,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 80,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P3",
+          "seed": 0,
+          "operation": 63,
+          "total": 92,
+          "parts": [
+            39,
+            14,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 6
+          },
+          "completed": true,
+          "duration": 58.419,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              39,
+              14,
+              19,
+              10,
+              10
+            ],
+            "total": 92,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P3",
+          "seed": 1,
+          "operation": 63,
+          "total": 92,
+          "parts": [
+            39,
+            14,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 6
+          },
+          "completed": true,
+          "duration": 58.419,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              39,
+              14,
+              19,
+              10,
+              10
+            ],
+            "total": 92,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P3",
+          "seed": 2,
+          "operation": 66,
+          "total": 95,
+          "parts": [
+            39,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 39.317,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              39,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 95,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P3",
+          "seed": 3,
+          "operation": 66,
+          "total": 95,
+          "parts": [
+            39,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 39.317,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              39,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 95,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P3",
+          "seed": 4,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 39.317,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P4",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.476,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P4",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.476,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P4",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 21.896,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P4",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 21.896,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P4",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 21.896,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P5",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.476,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P5",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.476,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P5",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 21.896,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P5",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 21.896,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 5,
+          "profile": "P5",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 21.896,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P1",
+          "seed": 0,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "move",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 45.055,
+          "errors": 0,
+          "issue": "no epilogue: P1 / move",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P1",
+          "seed": 1,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P1",
+          "seed": 2,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P1",
+          "seed": 3,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P1",
+          "seed": 4,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P2",
+          "seed": 0,
+          "operation": 56,
+          "total": 69,
+          "parts": [
+            26,
+            20,
+            3,
+            10,
+            10
+          ],
+          "grade": "Удовлетворительно",
+          "complications": {
+            "active": null,
+            "count": 5,
+            "handled": 5,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 30.897,
+          "errors": 9,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              26,
+              20,
+              3,
+              10,
+              10
+            ],
+            "total": 69,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P2",
+          "seed": 1,
+          "operation": 65,
+          "total": 78,
+          "parts": [
+            35,
+            20,
+            3,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.597,
+          "errors": 5,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              35,
+              20,
+              3,
+              10,
+              10
+            ],
+            "total": 78,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P2",
+          "seed": 2,
+          "operation": 55,
+          "total": 68,
+          "parts": [
+            25,
+            20,
+            3,
+            10,
+            10
+          ],
+          "grade": "Удовлетворительно",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 17.585,
+          "errors": 11,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              25,
+              20,
+              3,
+              10,
+              10
+            ],
+            "total": 68,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P2",
+          "seed": 3,
+          "operation": 66,
+          "total": 79,
+          "parts": [
+            36,
+            20,
+            3,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.597,
+          "errors": 4,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              36,
+              20,
+              3,
+              10,
+              10
+            ],
+            "total": 79,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P2",
+          "seed": 4,
+          "operation": 63,
+          "total": 76,
+          "parts": [
+            33,
+            20,
+            3,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 16.715,
+          "errors": 6,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              33,
+              20,
+              3,
+              10,
+              10
+            ],
+            "total": 76,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P3",
+          "seed": 0,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 40.771,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P3",
+          "seed": 1,
+          "operation": 69,
+          "total": 98,
+          "parts": [
+            39,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 21.669,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              39,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 98,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P3",
+          "seed": 2,
+          "operation": 69,
+          "total": 98,
+          "parts": [
+            39,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 21.579,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              39,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 98,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P3",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 21.579,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P3",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 21.669,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P4",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 23.285,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P4",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P4",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P4",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P4",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P5",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 23.285,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P5",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P5",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P5",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 6,
+          "profile": "P5",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 0,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 20.705,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P1",
+          "seed": 0,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "drop",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 35.695,
+          "errors": 0,
+          "issue": "no epilogue: P1 / drop",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P1",
+          "seed": 1,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "drop",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 35.695,
+          "errors": 0,
+          "issue": "no epilogue: P1 / drop",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P1",
+          "seed": 2,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 42.293,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P1",
+          "seed": 3,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 42.293,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P1",
+          "seed": 4,
+          "operation": 70,
+          "total": 84,
+          "parts": [
+            40,
+            20,
+            4,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": "bleeding",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 42.293,
+          "errors": 0,
+          "issue": "no epilogue: P1 / bleeding",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              4,
+              10,
+              10
+            ],
+            "total": 84,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P2",
+          "seed": 0,
+          "operation": 58,
+          "total": 77,
+          "parts": [
+            28,
+            20,
+            9,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 6,
+            "handled": 6,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 34.493,
+          "errors": 8,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              28,
+              20,
+              9,
+              10,
+              10
+            ],
+            "total": 77,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P2",
+          "seed": 1,
+          "operation": 66,
+          "total": 85,
+          "parts": [
+            36,
+            20,
+            9,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.167,
+          "errors": 3,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              36,
+              20,
+              9,
+              10,
+              10
+            ],
+            "total": 85,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P2",
+          "seed": 2,
+          "operation": 54,
+          "total": 73,
+          "parts": [
+            24,
+            20,
+            9,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 26.923,
+          "errors": 16,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              24,
+              20,
+              9,
+              10,
+              10
+            ],
+            "total": 73,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P2",
+          "seed": 3,
+          "operation": 58,
+          "total": 77,
+          "parts": [
+            28,
+            20,
+            9,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 4,
+            "handled": 4,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 29.125,
+          "errors": 9,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              28,
+              20,
+              9,
+              10,
+              10
+            ],
+            "total": 77,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P2",
+          "seed": 4,
+          "operation": 53,
+          "total": 72,
+          "parts": [
+            23,
+            20,
+            9,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 7,
+            "handled": 7,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 39.271,
+          "errors": 11,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              23,
+              20,
+              9,
+              10,
+              10
+            ],
+            "total": 72,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P3",
+          "seed": 0,
+          "operation": 64,
+          "total": 93,
+          "parts": [
+            40,
+            14,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 6
+          },
+          "completed": true,
+          "duration": 60.25,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              14,
+              19,
+              10,
+              10
+            ],
+            "total": 93,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P3",
+          "seed": 1,
+          "operation": 64,
+          "total": 93,
+          "parts": [
+            40,
+            14,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 6
+          },
+          "completed": true,
+          "duration": 60.25,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              14,
+              19,
+              10,
+              10
+            ],
+            "total": 93,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P3",
+          "seed": 2,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 41.772,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P3",
+          "seed": 3,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 41.772,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P3",
+          "seed": 4,
+          "operation": 67,
+          "total": 96,
+          "parts": [
+            40,
+            17,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 3
+          },
+          "completed": true,
+          "duration": 41.772,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              17,
+              19,
+              10,
+              10
+            ],
+            "total": 96,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P4",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 26.377,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P4",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 26.377,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P4",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.421,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P4",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.421,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P4",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.421,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P5",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 26.377,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P5",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 26.377,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P5",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.421,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P5",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.421,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 7,
+          "profile": "P5",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 1,
+            "handled": 1,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 24.421,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P1",
+          "seed": 0,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "drop",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 36.914,
+          "errors": 0,
+          "issue": "no epilogue: P1 / drop",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P1",
+          "seed": 1,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "drop",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 36.914,
+          "errors": 0,
+          "issue": "no epilogue: P1 / drop",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P1",
+          "seed": 2,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "drop",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 36.914,
+          "errors": 0,
+          "issue": "no epilogue: P1 / drop",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P1",
+          "seed": 3,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "drop",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 36.914,
+          "errors": 0,
+          "issue": "no epilogue: P1 / drop",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P1",
+          "seed": 4,
+          "operation": 70,
+          "total": 94,
+          "parts": [
+            40,
+            20,
+            14,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": "move",
+            "count": 1,
+            "handled": 0,
+            "loss": 0
+          },
+          "completed": false,
+          "duration": 42.845,
+          "errors": 0,
+          "issue": "no epilogue: P1 / move",
+          "before": {
+            "complete": false,
+            "parts": [
+              40,
+              20,
+              14,
+              10,
+              10
+            ],
+            "total": 94,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P2",
+          "seed": 0,
+          "operation": 57,
+          "total": 86,
+          "parts": [
+            27,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 6,
+            "handled": 6,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 38.647,
+          "errors": 9,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              27,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 86,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P2",
+          "seed": 1,
+          "operation": 57,
+          "total": 86,
+          "parts": [
+            27,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 25.349,
+          "errors": 11,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              27,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 86,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P2",
+          "seed": 2,
+          "operation": 50,
+          "total": 79,
+          "parts": [
+            20,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 30.267,
+          "errors": 14,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              20,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 79,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P2",
+          "seed": 3,
+          "operation": 57,
+          "total": 86,
+          "parts": [
+            27,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 5,
+            "handled": 5,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 35.107,
+          "errors": 12,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              27,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 86,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P2",
+          "seed": 4,
+          "operation": 48,
+          "total": 77,
+          "parts": [
+            18,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 7,
+            "handled": 7,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 45.597,
+          "errors": 15,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              18,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 77,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P3",
+          "seed": 0,
+          "operation": 60,
+          "total": 89,
+          "parts": [
+            39,
+            11,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 9
+          },
+          "completed": true,
+          "duration": 87.267,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              39,
+              11,
+              19,
+              10,
+              10
+            ],
+            "total": 89,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P3",
+          "seed": 1,
+          "operation": 59,
+          "total": 88,
+          "parts": [
+            38,
+            11,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 9
+          },
+          "completed": true,
+          "duration": 88.463,
+          "errors": 2,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              38,
+              11,
+              19,
+              10,
+              10
+            ],
+            "total": 88,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P3",
+          "seed": 2,
+          "operation": 61,
+          "total": 90,
+          "parts": [
+            40,
+            11,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 9
+          },
+          "completed": true,
+          "duration": 87.267,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              11,
+              19,
+              10,
+              10
+            ],
+            "total": 90,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P3",
+          "seed": 3,
+          "operation": 60,
+          "total": 89,
+          "parts": [
+            39,
+            11,
+            19,
+            10,
+            10
+          ],
+          "grade": "Хорошо",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 9
+          },
+          "completed": true,
+          "duration": 87.177,
+          "errors": 1,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              39,
+              11,
+              19,
+              10,
+              10
+            ],
+            "total": 89,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P3",
+          "seed": 4,
+          "operation": 64,
+          "total": 93,
+          "parts": [
+            40,
+            14,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 6
+          },
+          "completed": true,
+          "duration": 70.767,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              14,
+              19,
+              10,
+              10
+            ],
+            "total": 93,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P4",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 36.491,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P4",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 36.491,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P4",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 36.491,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P4",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 36.491,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P4",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 36.491,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P5",
+          "seed": 0,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 36.491,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P5",
+          "seed": 1,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 36.491,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P5",
+          "seed": 2,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 36.491,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P5",
+          "seed": 3,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 3,
+            "handled": 3,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 36.491,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        },
+        {
+          "patient": 8,
+          "profile": "P5",
+          "seed": 4,
+          "operation": 70,
+          "total": 99,
+          "parts": [
+            40,
+            20,
+            19,
+            10,
+            10
+          ],
+          "grade": "Отлично",
+          "complications": {
+            "active": null,
+            "count": 2,
+            "handled": 2,
+            "loss": 0
+          },
+          "completed": true,
+          "duration": 36.491,
+          "errors": 0,
+          "issue": null,
+          "before": {
+            "complete": true,
+            "parts": [
+              40,
+              20,
+              19,
+              10,
+              10
+            ],
+            "total": 99,
+            "equal": true
+          }
+        }
+      ]
+    }
+  }
+}

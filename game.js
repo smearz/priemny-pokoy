@@ -35,7 +35,8 @@ for(const [i,key] of names.entries()){
 }
 const {dialogue:D,patients:P,balance:B,tools:T}=data;
 for(const [key,f] of failures) warn(D.fileError+' data/'+key+'.json, '+D.field+' '+f+'. '+D.fallback);
-const storageKey='priem-1986.1', clean=()=>({best:{},completed:[],volume:B.volume,mute:false,music:true,pressure:{},seen:[],practice:{},keepsakes:{},length:B.dayLength,days:0,guide:true});
+const C=D.campaign;
+const storageKey='priem-1986.1', clean=()=>({best:{},completed:[],volume:B.volume,mute:false,music:true,pressure:{},seen:[],practice:{},keepsakes:{},week:null,days:0,guide:true});
 let save=clean(), warned=false;
 function storageFail(){if(!warned)warn(D.savedFail);warned=true;}
 function loadSave(){
@@ -46,7 +47,7 @@ function loadSave(){
   if(!record(prev))return;
   for(const key of ['mute','music','guide'])if(typeof prev[key]==='boolean')save[key]=prev[key];
   if(Number.isFinite(prev.volume)&&prev.volume>=0&&prev.volume<=100)save.volume=prev.volume;
-  if([3,4,5].includes(prev.length))save.length=prev.length;
+  save.week=clinicShift.restore(C,B.grades,prev.week);
   if(Number.isSafeInteger(prev.days)&&prev.days>=0)save.days=prev.days;
   if(Array.isArray(prev.seen))save.seen=[...new Set(prev.seen.filter(id=>typeof id==='string'&&(id==='support'||Object.hasOwn(T,id))))];
   for(const id of save.seen)save.practice[id]=prev.practice?.[id]===2?2:1;
@@ -107,6 +108,7 @@ const icon=id=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d
 const btn=(a,t,c='',extra='')=>'<button data-act="'+a+'" class="'+c+'" '+extra+'>'+t+'</button>';
 const primary=(a,t)=>btn(a,t+icon('next'),'primary');
 const img=(name,c='')=>'<img draggable="false" class="'+c+'" src="assets/'+name+'.svg" alt="">';
+const portrait=p=>img((p.id>8?'visit':'person')+p.id);
 const num=n=>String(n).padStart(2,'0');
 let state='',life,session,run,paused=false,debug=false,zones=false,op,idleTimer,lastActive;
 const listen=(target,type,fn,opts={})=>target.addEventListener(type,fn,{...opts,signal:life.signal});
@@ -120,7 +122,8 @@ function visitHeader(){
   const p=session?.p, treating=state==='operation'||state==='epilogue';
   const later=treating&&p?.followUp&&session.step>=p.followUp.after;
   $('#top .brand span').textContent=treating&&p?.inpatient?D.hospital:D.clinic;
-  $('#top .date').textContent=later?p.followUp.when:D.date;
+  const week=state==='menu'?save.week:run?.week;
+  $('#top .date').textContent=later?p.followUp.when:week?C.days[week.day].date:D.date;
 }
 function chrome(){
   const home=state==='menu', hard=state==='operation'&&session.pressure==='hard';
@@ -131,8 +134,10 @@ function chrome(){
   $('#foot').innerHTML=(home?btn('lesson',icon('book')+(save.completed.includes(1)?D.repeat:D.lesson),'plain')+room:progress())+btn('author',icon('pen')+D.author,'plain'+(debug?' on':''));
 }
 function progress(){
+  if(state==='operation'&&session.firstAid)return '<div class="route"><span class="now">Первая помощь</span>Опрос после остановки кровотечения</div>';
   const pos=['interview','card','operation','epilogue'].indexOf(state);
-  return '<div class="route">'+(run.day?D.day+' '+(run.index+1)+' / '+run.ids.length:D.solo)+
+  const status=run.week?D.day+' '+(run.week.day+1)+' / 5'+(session?' · '+C.patient+' '+(run.index+1)+' / '+run.ids.length:''):D.solo;
+  return '<div class="route">'+(state==='story'&&run.week.phase==='prologue'?C.prologue:status)+
     (pos>=0?D.phases.map((t,i)=>'<span class="'+(pos===i?'now':'')+'">'+t+'</span>').join(''):'')+'</div>';
 }
 document.addEventListener('input',e=>{
@@ -141,18 +146,22 @@ document.addEventListener('input',e=>{
 function newRun(ids,day=false,guide=false){
   run={ids,index:0,results:[],day,guide};newPatient();
 }
-function newPatient(){
+function newPatient(ward=false){
   const id=run.ids[run.index],p=P[id-1];
-  session={p,lesson:run.guide&&id===1,finale:run.day&&id===P.length,independent:0,trust:100,asked:[],line:p.story,shown:[],proof:false,
+  session={p,lesson:run.guide&&id===1,finale:run.day&&id===8,chapter:run.week?.day,dayIndex:run.week?.day??save.days,independent:0,trust:100,asked:[],line:p.story,shown:[],proof:false,
     tests:[],vouchers:p.vouchers,diagnosis:'',risk:false,pressure:save.pressure[id]||p.pressure,
     errors:0,precision:100,handled:0,incidents:0,compLoss:0,time:0,step:0,pulse:B.firstPulse,branch:-1};
-  go(run.day?'corridor':'interview');
+  session.kit=clinicShift.kit(P,run.week||save.week);
+  session.practice=run.week?{}:{...save.practice};
+  if(run.week)for(const name of session.kit)session.practice[name]=Math.min(2,run.week.records.filter(r=>!r.skipped&&P[r.id-1].tools.includes(name)).length);
+  session.firstAid=ward&&session.finale;
+  go(session.firstAid?'operation':run.day&&!ward?'corridor':'interview');
 }
 function score(){
   const s=session,p=s.p,[dx,invest,saved]=B.diagnosticPoints;
   const grades=[s.precision/100,Math.max(0,1-s.compLoss/B.weights[1]),
-    ((s.diagnosis===p.diagnosis?dx:0)+(s.risk?invest:0)+saved*(p.vouchers?s.vouchers/p.vouchers:1))/(dx+invest+saved),
-    s.trust/100,Math.max(0,1-Math.max(0,s.time-p.tools.length*B.secondsPerStep)*B.pressure[s.pressure][1]/100)];
+    ((s.diagnosis===p.diagnosis?dx:0)+(s.risk?invest:0)+saved*(s.proof&&s.risk&&s.tests.every(i=>p.tests[i].useful)?1:0))/(dx+invest+saved),
+    s.trust/100,Math.max(0,1-(s.rush||0)/B.weights[4]-Math.max(0,s.time-(s.thinking||0)-p.tools.length*B.secondsPerStep)*B.pressure[s.pressure][1]/100)];
   const parts=grades.map((v,i)=>Math.round(v*B.weights[i])||0);
   const total=parts.reduce((a,b)=>a+b,0);
   return {parts,total,grade:B.grades.filter(n=>total>=n).length};
@@ -180,15 +189,32 @@ function pause(){
   popupBox('<h2>'+D.pause+'</h2><p>'+D.pauseLine+'</p><div class="actions">'+primary('close',D.resume)+btn('leave',D.menu,'outline')+'</div>');
 }
 function home(){
-  main.innerHTML='<div class="heroArt">'+img('clinic')+img('intern')+'</div><section class="intro"><h1>'+img('wordmark')+'<span>'+D.title+'</span></h1><p>'+D.intro+'</p><div class="actions">'+primary('day',D.start)+btn('list',icon('list')+D.list,'outline')+'</div><div class="dayOpts" title="'+D.dayHelp+'"><div class="seg">'+[3,4,5].map(n=>btn('length:'+n,n,save.length===n?'active':'')).join('')+'</div>'+D.size+'</div><label class="guide"><input type="checkbox" '+(save.guide?'checked':'')+' id="guide">'+D.lessonToggle+'</label></section>';
+  const w=save.week,done=w?.phase==='done';
+  const action=!w?D.start:done?C.revisit:C.continue;
+  main.innerHTML='<div class="heroArt">'+img('clinic')+img('intern')+'</div><section class="intro"><h1>'+img('wordmark')+'<span>'+D.title+'</span></h1>'+
+    '<p>'+(done?C.afterLine:w&&w.phase!=='prologue'?C.resumeLine:D.intro)+'</p><div class="weekName">'+campaignTitle(w)+'</div>'+weekStrip(w)+
+    '<div class="actions">'+primary('day',action)+btn('list',icon('list')+D.list,'outline')+'</div>'+
+    '<div class="settings"><label class="guide"><input type="checkbox" '+(save.guide?'checked':'')+' id="guide">'+D.lessonToggle+'</label>'+
+    (w?btn('restart',C.again,'plain compact'):'')+'</div></section>';
   $('#guide').onchange=e=>{save.guide=e.target.checked;store();};
 }
+function replayOpen(id){
+  return id===1||debug||save.week?.records.some(r=>r.id===id&&!r.skipped);
+}
 function menuList(){
-  main.innerHTML='<div class="titlebar"><h2>'+D.patients+'</h2>'+btn('back',icon('back')+D.back,'plain')+'</div><div class="roster">'+P.map(p=>btn('patient:'+p.id,img('person'+p.id)+'<div><small>№ '+num(p.id)+'</small><strong>'+p.name+'</strong><span>'+(save.best[p.id]?D.grades[save.best[p.id].grade]+' · '+save.best[p.id].total:D.unseen)+'</span></div>'+icon('next'),'entry')).join('')+'</div>';
+  const issued=clinicShift.kit(P,save.week);
+  main.innerHTML='<div class="titlebar"><h2>'+D.patients+'</h2>'+btn('back',icon('back')+D.back,'plain')+'</div>'+
+    '<p class="kitNote">Повторный приём открывается после выписки. Выдано инструментов за неделю · '+issued.size+' / '+Object.keys(T).length+'</p>'+
+    '<div class="roster">'+clinicShift.sort(P).map(p=>{
+      const open=replayOpen(p.id),day=C.days.find(d=>d.ids.includes(p.id));
+      return btn('patient:'+p.id,portrait(p)+'<div><small>'+day.week+' · № '+num(p.id)+'</small><strong>'+p.name+'</strong><span>'+
+        (!open?'После выписки':save.best[p.id]?D.grades[save.best[p.id].grade]+' · '+save.best[p.id].total:D.unseen)+'</span></div>'+icon('next'),'entry',open?'':'disabled');
+    }).join('')+'</div>';
 }
 function keepsake(id){
   const p=P[id-1];
-  return save.keepsakes[id]===1?p.alternate:p.keepsake;
+  const weekEntry=run?.week?.records.find(r=>r.id===id&&!r.skipped);
+  return (weekEntry?.branch??save.keepsakes[id])===1?p.alternate:p.keepsake;
 }
 function giftButton(id,mode){
   const item=keepsake(id);
@@ -200,14 +226,14 @@ function shelf(ids,mode='ledge'){
   return '<div class="shelf '+mode+'">'+ids.map(id=>giftButton(id,mode)).join('')+'</div>';
 }
 function dayShelf(){
-  return shelf(run.results.filter(r=>!r.skipped).map(r=>r.id));
+  return shelf(run.results.filter(r=>!r.skipped&&r.id!==8).map(r=>r.id));
 }
 function room(){
   const ids=Object.keys(save.keepsakes).map(Number);
   const recent=ids.includes(save.lastVisit)?keepsake(save.lastVisit):null;
   main.innerHTML='<div class="titlebar"><h2>'+D.room+'</h2>'+btn('back',icon('back')+D.back,'plain')+'</div>'+
     '<div class="staffroom"><aside>'+img('person9')+'<blockquote>'+(recent?.line||D.roomLine)+'</blockquote></aside><div class="cupboard">'+
-    shelf(ids.slice(0,4),'wood')+shelf(ids.slice(4),'wood')+'</div></div>';
+    Array.from({length:Math.ceil(ids.length/4)},(_,i)=>shelf(ids.slice(i*4,i*4+4),'wood')).join('')+'</div></div>';
 }
 function lookAt(id){
   const item=keepsake(id);
@@ -215,22 +241,194 @@ function lookAt(id){
   if(reaction)reaction.textContent=item.line;
   popupBox('<div class="memory"><div class="label">'+D.kept+' · № '+num(id)+'</div>'+img('keepsakes/'+item.art)+'<h3>'+item.title+'</h3><b>'+P[id-1].fullName+'</b><p>'+item.note+'</p>'+btn('close',D.backShelf,'outline compact')+'</div>');
 }
-function startDay(){
-  const pool=P.slice(1,-1).map(p=>p.id),take=save.length-2;
-  const mid=Array.from({length:take},(_,i)=>pool[(save.days*take+i)%pool.length]).sort((a,b)=>a-b);
-  newRun([1,...mid,P.length],true,save.guide);
+// Between appointments the only mutable campaign state is the saved journal.
+function continueWeek(phase,frame=0){
+  if(!save.week)save.week=clinicShift.fresh();
+  const w=save.week;
+  if(phase)Object.assign(w,{phase,frame});
+  if(w.phase==='dawn'&&w.day===0)w.phase='visit';
+  if(w.phase==='done'){w.phase='ending';delete w.tape;}
+  const results=w.records.slice(clinicShift.offset(C,w.day));
+  run={day:true,ids:C.days[w.day].ids,index:results.length,results,guide:save.guide,week:w};
+  session=null;
+  store();
+  if(w.phase==='visit')newPatient();
+  else go(w.phase==='summary'?'summary':'story');
+}
+function advanceStory(){
+  const {phase,frame}=run.week;
+  if(phase==='prologue')return frame+1<C.prologueFrames.length?continueWeek(phase,frame+1):continueWeek('dawn');
+  if(phase==='dawn')return continueWeek('visit');
+  if(phase==='crisis')return newPatient(true);
+  if(phase==='ending'&&frame===1&&run.week.tape==null)return;
+  if(phase==='ending'&&frame<3)return continueWeek(phase,frame+1);
+  if(phase==='ending'){
+    Object.assign(run.week,{phase:'done',frame:0});store();go('menu');
+  }
+}
+function weekStrip(w){
+  const done=w?.phase==='done'||w?.phase==='ending';
+  return '<div class="weekstrip">'+C.days.map((d,i)=>{
+    const past=done||i<w?.day||i===w?.day&&w?.phase==='summary';
+    return '<span class="'+(past?'past':i===(w?.day??0)?'current':'')+'">'+
+      (past?'✓ ':'')+['ПН','ВТ','СР','ЧТ','ПТ'][i]+' '+d.date.slice(0,2)+'</span>';
+  }).join('')+'</div>';
+}
+function campaignTitle(w){
+  if(!w)return C.caption;
+  if(w.phase==='prologue')return C.prologue+' · '+C.prologueFrames[w.frame][1];
+  if(w.phase==='done')return C.finishLine;
+  if(w.phase==='ending')return C.ending;
+  if(w.phase==='crisis')return C.alarm+' · '+P[7].name;
+  const day=C.days[w.day],n=w.records.length-clinicShift.offset(C,w.day);
+  return D.day+' '+(w.day+1)+' · '+day.title+' · '+(w.phase==='summary'?D.total:C.patient+' '+(n+1)+' / '+day.ids.length);
+}
+function shot(art){
+  const layers={
+    desk:['corridor','person9'],nurse:['corridor','person9'],office:['week/cabinet','person10'],
+    last:['corridor','person9'],receipt:['corridor','person8']
+  };
+  if(layers[art]){
+    const [bg,person]=layers[art];
+    return '<div class="still '+art+'">'+img(bg)+img(person,'actor')+'</div>';
+  }
+  if(['morning','water','chess','film'].includes(art)){
+    const props={morning:'chalk',water:'ticket',chess:'rook',film:'film'};
+    return '<div class="still tableStill '+art+'">'+img('week/table')+img('keepsakes/'+props[art],'prop')+'</div>';
+  }
+  const tape=art==='playing'||art==='tape';
+  const scene=img('week/'+(tape?(run.week.phase==='ending'?'side-b':'tape'):art));
+  if(art==='tape')return btn('storyNext',scene,'still tape','aria-label="'+C.prologueFrames[5][6]+'"');
+  return '<div class="still '+art+'">'+scene+'</div>';
+}
+function exchange(who,line){
+  return '<p class="exchange"><b>'+who+'</b>'+line+'</p>';
+}
+function passage(art,label,title,body,action,extra=''){
+  main.innerHTML='<div class="spread">'+shot(art)+'<section><div class="label">'+label+'</div><h2>'+title+
+    '</h2>'+body+'<div class="actions">'+primary('storyNext',action)+extra+'</div></section></div>';
+}
+function story(){
+  const w=run.week,d=C.days[w.day],n=w.frame;
+  if(w.phase==='prologue'){
+    const [art,title,who,line,replyBy,reply,action]=C.prologueFrames[n];
+    const label=C.prologue+' · '+(n+1)+' / '+C.prologueFrames.length;
+    return passage(art,label,title,exchange(who,line)+exchange(replyBy,reply),action,btn('skipIntro',C.skip,'plain compact'));
+  }
+  if(w.phase==='dawn'){
+    const label=D.day+' '+(w.day+1)+' · '+d.week+' · '+d.date.split(' 1986')[0];
+    return passage(d.art,label,d.title,weekStrip(w)+'<p class="narration">'+d.detail+'</p>'+exchange(D.tamara,d.line),
+      C.startDay);
+  }
+  if(w.phase==='crisis'){
+    const issue=w.records.find(r=>r.id===14),index=issue?.held?3:issue?.recovered?4:w.orders.includes('copy')?6:
+      w.orders.includes('sign')?0:issue?.proof?2:w.records.some(r=>r.grade<2)?5:1;
+    const [who,line]=clinicShift.select(D,'finish',index);
+    return passage('broken',d.week+' · '+C.atDoor,C.alarm,'<p class="narration">'+C.crack+'</p>'+exchange(D[who],line),C.toInspector);
+  }
+  const last=w.records.at(-1),branch=last.skipped?2:last.branch;
+  if(n===0){
+    const note=last.skipped?'':C.notices[branch===1?w.orders.includes('copy')?5:0:last.paper===1?3:w.records.find(r=>r.id===3)?.sheet===0?2:w.records.find(r=>r.id===9)?.proof?1:4];
+    const file=last.paper===1&&branch===1?'На приложенном листе время дежурства и инициалы Тамары. Она кладёт запись рядом с чистовым актом.':C.files[last.paper??2];
+    const trail=last.skipped?C.noReport:[file,...w.orders.map(job=>(job==='copy'?D.paperTrail:D.signedTrail)[branch]),D.diary[branch]].join(' ');
+    return passage(branch===2?'last':'receipt',C.ending+' · '+d.week,C.endTitle[branch],
+      '<p class="narration">'+C.endLine[branch]+'</p>'+exchange(branch===2?D.tamara:D.inspector,C.endQuote[branch]+(note?' '+note:''))+
+      '<p class="diary">'+trail+'</p>',C.nextRecord,last.skipped?'':giftButton(8,'ledge'));
+  }
+  if(n===1){
+    const choices=clinicShift.recordings(w);
+    const list=choices.map(id=>btn('tape:'+id,id?P[id-1].name:'Оставить паузу','choice tapeChoice'+(w.tape===id?' chosen':''),'aria-pressed="'+(w.tape===id)+'"')).join('');
+    passage('playing',C.ending+' · '+C.cassette,C.two,'<p class="narration">'+C.tapeEnd+'</p>'+
+    exchange(D.prof,C.lastWord)+'<div class="label">О чём рассказать?</div>'+list,C.record);
+    $('main [data-act="storyNext"]').disabled=w.tape==null;return;
+  }
+  if(n===2){
+    const id=w.tape??clinicShift.recordings(w)[0],message=C.recordings[id?P[id-1].callback_tags[0]:'none'];
+    return passage('playing',C.ending+' · '+C.toTape,C.answer,'<blockquote>'+message+'</blockquote>'+
+      '<p class="diary">'+(C.lastAction[branch]||'')+'</p><p class="narration">'+C.click+'</p>'+exchange(C.beforeCrash,C.waiting),C.nextRoom);
+  }
+  const completed=w.records.filter(r=>!r.skipped);
+  const totals=[[C.visits,completed.length+' / '+w.records.length],[C.proof,completed.filter(r=>r.proof).length+' / '+w.records.length],
+    [C.grade,Math.round(w.records.reduce((n,r)=>n+r.total,0)/w.records.length)]];
+  return passage('last',C.ending+' · '+C.journal,C.finishLine,'<p class="narration">'+C.lastScene+'</p>'+
+    totals.map(([k,v])=>'<div class="row">'+k+'<b>'+v+'</b></div>').join('')+exchange(D.tamara,C.last),C.lastButton);
+}
+function postVisit(row){
+  const [who,line,m]=clinicShift.select(D,'after',run.week.day,{...row,tags:P[row.id-1].callback_tags});
+  if(!row.proof&&!row.skipped&&P[row.id-1].unknown){
+    return {who:'tamara',name:D.tamara,phone:false,line:P[row.id-1].unknown,m:{...m,replyBy:'boss',reply:C.unknownReply[row.id%3]}};
+  }
+  const phone=who==='inspector'&&run.week.day<4;
+  return {who,line,m,phone,name:phone?D.inspector+' · '+C.phone:D[who]};
 }
 function corridor(){
-  const i=run.index,last=i===run.ids.length-1,mid=i>=Math.floor(run.ids.length/2);
-  const [who,line]=!i?['tamara',D.first]:last?['boss',D.bossNear]:i===run.ids.length-2?D.scenes[2]:mid?D.scenes[3]:D.scenes[(i-1+save.days)%2];
+  const i=run.index,w=run.week,day=C.days[w.day],previous=run.results.at(-1);
+  const opening=clinicShift.select(D,'opening',w.day);
+  const {who,line,m,phone}=previous?postVisit(previous):{who:opening[0],line:opening[1],m:opening[2]};
   const id={tamara:9,boss:10,inspector:8}[who];
-  main.innerHTML='<div class="scene"><div class="hall">'+img('corridor')+(mid&&!last&&who!=='inspector'?img('inspector','shadowMan'):'')+img('person'+id,'speaker')+dayShelf()+'</div><section><div class="label">'+D.corridor+' · '+D.day+' '+(i+1)+' / '+run.ids.length+'</div><h2>'+D[who]+'</h2><blockquote>'+line+'</blockquote><div class="label">'+D.patients+' · № '+num(session.p.id)+'</div><h3>'+session.p.name+'</h3>'+primary('accept',D.accept)+'</section></div>';
+  const job=m.job&&D.orders[m.job];
+  const errand=!job?'':w.orders.includes(m.job)?'<span class="copyNote">✓ '+job.done+'</span>':
+    btn('errand:'+m.job,icon('pen')+job.button,'outline compact','title="'+D.work+'"');
+  const first=session.p.id===1;
+  const found=id=>w.records.find(r=>r.id===id&&!r.skipped);
+  const review=found(9)?.proof?'Строку для вечерников оставили. В шесть я сам проверю. ':'';
+  const checks=w.day===4&&i===0?exchange(D.inspector,review+(w.orders.length?w.orders.map(key=>D.orders[key].echo).join(' '):D.checks[w.records.filter(r=>r.proof).length%D.checks.length])):'';
+  const letter=w.day===2&&i===0&&found(3)?'<div class="diary">На вчерашнем бланке '+(found(3).sheet===0?'ваша пометка. Оба листа на месте.':'две разные записи. Пришлось оставить обе.')+' А в списке дежурных всего одна фамилия.</div>':'';
+  const remember=previous?.id===11&&!previous.skipped?btn('listen',icon('cassette')+' Кассета','plain compact'):'';
+  const welcome=first?'<p class="narration">'+day.detail+'</p>'+exchange(D.tamara,day.line):'';
+
+  main.innerHTML='<div class="scene"><div class="hall">'+img('corridor')+
+    (w.day===4&&!session.finale&&who!=='inspector'?img('inspector','shadowMan'):'')+
+    img(phone?'week/phone':'person'+id,'speaker'+(phone?' handset':''))+dayShelf()+
+    '</div><section><div class="label">'+day.week+' · '+C.patient+' '+(i+1)+' / '+run.ids.length+'</div><h2>'+(first?day.title:D[who])+
+    '</h2>'+(phone?'<small class="wire">'+C.phone+'</small>':'')+welcome+'<blockquote>'+line+'</blockquote>'+letter+exchange(D[m.replyBy],m.reply)+checks+
+    (session.finale?'':'<div class="label">'+D.patients+' · № '+num(session.p.id)+'</div><h3>'+session.p.name+'</h3>')+
+    '<div class="actions">'+primary('accept',session.finale?C.call:D.accept)+errand+remember+(first&&!w.orders.includes('copy')?btn('readIntro',C.prologue,'plain compact'):'')+'</div></section></div>';
+}
+function logVisit(row){
+  run.results.push(row);
+  if(!run.day)return;
+  clinicShift.admit(C,run.week,row);
+  if(run.week.phase==='summary')save.days++;
+}
+function summary(){
+  const w=run.week,d=C.days[w.day],final=w.day===C.days.length-1,previous=run.results.at(-1);
+  const avg=Math.round(run.results.reduce((n,r)=>n+r.total,0)/run.ids.length);
+  const skill=run.results.reduce((n,r)=>n+(r.independent||0),0);
+  const together=previous.held||previous.seam==='nurse'||previous.delegated;
+  const closing=w.day===2&&!previous.skipped?
+    (previous.held?'У Брагиной вы вовремя позвали меня. Я держала край, вы освободили проволоку. Даже нитка уцелела.':
+      previous.recovered?'Видели, как у Брагиной след закрылся? Вы его открыли снова. В следующий раз позовите меня.':
+      previous.priority?'У Брагиной вы сперва прижали край. Я только подхватила валик. Завтра дежурим в паре.':d.latePlain):
+    w.day===4?(
+      previous.skipped?C.stopped:
+      previous.rescued?'Дежурный расписался на полях. Под его подписью место осталось. Впишите, с чего вы продолжили.':
+      previous.grade<2?'Устали, доктор. В журнал я сама допишу, где пришлось переделать.':
+      previous.slip?'Два раза кисть ловили. В первый раз из-за портфеля, а во второй уже из-за бинта. Первый виток всё-таки сберегли.':
+      previous.burns?'Помните, как вчера я вам ток отключала? Теперь сами знаете, когда руку поднять. Отметьте в журнале оба края.':
+      together?d.late:'Посмотрите на первый шов за неделю и на этот. Вот теперь можно и халат снять.'):
+    w.day===3&&previous.burns?'Завтра я тоже буду у стола. Только у выключателя никого не будет. Увидите жёлтую риску — поднимите руку.':
+    skill>=Math.ceil(run.ids.length*1.5)&&previous.grade>=2?d.late:d.latePlain;
+  const reaction=final?exchange(D.tamara,closing):(()=>{
+    const {name,line,m}=postVisit(previous);
+    return exchange(name,line)+exchange(D[m.replyBy],m.reply);
+  })();
+  const comment=previous.skipped?C.stopped:closing;
+  const notice=w.orders.length&&[0,2].includes(w.day)&&w.orders.includes(w.day===0?'copy':'sign')?
+    exchange(D.boss,C.receipts[w.day===0?0:1]):'';
+  main.innerHTML='<div class="evening"><section><div class="label">'+d.week+' · '+C.evening+'</div><h2>'+d.title+'</h2>'+
+    (!previous.skipped?'<p class="narration">'+d.close+(w.day===0&&previous.proof?' Тамара вписывает вечерний приём после шести.':'')+'</p>':'')+reaction+notice+
+    (!final?exchange(D.tamara,comment):'')+'</section><div class="summary report"><div class="label">'+D.total+' · '+D.day+' '+(w.day+1)+' / 5</div>'+
+    '<h2>'+D.mean+' · '+avg+'</h2>'+run.results.map(r=>'<div class="row">'+P[r.id-1].name+'<b>'+(r.skipped?D.failed:D.grades[r.grade]+' · '+r.total)+'</b></div>').join('')+
+    (avg>=B.commendation?'<div class="stamp">'+D.thanks+'</div>':'')+dayShelf()+
+    primary('tomorrow',final?C.openEnding:C.nextDay)+(!final?'<p class="label">'+C.tomorrow+' · '+C.days[w.day+1].title+'</p>':'')+'</div></div>';
 }
 function hint(text,who='tamara'){
   return '<div class="note">'+(who==='tamara'?img('person9'):icon('cassette'))+'<div><strong>'+D[who]+'</strong>'+text+'</div></div>';
 }
 function professorHint(){
-  return hint(state==='card'&&session.p.id!==2?D.diagnosticsGuide:session.p.professor,'prof');
+  const p=session.p;
+  return hint(state==='card'?(p.consult||D.consults[p.id-1]):session.follow?p.follow.professor:p.professor,'prof');
 }
 function idle(){
   clearTimeout(idleTimer);
@@ -246,39 +444,50 @@ function idle(){
 function interview(){
   const s=session,p=s.p;
   const reviewing=s.evidence&&!s.proof;
+  const page=s.follow?p.follow:p;
+  const opening=s.follow?page.line:p.story;
+  const trustLimit=s.follow?65:s.asked.length?45:0;
+  const skipLabel=p.follow?D.skipShort+' · '+D.skipLabel+' '+Math.round(Math.min(trustLimit,s.trust)*B.weights[3]/100)+'/10':D.noProof;
+  const round=p.follow?' · '+(s.follow?D.secondRound:D.firstRound):'';
   const cassette=btn('prof',icon('cassette')+D.cassette,'plain prof');
   let right='';
   const recalled=reviewing?s.asked.map(i=>'<small>'+p.questions[i][1]+'</small>').join(''):'';
   if(s.proof) right='<div class="label">'+D.newTruth+'</div><blockquote>'+p.truth+'</blockquote>'+primary('card',D.next);
   else if(reviewing){
     if(s.reply)right='<p class="reply">'+s.reply+'</p>';
-    right+='<div class="label">'+D.evidenceTitle+'</div>'+p.evidence.map((c,i)=>btn('present:'+i,'<b>'+c.title+' <span>'+D.present+' →</span></b>'+c.text,'paperChoice',s.shown.includes(i)?'disabled':'')).join('');
+    right+='<div class="label">'+(s.follow?D.secondTitle:D.evidenceTitle)+'</div>'+page.evidence.map((c,i)=>btn('present:'+i,'<b>'+c.title+' <span>'+D.present+' →</span></b>'+c.text,'paperChoice',s.shown.includes(i)?'disabled':'')).join('');
     right+='<div class="actions">'+btn('ask',icon('back')+D.back,'plain')+cassette+'</div>';
   }
-  else right=p.questions.map(([q],i)=>btn('question:'+i,q+icon('next'),'choice '+(s.asked.includes(i)?'asked':''))).join('')+'<div class="actions">'+btn('evidence',icon('book')+D.inspect,'primary')+(p.id===1?'':btn('card',D.noProof,'plain'))+'</div>';
-  main.innerHTML='<div class="conversation"><section class="portrait">'+img('person'+p.id)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech'+(reviewing?' reviewing':'')+'"><div class="label">№ '+num(p.id)+' / '+p.name+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+(reviewing?p.story:s.line)+'</blockquote>')+(recalled?'<div class="recalled">'+recalled+'</div>':'')+right+
+  else right=p.questions.map(([q],i)=>!s.follow&&i===p.follow?.question?'':btn('question:'+i,(i===p.follow?.question&&!s.asked.includes(i)?'Уточнить · ':'')+q+icon('next'),'choice '+(s.asked.includes(i)?'asked':''))).join('')+'<div class="actions">'+btn('evidence',icon('book')+D.inspect,'primary')+(p.id===1?'':btn('card',skipLabel,'plain','title="'+D.skipCost+'"'))+'</div>';
+  main.innerHTML='<div class="conversation"><section class="portrait">'+portrait(p)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech'+(reviewing?' reviewing':'')+'"><div class="label">№ '+num(p.id)+' / '+p.name+round+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+(reviewing?opening:s.line)+'</blockquote>')+(recalled?'<div class="recalled">'+recalled+'</div>':'')+right+
     (s.proof?'':'<div id="idle">'+(s.lesson?hint(D.evidenceGuide):'')+'</div>'+(reviewing?'':cassette))+'</section></div>';
   idle();
 }
 function card(){
   const s=session,p=s.p;
+  const note=run.week?.orders.map(key=>'<div class="copyNote">'+(key==='copy'?D.orders.copy.note+' · '+p.fullName:D.requestSheet+' · '+D.tamara)+'</div>').join('')||'';
   const tests=p.tests.map((t,i)=>btn('test:'+i,'<span>'+t.name+(t.cost===2?'<small>'+(t.note||D.shortage)+'</small>':'')+'</span><b>'+(s.tests.includes(i)?'✓':t.cost||D.free)+'</b>','choice test '+(s.tests.includes(i)?'checked':''),s.tests.includes(i)||s.vouchers<t.cost?'disabled':'')).join('');
   const results=s.tests.map(i=>{
     const t=p.tests[i];
     return '<p><b>'+t.name+'</b> '+t.result+(t.effect?'<small>✓ '+D.perks[t.effect]+'</small>':'')+'</p>';
   }).join('');
+  const sheet=run.week&&p.id===3?'<div class="sheet"><b>Что отправить на повторную сверку?</b>'+C.recheck.map((line,i)=>btn('sheet:'+i,line,'choice '+(s.sheet===i?'checked':''))).join('')+'</div>':'';
   const choice=p.hypotheses.map((t,i)=>btn('dx:'+i,t,'choice diagnosis '+(s.diagnosis===t?'checked':''))).join('');
-  main.innerHTML='<div class="titlebar"><div><div class="label">'+D.book+' № '+num(p.id)+' · '+D.age+' '+p.age+'</div><h2>'+p.fullName+'</h2></div>'+btn('prof',icon('cassette')+D.cassette,'plain prof')+'</div><div class="cardGrid"><section><div class="label">'+D.tests+'</div><h3>'+(p.vouchers?D.vouchers+' · '+s.vouchers:D.free)+'</h3>'+tests+'</section><section class="results"><div class="label">'+D.results+'</div><p>'+ (s.proof?p.truth:p.story)+'</p>'+(results||'<em>'+D.empty+'</em>')+(s.risk?'<div class="warning">'+D.risk+'<strong>'+riskText()+'</strong></div>':'')+'</section><section><div class="label">'+D.diagnose+'</div>'+choice+
+  main.innerHTML='<div class="titlebar"><div><div class="label">'+D.book+' № '+num(p.id)+' · '+D.age+' '+p.age+'</div><h2>'+p.fullName+'</h2></div>'+btn('prof',icon('cassette')+D.cassette,'plain prof')+'</div><div class="cardGrid"><section><div class="label">'+D.tests+'</div><h3>'+(p.vouchers?D.vouchers+' · '+s.vouchers:D.free)+'</h3>'+tests+'</section><section class="results"><div class="label">'+D.results+'</div>'+note+'<p>'+ (s.proof?p.truth:s.follow?p.follow.line:p.story)+'</p>'+(results||'<em>'+D.empty+'</em>')+sheet+(s.risk?'<div class="warning">'+D.risk+'<strong>'+riskText()+'</strong></div>':'')+'</section><section><div class="label">'+D.diagnose+'</div>'+choice+
     (p.tools.includes('syringe')?'<p>'+D.prescription+' — <b>'+D.drugs[p.drug]+'</b></p>':'')+(p.id===8?pressure(false)+'<small>'+D.hardNote+'</small>':'')+btn('operate',D.operation+icon('next'),'primary',s.diagnosis&&(!s.lesson||s.tests.length)?'':'disabled')+'</section></div><div id="idle">'+(s.lesson?hint(D.cardGuide):p.vouchers?hint(D.voucherGuide):!s.tests.length?hint(D.diagnosticsGuide):'')+'</div>';
   idle();
 }
 function riskText(){
   const p=session.p,risks=p.complications.map(c=>D.riskSigns[c.type]);
   if(p.tools.includes('electrocautery'))risks.push(D.riskSigns.heat);
-  return [...new Set(risks)].join(' · ');
+  return [...new Set(risks)].join(' · ')||'Первый шов сделаете вы. Перевязку закончит Тамара.';
 }
 function operate(){
   const s=session;
+  if(run.week&&s.p.id===3&&!s.doubleChecked&&(!s.proof||s.sheet!==0)){
+    return popupBox('<h2>Сверка в журнале</h2>'+hint('На старой обложке вторая группа. На новом бланке третья. Оба листа сохраню, а обложку надо проверить.')+
+      primary('verifySheet','Отметить обложку и оставить оба листа'));
+  }
   if(s.diagnosis===s.p.diagnosis&&s.risk)return go('operation');
   const wrong=s.diagnosis!==s.p.diagnosis;
   const decisions=wrong?s.p.hypotheses.filter(h=>h!==s.diagnosis)
@@ -291,61 +500,84 @@ function diagnosisNotes(){
   const s=session,p=s.p,correct=s.diagnosis===p.diagnosis;
   const [dx,risk,kept]=B.diagnosticPoints,unit=B.weights[2]/(dx+risk+kept);
   const reasons=[];
+  if(s.rush)reasons.push(D.rushNote+' −'+s.rush);
+  if(s.snag)reasons.push(D.closingExam[p.id===5?'roll':p.id===7?'shard':'latch'].cause);
+  if(s.slip&&p.id!==8)reasons.push(D.closingExam.brace.cause);
+  if(s.burns&&p.id!==8)reasons.push('Перегревов за операцию — '+s.burns);
+  if(s.orderLoss)reasons.push(D.priorityLost+' −'+s.orderLoss);
+  if(!s.proof)reasons.push((s.follow?D.missedHalf:D.missedStory)+' −'+(B.weights[3]-score().parts[3]));
   const lostDx=correct?0:Math.round(unit*dx),lostRisk=s.risk?0:Math.round(unit*risk);
   const lostVouchers=B.weights[2]-score().parts[2]-lostDx-lostRisk;
   if(lostDx)reasons.push(D.dxLoss+(s.diagnosis?' «'+s.diagnosis+'»':'')+' −'+lostDx);
   if(lostRisk)reasons.push(D.riskLoss+' −'+lostRisk);
-  if(lostVouchers>0)reasons.push(D.spent+' '+(p.vouchers-s.vouchers)+'/'+p.vouchers+' (−'+lostVouchers+')');
+  if(lostVouchers>0)reasons.push((!s.risk?'Нет обоснованного исследования':!s.proof?'Не сверили рассказ':'Лишнее направление')+' −'+lostVouchers);
   const tip=p.tests.find(t=>t.useful&&t.cost<=p.vouchers);
   return '<div class="diagnosisNotes"><b>'+(correct?D.correct:D.incorrect)+'</b> '+p.diagnosis+'.'+
     (reasons.length?'<small>'+reasons.join(' · ')+'</small>':'')+
     (!s.risk&&tip?'<small>'+D.advice+' — '+tip.name+'. '+tip.result+'</small>':
       !correct?'<small>'+p.exam+'</small>':s.lastError?'<small>'+D.advice+' · '+s.lastError+'</small>':'')+'</div>';
 }
+function examReview(s){
+  if(!s.p.finalExam||!s.seam)return '';
+  const lines=[
+    s.orderLoss?'Защёлка вышла первой. Край пришлось очистить заново.':
+      s.held?'У защёлки валик держала я.':'Сначала вы прижали край. Защёлка подождала.',
+    s.burns?'Перегревов — '+s.burns+'. Оба края доведены от метки.':'Оба края прошли без перегрева.',
+    s.seam==='nurse'?(s.held?'До второго стежка я валик так и не отпустила.':'После первого стежка край взяла я.'):
+      s.seam==='relief'?'Между стежками помог дежурный.':'Между стежками вы сами прижали край.',
+    s.slip?'Кисть соскользнула. Начало витка сохранили.':'Кисть на месте. Шину поправили между витками.'
+  ];
+  return '<aside class="examReview"><strong>'+D.closingExam.review+'</strong><ol>'+lines.map(t=>'<li>'+t+'</li>').join('')+'</ol></aside>';
+}
 function epilogue(){
   const s=session,p=s.p,sc=score();
   if(p.pretty&&s.branch<0){
-    main.innerHTML='<div class="conversation"><div class="portrait">'+img('person8')+'</div><section class="speech"><div class="label">'+D.phases[3]+'</div><h2>'+D.treat+'</h2><blockquote>'+D.finalNote+'</blockquote>'+D.choices.map((t,i)=>btn('branch:'+i,t+icon('next'),'choice')).join('')+'</section></div>';return;
+    const jobs=run.week?.orders||[],byHand=jobs.includes('copy')?'Аркадий расправил первый лист и положил рядом с чистовым.':'Аркадий подвинул к вам чернильницу. «Синие. Я уж сам распишусь».';
+    const may=!s.proof?'<details class="mayFile"><summary>Заглянуть в майский акт</summary>'+p.evidence.find(e=>e.contradiction).text+'</details>':'';
+    const documents=C.filing.map((label,i)=>i===2||jobs.includes(i===0?'copy':'sign')?btn('paper:'+i,label,'choice '+(s.paper===i?'checked':'')):'').join('');
+    main.innerHTML='<div class="conversation"><div class="portrait">'+img('person8')+'</div><section class="speech"><div class="label">'+D.phases[3]+'</div><h2>'+D.treat+'</h2><blockquote>'+D.finalNote+'</blockquote><p class="diary">'+byHand+'</p>'+may+documents+(s.paper==null?'':D.choices.map((t,i)=>btn('branch:'+i,t+icon('next'),'choice actBranch')).join(''))+'</section></div>';return;
   }
   if(!s.logged){
-    run.results.push({id:p.id,branch:s.branch,independent:s.independent,...sc});s.logged=true;
+    logVisit({id:p.id,...clinicShift.procedure(p.id,s),proof:s.proof,branch:s.branch,independent:s.independent,total:sc.total,grade:sc.grade,
+      ...(s.held?{held:true}:{}),...(s.delegated?{delegated:true}:{}),...(s.priority?{priority:true}:{}),
+      ...(s.orderLoss?{recovered:true}:{}),...(p.id===3?{sheet:s.sheet??2}:{}),...(p.id===8?{paper:s.paper??2}:{})});s.logged=true;
     save.keepsakes[p.id]=s.branch===1?1:0;save.lastVisit=p.id;
     if(!save.best[p.id]||save.best[p.id].total<sc.total)save.best[p.id]=sc;
     if(!save.completed.includes(p.id))save.completed.push(p.id);
     store();
   }
-  main.innerHTML='<div class="wrapup"><div><div class="label">'+D.phases[3]+' · '+p.fullName+'</div><h2>'+p.name+'</h2><blockquote>'+(s.branch===1?p.pretty:p.epilogues)[sc.grade]+'</blockquote>'+giftButton(p.id,'new')+(s.lesson?hint(D.tutorialDone):'')+'<div class="actions">'+primary('next',run.day?(run.index===run.ids.length-1?D.finish:D.after):D.menu)+(!run.day?btn('retry',D.retry,'outline'):'')+'</div></div><section class="report"><div class="stamp">'+D.grades[sc.grade]+'</div><h2>'+sc.total+' / 100</h2>'+rows()+diagnosisNotes()+'<small>'+D.stampTime+' '+Math.floor(s.time/60)+' '+D.minutes+' '+Math.floor(s.time%60)+' '+D.seconds+'</small></section></div>';
-}
-function summary(){
-  const avg=Math.round(run.results.reduce((n,r)=>n+r.total,0)/run.ids.length);
-  save.days++;store();
-  const finale=run.results.at(-1);
-  const line=finale.independent>=6?D.independent:run.results.some(r=>r.independent)?D.team:D.together;
-  const ending=finale.skipped?'':'<p class="diary">'+D.diary[finale.branch]+'</p>';
-  main.innerHTML='<div class="summary report"><div class="label">'+D.total+'</div><h2>'+D.mean+' · '+avg+'</h2>'+run.results.map(r=>'<div class="row">'+P[r.id-1].name+'<b>'+(r.skipped?D.failed:D.grades[r.grade]+' · '+r.total)+'</b></div>').join('')+(avg>=B.commendation?'<div class="stamp">'+D.thanks+'</div>':'')+ending+dayShelf()+hint(line)+primary('home',D.menu)+'</div>';
+  const sheet=run.week&&p.id===3?'<p class="diary">Ваша пометка · '+C.recheck[s.sheet??2]+(s.doubleChecked?' · Обложка сверена с Тамарой.':' · Оба листа сохранены.')+'</p>':'';
+  const after=s.proof||!p.unheard?p.epilogues[sc.grade]:p.unheard;
+  const discharge=p.pretty?'<blockquote>'+(s.branch===1?p.pretty:p.epilogues)[sc.grade]+'</blockquote>':
+    '<p class="today">'+(p.followUp?'Первая встреча':'Сегодня')+' · '+p.today+'</p>'+sheet+'<div class="label">Позднее · Из журнала</div><blockquote>'+after+'</blockquote>';
+  main.innerHTML='<div class="wrapup"><div><div class="label">'+D.phases[3]+' · '+p.fullName+'</div><h2>'+p.name+'</h2>'+discharge+examReview(s)+(s.finale?'':giftButton(p.id,'new'))+(s.lesson?hint(D.tutorialDone):'')+'<div class="actions">'+primary('next',run.day?(run.index===run.ids.length-1?D.finish:D.after):D.menu)+(!run.day?btn('retry',D.retry,'outline'):'')+'</div></div><section class="report"><div class="stamp">'+D.grades[sc.grade]+'</div><h2>'+sc.total+' / 100</h2>'+rows()+diagnosisNotes()+'<small>'+D.stampTime+' '+Math.floor(s.time/60)+' '+D.minutes+' '+Math.floor(s.time%60)+' '+D.seconds+'</small></section></div>';
 }
 function next(){
   if(!run.day)return go('menu');
-  if(run.index+1<run.ids.length){run.index++;newPatient();}
-  else go('summary');
+  continueWeek();
 }
 function debugStats(){
-  if(!debug||!$('#stats'))return;
+  if(!debug||!session||!$('#stats'))return;
   const s=session;
   $('#stats').innerHTML=rows()+'<p>'+D.stats+' '+score().total+' · '+D.mistakes+' '+s.errors+' · '+D.incidents+' '+s.handled+'/'+s.incidents+' · '+Math.floor(s.time)+' '+D.seconds+'</p>'+(op?op.stats():'');
 }
 function debugUI(){
-  const active=!['menu','summary'].includes(state);
+  const active=!!session&&!['menu','summary','story'].includes(state);
   $('#debug').hidden=!debug;
   $('#debug').innerHTML=debug?'<div class="titlebar"><b>'+D.author+'</b>'+btn('author','×','plain')+'</div>'+(active?pressure()+'<div id="stats"></div><div class="actions">'+btn('step',D.skipStep,'outline compact')+btn('skip',D.skipCase,'outline compact')+'</div>'+(op?btn('zones',(zones?'✓ ':'')+D.zones,'plain'):''):'')+btn('reset',D.reset,'plain danger'):'';
   debugStats();
 }
 const screens={
   menu:{enter(){session=null;run=null;home();},exit(){}},
+  story:{enter:story,exit(){}},
   corridor:{enter:corridor,exit(){}},
   interview:{enter:interview,exit(){}},
   card:{enter:card,exit(){}},
-  operation:{enter(){op=window.startOperation({main,$,session,D,B,T,btn,img,icon,listen,sound,store,save,riskText,visitHeader,paused:()=>paused,zones:()=>zones,stats:debugStats,finish:()=>go('epilogue')});},exit(){op.destroy();op=null;}},
+  operation:{enter(){op=window.startOperation({main,$,session,D,B,T,btn,img,icon,listen,sound,store,save,riskText,visitHeader,paused:()=>paused,zones:()=>zones,stats:debugStats,
+    converse:()=>{session.firstAid=false;go('interview');},
+    passage:()=>{popupBox('<div class="label">Из журнала · '+session.p.followUp.when+'</div><h2>Второй приём Белова</h2>'+
+      hint('Олег Миронович пришёл сам. Направление положил на стол, пальто уже сдал. Врач ждёт нас в операционной.')+primary('close','Открыть запись повторного приёма'));paused=true;mix();},
+    finish:()=>go('epilogue')});},exit(){op.destroy();op=null;}},
   epilogue:{enter:epilogue,exit(){}},
   summary:{enter:summary,exit(){}}
 };
@@ -376,53 +608,83 @@ function act(action){
     case 'music':save.music=!save.music;mix();store();chrome();break;
     case 'mute':if(save.volume===0){save.volume=B.volume;save.mute=false;}else save.mute=!save.mute;volume();store();chrome();break;
     case 'lesson':newRun([1],false,true);break;
-    case 'day':startDay();break;
-    case 'length':save.length=i;store();home();break;
+    case 'day':continueWeek();break;
+    case 'restart':
+      if(save.week.phase==='done'){save.week=null;continueWeek();break;}
+      popupBox('<h2>'+C.changed+'</h2><p>'+C.restart+'</p><div class="actions">'+btn('close',D.no,'outline')+primary('restartYes',C.again)+'</div>');break;
+    case 'restartYes':save.week=null;continueWeek();break;
+    case 'tape':if(run.week.phase==='ending'&&clinicShift.recordings(run.week).includes(i)){run.week.tape=i;store();story();}break;
+    case 'storyNext':advanceStory();break;
+    case 'skipIntro':continueWeek('dawn');break;
+    case 'readIntro':continueWeek('prologue');break;
+    case 'tomorrow':
+      if(run.week.day===C.days.length-1)continueWeek('ending');
+      else {run.week.day++;continueWeek('dawn');}
+      break;
     case 'list':menuList();break;
     case 'room':room();break;
     case 'gift':lookAt(i);break;
     case 'back':home();break;
-    case 'patient':newRun([i],false,save.guide);break;
+    case 'patient':if(!replayOpen(i))break;newRun([i],false,save.guide);break;
     case 'retry':newRun([p.id],false,s.lesson);break;
     case 'pause':pause();break;
     case 'close':closeBox();break;
     case 'home':go('menu');break;
     case 'leave':{
-      if(state==='summary'||(state==='epilogue'&&s.logged&&!run.day)){go('menu');break;}
-      const savedVisit=state==='epilogue'&&s.logged&&run.day;
-      popupBox('<h2>'+(savedVisit?D.exitDay:D.exit)+'</h2><p>'+(savedVisit?D.loseDay:D.lose)+'</p><div class="actions">'+btn('close',D.resume,'primary')+btn('home',D.menu,'outline')+'</div>');
+      if(['story','summary','corridor'].includes(state)||(state==='epilogue'&&s.logged)){go('menu');break;}
+      popupBox('<h2>'+D.exit+'</h2><p>'+(run.day?C.left:D.lose)+'</p><div class="actions">'+btn('close',D.resume,'primary')+btn('home',D.menu,'outline')+'</div>');
       break;
     }
-    case 'accept':go('interview');break;
+    case 'errand':
+      if(state==='corridor'&&D.orders[v]&&!run.week.orders.includes(v)){
+        run.week.orders.push(v);store();corridor();
+      }
+      break;
+    case 'listen':popupBox(hint(run.results.at(-1)?.proof?C.pausedFilm:'Часы у шахматистов идут, даже когда никто не ходит. А вы спросили, кто пустил часы?','prof')+btn('close','Отложить кассету','outline compact'));break;
+    case 'accept':if(session.finale)continueWeek('crisis');else go('interview');break;
     case 'question':
+      if(!s.follow&&i===p.follow?.question)break;
       if(!s.asked.includes(i)){s.asked.push(i);s.trust=Math.min(100,s.trust+B.bonusTrust);}
       s.line=p.questions[i][1];interview();break;
     case 'evidence':s.evidence=true;interview();break;
-    case 'ask':s.evidence=false;s.line=p.story;interview();break;
-    case 'present':
+    case 'ask':s.evidence=false;s.line=s.follow?p.follow.line:p.story;s.reply='';interview();break;
+    case 'present':{
+      const section=s.follow?p.follow:p, clue=section.evidence[i];
+      if(!clue||s.shown.includes(i))break;
+      if(clue.contradiction&&s.follow&&!s.asked.includes(p.follow.question)){
+        s.reply=D.compare;interview();break;
+      }
       s.shown.push(i);
-      if(p.evidence[i].contradiction)s.proof=true;
-      else if(p.evidence[i].clue)s.reply=p.evidence[i].clue;
-      else {s.trust=Math.max(0,s.trust-B.trustLoss);s.reply=p.wrong;}
+      if(clue.contradiction&&p.follow&&!s.follow){
+        Object.assign(s,{follow:true,evidence:false,line:p.follow.line,reply:'',shown:[]});
+      }else if(clue.contradiction)s.proof=true;
+      else if(clue.clue)s.reply=clue.clue;
+      else {s.trust=Math.max(0,s.trust-B.trustLoss);s.reply=section.wrong;}
       interview();break;
+    }
     case 'prof':$('#idle').innerHTML=professorHint();$('#idle').scrollIntoView({block:'nearest'});break;
-    case 'card':go('card');break;
+    case 'card':
+      if(!s.proof)s.trust=Math.min(s.trust,s.follow?65:s.asked.length?45:0);
+      go('card');break;
+    case 'sheet':if(p.id===3){s.sheet=i;card();}break;
     case 'test':s.tests.push(i);s.vouchers-=p.tests[i].cost;s.risk||=p.tests[i].useful;card();break;
     case 'dx':s.diagnosis=p.hypotheses[i];card();break;
     case 'pressure':setPressure(v);break;
+    case 'verifySheet':s.doubleChecked=true;closeBox();operate();break;
     case 'operate':operate();break;
     case 'recheck':{
       const answer=$('#modal [data-act=recheck]');
       answer.disabled=true;answer.textContent=D.confirmExam;break;
     }
     case 'examine':s.examined=true;go('operation');break;
-    case 'branch':s.branch=i;epilogue();break;
+    case 'paper':if(p.pretty&&s.branch<0){s.paper=i;epilogue();}break;
+    case 'branch':if(s.paper==null)break;s.branch=i;epilogue();break;
     case 'next':next();break;
-    case 'author':debug=!debug;if(!debug)zones=false;op?.cancel();chrome();debugUI();op?.refresh();break;
+    case 'author':debug=!debug;if(state==='menu'&&$('.roster'))menuList();if(!debug)zones=false;op?.cancel();chrome();debugUI();op?.refresh();break;
     case 'zones':zones=!zones;op.refresh();debugUI();break;
     case 'reset':popupBox('<h3>'+D.confirm+'</h3><p>'+D.resetMore+'</p><div class="actions">'+btn('erase',D.yes,'primary')+btn('close',D.no,'outline')+'</div>');break;
     case 'erase':save=clean();store();volume();go('menu');break;
-    case 'skip':if(!s.logged)run.results.push({id:p.id,total:0,skipped:true});next();break;
+    case 'skip':if(!s.logged)logVisit({id:p.id,total:0,skipped:true});next();break;
     case 'step':
       if(op)op.skip();
       else if(state==='epilogue'){if(!s.logged){s.branch=0;epilogue();}else next();}
@@ -431,4 +693,11 @@ function act(action){
   }
 }
 go('menu');
+if(new URLSearchParams(location.search).get('test')==='1'){
+  const script=document.createElement('script');
+  script.src='tools/test-hooks.js';
+  script.onload=()=>window.installClinicTests({P,T,B,D,screens,go,newRun,score,
+    read:()=>({state,session,op,paused,run})});
+  document.head.append(script);
+}
 })();
