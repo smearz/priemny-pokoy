@@ -213,6 +213,7 @@ function home(){
     '<div class="actions">'+primary('day',action)+btn('list',icon('list')+D.list,'outline')+'</div>'+
     '<div class="settings"><label class="guide"><input type="checkbox" '+(save.guide?'checked':'')+' id="guide">'+D.lessonToggle+'</label>'+
     (w?btn('restart',C.again,'plain compact'):'')+'</div></section><small class="serial edition">Макет 1.0</small>';
+  cutouts.mount(main.querySelector('.heroArt img[data-art=intern]'));
   $('#guide').onchange=e=>{save.guide=e.target.checked;store();};
 }
 function replayOpen(id){
@@ -251,11 +252,18 @@ function room(){
   main.innerHTML='<div class="titlebar"><h2>'+D.room+'</h2>'+btn('back',icon('back')+D.back,'plain')+'</div>'+
     '<div class="staffroom"><aside>'+img('person9')+'<blockquote>'+(recent?.line||D.roomLine)+'</blockquote></aside><div class="cupboard">'+
     Array.from({length:Math.ceil(ids.length/4)},(_,i)=>shelf(ids.slice(i*4,i*4+4),'wood')).join('')+'</div></div>';
+  cutouts.mount(main.querySelector('.staffroom aside img'),true);
 }
 function lookAt(id){
   const item=keepsake(id);
   const reaction=$('.staffroom blockquote');
-  if(reaction)reaction.textContent=item.line;
+  if(reaction){
+    reaction.textContent=item.line;
+    const speaker=main.querySelector('.staffroom aside img');
+    speaker.classList.remove('answering');
+    void speaker.offsetWidth;
+    cutouts.mount(speaker,true);
+  }
   popupBox('<div class="memory"><div class="label">'+D.kept+' · № '+num(id)+'</div>'+img('keepsakes/'+item.art)+'<h3>'+item.title+'</h3><b>'+P[id-1].fullName+'</b><p>'+item.note+'</p>'+btn('close',D.backShelf,'outline compact')+'</div>');
 }
 // Between appointments the only mutable campaign state is the saved journal.
@@ -324,6 +332,8 @@ function exchange(who,line){
 function passage(art,label,title,body,action,extra=''){
   main.innerHTML='<div class="spread">'+shot(art)+'<section><div class="label">'+label+'</div><h2>'+title+
     '</h2>'+body+'<div class="actions">'+primary('storyNext',action)+extra+'</div></section></div>';
+  cutouts.mount(main.querySelector('.actor'),run.week.phase!=='dawn');
+  if(art==='playing')cutouts.mount(main.querySelector('.playing img'));
 }
 function story(){
   const w=run.week,d=C.days[w.day],n=w.frame;
@@ -378,7 +388,7 @@ function postVisit(row){
   const phone=who==='inspector'&&run.week.day<4;
   return {who,line,m,phone,name:phone?D.inspector+' · '+C.phone:D[who]};
 }
-function corridor(){
+function corridor(talking=true){
   const i=run.index,w=run.week,day=C.days[w.day],previous=run.results.at(-1);
   const opening=clinicShift.select(D,'opening',w.day);
   const {who,line,m,phone}=previous?postVisit(previous):{who:opening[0],line:opening[1],m:opening[2]};
@@ -401,6 +411,8 @@ function corridor(){
     '</h2>'+(phone?'<small class="wire">'+C.phone+'</small>':'')+welcome+'<blockquote>'+line+'</blockquote>'+letter+exchange(D[m.replyBy],m.reply)+checks+
     (session.finale?'':'<div class="label">'+D.patients+' · № '+num(session.p.id)+'</div><h3>'+session.p.name+'</h3>')+
     '<div class="actions">'+primary('accept',session.finale?C.call:D.accept)+errand+remember+(first&&!w.orders.includes('copy')?btn('readIntro',C.prologue,'plain compact'):'')+'</div></section></div>';
+  cutouts.mount(main.querySelector('.speaker'),talking);
+  cutouts.mount(main.querySelector('.shadowMan'));
 }
 function logVisit(row){
   run.results.push(row);
@@ -458,7 +470,7 @@ function idle(){
   }
   idleTimer=setTimeout(checkIdle,B.hintSeconds*1000);
 }
-function interview(){
+function interview(talking=true){
   const s=session,p=s.p;
   const reviewing=s.evidence&&!s.proof;
   const page=s.follow?p.follow:p;
@@ -478,7 +490,7 @@ function interview(){
   else right=p.questions.map(([q],i)=>!s.follow&&i===p.follow?.question?'':btn('question:'+i,(i===p.follow?.question&&!s.asked.includes(i)?'Уточнить · ':'')+q+icon('next'),'choice '+(s.asked.includes(i)?'asked':''))).join('')+'<div class="actions">'+btn('evidence',icon('book')+D.inspect,'primary')+(p.id===1?'':btn('card',skipLabel,'plain','title="'+D.skipCost+'"'))+'</div>';
   main.innerHTML='<div class="conversation"><section class="portrait">'+portrait(p)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech'+(reviewing?' reviewing':'')+'"><div class="label">№ '+num(p.id)+' / '+p.name+round+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+(reviewing?opening:s.line)+'</blockquote>')+(recalled?'<div class="recalled">'+recalled+'</div>':'')+right+
     (s.proof?'':'<div id="idle">'+(s.lesson?hint(D.evidenceGuide):'')+'</div>'+(reviewing?'':cassette))+'</section></div>';
-  if(p.id===1)dachnik.mount(main.querySelector('.portrait>img'),!reviewing||!!s.reply);
+  cutouts.mount(main.querySelector('.portrait>img'),talking);
   idle();
 }
 function card(){
@@ -553,7 +565,9 @@ function epilogue(){
     const jobs=run.week?.orders||[],byHand=jobs.includes('copy')?'Аркадий расправил первый лист и положил рядом с чистовым.':'Аркадий подвинул к вам чернильницу. «Синие. Я уж сам распишусь».';
     const may=!s.proof?'<details class="mayFile"><summary>Заглянуть в майский акт</summary>'+p.evidence.find(e=>e.contradiction).text+'</details>':'';
     const documents=C.filing.map((label,i)=>i===2||jobs.includes(i===0?'copy':'sign')?btn('paper:'+i,label,'choice '+(s.paper===i?'checked':'')):'').join('');
-    main.innerHTML='<div class="conversation"><div class="portrait">'+img('person8')+'</div><section class="speech"><div class="label">'+D.phases[3]+'</div><h2>'+D.treat+'</h2><blockquote>'+D.finalNote+'</blockquote><p class="diary">'+byHand+'</p>'+may+documents+(s.paper==null?'':D.choices.map((t,i)=>btn('branch:'+i,t+icon('next'),'choice actBranch')).join(''))+'</section></div>';return;
+    main.innerHTML='<div class="conversation"><div class="portrait">'+img('person8')+'</div><section class="speech"><div class="label">'+D.phases[3]+'</div><h2>'+D.treat+'</h2><blockquote>'+D.finalNote+'</blockquote><p class="diary">'+byHand+'</p>'+may+documents+(s.paper==null?'':D.choices.map((t,i)=>btn('branch:'+i,t+icon('next'),'choice actBranch')).join(''))+'</section></div>';
+    cutouts.mount(main.querySelector('.portrait>img'),s.paper==null);
+    return;
   }
   if(!s.logged){
     logVisit({id:p.id,...clinicShift.procedure(p.id,s),proof:s.proof,branch:s.branch,independent:s.independent,total:sc.total,grade:sc.grade,
@@ -655,7 +669,7 @@ function act(action){
     }
     case 'errand':
       if(state==='corridor'&&D.orders[v]&&!run.week.orders.includes(v)){
-        run.week.orders.push(v);store();corridor();
+        run.week.orders.push(v);store();corridor(false);
       }
       break;
     case 'listen':popupBox(hint(run.results.at(-1)?.proof?C.pausedFilm:'Часы у шахматистов идут, даже когда никто не ходит. А вы спросили, кто пустил часы?','prof')+btn('close','Отложить кассету','outline compact'));break;
@@ -664,13 +678,13 @@ function act(action){
       if(!s.follow&&i===p.follow?.question)break;
       if(!s.asked.includes(i)){s.asked.push(i);s.trust=Math.min(100,s.trust+B.bonusTrust);}
       s.line=p.questions[i][1];interview();break;
-    case 'evidence':s.evidence=true;interview();break;
-    case 'ask':s.evidence=false;s.line=s.follow?p.follow.line:p.story;s.reply='';interview();break;
+    case 'evidence':s.evidence=true;interview(false);break;
+    case 'ask':s.evidence=false;s.line=s.follow?p.follow.line:p.story;s.reply='';interview(false);break;
     case 'present':{
       const section=s.follow?p.follow:p, clue=section.evidence[i];
       if(!clue||s.shown.includes(i))break;
       if(clue.contradiction&&s.follow&&!s.asked.includes(p.follow.question)){
-        s.reply=D.compare;interview();break;
+        s.reply=D.compare;interview(false);break;
       }
       s.shown.push(i);
       if(clue.contradiction&&p.follow&&!s.follow){

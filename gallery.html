@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Лица приёмного покоя</title>
+  <link rel="icon" href="assets/tools/dressing_pad.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dachnik.css">
+  <link rel="stylesheet" href="cutouts.css">
+  <script defer src="assets/atlas.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="data/dialogue.js"></script>
+  <script defer src="data/patients.js"></script>
+  <script defer src="dachnik.js"></script>
+  <script defer src="cutouts.js"></script>
+  <script defer src="gallery.js"></script>
+  <style>
+    body{width:min(94%,1220px);margin:auto;padding:16px 0}
+    header,.heading,.controls,.modes,.frames{display:flex;align-items:center;gap:12px}
+    header{border-bottom:4px solid;padding-bottom:12px;margin-bottom:22px}
+    header h1{font-size:clamp(24px,3vw,36px);margin-right:auto}
+    header h1:before{content:"✚";color:var(--accent-red);margin-right:12px}
+    header a{color:var(--accent-green);font-weight:bold;white-space:nowrap}
+    .serial,#counter,figcaption,.frames span{font:14px/1.35 var(--mono)}
+    main{display:grid;grid-template-columns:30% minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+    #roll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-content:start}
+    #roll button{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 23px;gap:0;justify-items:center;
+      padding:0;background:var(--paper);min-width:0;border-color:var(--ink);font-size:15px}
+    #roll img{height:clamp(49px,calc((100svh - 315px)/6),86px);object-fit:contain;object-position:bottom}
+    #roll span{width:100%;border-top:1px solid var(--fine);line-height:22px}
+    #roll button:hover{background:var(--work)}
+    #roll button[aria-pressed=true]{background:var(--ochre);border-color:var(--accent-red)}
+    #roll button[aria-pressed=true] span{background:var(--accent-red);color:var(--paper)}
+    .heading{justify-content:space-between;margin-bottom:16px}
+    .heading h2{font-size:clamp(23px,2.4vw,36px)}
+    #counter{color:var(--accent-red);font-weight:bold;white-space:nowrap}
+    #role{font:15px/1.3 var(--mono);margin-top:5px;color:var(--ink-soft)}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    figure{box-shadow:var(--cut)}
+    .portrait{background:var(--paper)}
+    .portrait:before,.portrait:after{content:"";position:absolute;inset:0;z-index:-1}
+    .portrait:before{clip-path:ellipse(51% 47% at 60% 52%);background:var(--ochre)}
+    .portrait:after{clip-path:polygon(0 60%,100% 32%,100% 100%,0 100%);background:var(--work)}
+    .portrait img{width:100%;height:clamp(260px,min(36vw,calc(100svh - 338px)),500px);object-fit:contain;object-position:bottom}
+    .reels .portrait img{object-position:center;background:var(--ochre)}
+    figcaption{color:var(--paper);background:var(--ink);padding:6px 12px}
+    #caption{background:var(--accent-green)}
+    #note{padding:18px 0 14px;font-size:18px}
+    .controls{justify-content:space-between;flex-wrap:wrap;border-top:2px solid;padding-top:14px}
+    .modes,.frames{gap:6px;flex-wrap:wrap}
+    .controls button,#other{padding:6px 11px;font-size:16px}
+    .frames span{margin-right:4px}
+    .frames button[aria-pressed=true],#freeze[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+    .modes #play{background:var(--accent-green);color:var(--paper);border-color:var(--accent-green)}
+    .modes #play:hover{background:var(--ink)}
+    #motion{color:var(--accent-red);margin-block:10px}
+    @media(max-width:980px){
+      main{grid-template-columns:minmax(0,1fr);gap:14px}
+      #roll{display:flex;overflow:auto;scroll-snap-type:x proximity;padding:4px 3px 8px}
+      #roll button{flex:0 0 98px;scroll-snap-align:start}
+      #roll img{height:55px}
+      .serial{display:none}
+      .portrait img{height:min(49vw,380px)}
+      header{margin-bottom:10px}
+    }
+    @media(max-width:600px){
+      body{padding-top:10px}
+      .heading{flex-wrap:wrap;gap:8px;margin-bottom:10px}
+      #counter{display:none}
+      .pair{gap:12px}
+      figcaption{font-size:13px;padding:4px}
+      #role{font-size:14px}
+      #note{font-size:16px;padding-bottom:10px}
+      #roll button{flex-basis:90px;font-size:14px}
+      header h1:before{margin-right:6px}
+      .controls button,#other{font-size:15px;padding-inline:8px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Лица приёмного покоя</h1>
+    <span class="serial">Районная поликлиника · 1986</span>
+    <a href="index.html">В игру →</a>
+  </header>
+  <main>
+    <nav id="roll" aria-label="Герои"></nav>
+    <section>
+      <div class="heading">
+        <div aria-live="polite"><h2 id="name"></h2><p id="role"></p></div>
+        <button id="other" hidden></button>
+        <span id="counter"></span>
+      </div>
+      <div class="pair">
+        <figure><div class="portrait"><img id="original" alt="Исходный рисунок"></div><figcaption>Оригинал</figcaption></figure>
+        <figure id="stage"><div class="portrait" id="frame"></div><figcaption id="caption" aria-live="polite"></figcaption></figure>
+      </div>
+      <p id="note"></p>
+      <p id="motion" hidden>Движение отключено. Кадры можно листать вручную.</p>
+      <div class="controls">
+        <div class="modes">
+          <button id="play">В движении</button>
+          <button id="freeze" aria-pressed="false">Пауза</button>
+          <button id="speak">Реплика</button>
+        </div>
+        <div class="frames">
+          <span>Кадры</span>
+          <button data-pose="rest">Покой</button>
+          <button data-pose="first">1</button>
+          <button data-pose="second">2</button>
+          <button data-pose="word">Речь</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

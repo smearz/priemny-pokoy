@@ -1,0 +1,52 @@
+/* Same default and master switch as the approved Grachyov pilot. */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.dachnik-off) img.cutout{
+    animation:var(--gesture) var(--cycle) steps(1,end) infinite!important;
+  }
+  html:not(.dachnik-off) img.cutout.answering{
+    animation:var(--gesture) var(--cycle) steps(1,end) infinite,var(--voice) 2s steps(1,end) 1!important;
+  }
+  html:not(.dachnik-off):has(#modal[open]) img.cutout,
+  html:not(.dachnik-off) .paused img.cutout{animation-play-state:paused!important}
+  html:not(.dachnik-off) .interview:has(#idle .note svg) img.cutout.answering{
+    animation-name:var(--gesture)!important;
+  }
+}
+/* Always fall back to the original src during a hold. */
+@keyframes paper-settle{
+  0%,75%,100%{content:normal}
+  61%{content:var(--pose-first)}
+  70%{content:var(--pose-second)}
+}
+@keyframes paper-accent{
+  0%,66%,100%{content:normal}
+  56%{content:var(--pose-first)}
+  62%{content:var(--pose-second)}
+}
+@keyframes paper-scan{
+  0%,63%,78%,100%{content:normal}
+  56%{content:var(--pose-first)}
+  69%{content:var(--pose-second)}
+}
+@keyframes paper-listen{
+  0%,79%,100%{content:normal}
+  59%,74%{content:var(--pose-first)}
+  63%{content:var(--pose-second)}
+}
+@keyframes paper-tape{
+  0%,16%,55%,100%{content:normal}
+  6%,44%{content:var(--pose-first)}
+  11%,49%{content:var(--pose-second)}
+}
+@keyframes paper-careful{
+  0%,20%,49%,84%,100%{content:normal}
+  8%,33%,70%{content:var(--pose-word)}
+}
+@keyframes paper-firm{
+  0%,18%,37%,68%,93%,100%{content:normal}
+  7%,27%,52%,85%{content:var(--pose-word)}
+}
+@keyframes paper-short{
+  0%,15%,38%,58%,100%{content:normal}
+  7%,28%,47%{content:var(--pose-word)}
+}

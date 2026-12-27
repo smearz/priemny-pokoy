@@ -125,10 +125,12 @@ async function interview(b){
   await tap(p,'present:0');assert((await names()).includes('dachnik-word'));
   await tap(p,'card');assert.deepEqual(await names(),[]);
   for(let id=2;id<=14;id++){
-    await start(id);assert.deepEqual(await names(),[]);
+    await start(id);
+    assert.equal(await p.locator('.portrait .dachnik').count(),0);
+    await p.waitForSelector('.portrait .cutout');
     await p.evaluate(()=>PP_TEST.skipTo('operation'));assert.deepEqual(await names(),[]);
   }
-  result.staticOtherPatients=13;
+  result.otherPatientsWithOwnGestures=13;
   await start(1);
   result.playback=await face.evaluate(img=>new Promise(resolve=>{
     const log=[],t0=performance.now();
