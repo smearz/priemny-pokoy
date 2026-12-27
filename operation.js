@@ -99,6 +99,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   main.innerHTML='<div class="opHead"><div><span class="label">'+(p.beats?(p.inpatient?D.hospitalStage:D.clinicRoom):D.phases[2])+' / № '+String(p.id).padStart(2,'0')+'</span><h2>'+p.name+'</h2></div><div class="opStage"></div><div id="tip"></div><div class="vital"><svg viewBox="0 0 124 40"><path d="M0 22H22L28 18L36 24L41 22H49L55 33L61 4L66 34L73 22H85L94 16L100 22H124"/></svg><span>'+D.pulse+'<b id="bpm"></b></span></div></div>'+
     '<div class="desk"><nav id="instruments"></nav><div class="field"><div class="workArea"><svg id="board" viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg"><g id="base"></g><g id="overlay"><g id="scene"></g><g id="zones"></g><g id="marks"></g></g></svg></div><div id="meter" title="'+D.disclaimer+'"><div id="reading"></div><div class="track"><div id="safe"></div><i id="bar"></i></div></div></div><aside class="orders"><div id="task"></div><div id="options"></div><div id="extra"></div><div class="smallButtons">'+btn('help',D.help,'plain')+btn('cancel',D.cancel,'plain')+'</div></aside></div><div class="opBottom"><div id="toast" role="status"></div><div id="risk"></div><small>'+D.instrumentNote+'</small></div>';
   const board=$('#board'), bar=$('#bar'),read=$('#reading'),safe=$('#safe'),toast=$('#toast');
+  const paper=p.id===1?window.dachnikOperation?.(main,board,image):null;
   const stains=p.id===13?[[279,217],[318,246],[373,249]]:[[243,232],[294,218],[339,244],[389,227],[440,243]];
   let blood=stains;
   const coating=(p.id===10?[-2,-1,1,2]:[-2,-1,0,1,2]).flatMap(j=>[-1,0,1].map(i=>[340+j*43,235+i*39]));
@@ -420,8 +421,10 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     }
     $('#base').innerHTML=body+'</g>';
   }
+  const bloodSpot=(u,v,r)=>circles(u,v,r,red,cream,Math.min(2,r*.18))+circles(u-r*.25,v-r*.22,r*.27,'var(--skin)')+circles(u+r*.6,v+r*.86,r*.36,red);
   function targets(){
-    let a='',bounds='',tip='';
+    const exposure=paper?.expose(id,z,down,advance,blood,bloodSpot);
+    let a=is('scissors')?'':exposure?.layer||'',bounds='',tip='';
     const zone=pt=>circles(...pt,tol,'var(--zone)','var(--ochre)',2);
     const tube=pts=>path(pts,'var(--zone)',tol*2);
     if(is('scissors','scalpel','bandage','electrocautery')){
@@ -431,13 +434,14 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
         a+=circles(...last,24,'none',gold,5)+circles(...last,30,'none',dim,3);
       if(is('bandage'))a+=path(pts.slice(0,z.index+1),cream,25)+path(pts.slice(0,z.index+1),'var(--paper-shade)',2);
       else a+=path(pts.slice(0,z.index+1),is('scalpel')?red:green,11);
+      if(is('scissors')&&exposure)a+=exposure.layer;
       const rest=pts.slice(z.index);
       a+=path(rest,dim,8)+path(rest,cream,4,'11 9')+rect(last[0]-10,last[1]-10,20,20,cream,dim);
       if(is('electrocautery','bandage')&&rest.length>9){
         const [u,v]=rest[7],prev=rest[6];
         a+=g('<path d="M-11 -9L10 0L-11 9Z" fill="'+gold+'" stroke="'+dim+'" stroke-width="2"/>',move([u,v])+' rotate('+Math.atan2(v-prev[1],u-prev[0])*180/Math.PI+')');
       }
-      a+=marker(pts[z.index],is('scissors')?'✂':'',17,z.lock?'var(--danger)':gold);
+      a+=marker(pts[z.index],is('scissors')&&!exposure?.working?'✂':'',17,z.lock?'var(--danger)':gold);
       bounds=tube(pts);
       tip=z.lock?D.cool:z.index?D.partial:D.guideStart;
     }
@@ -450,7 +454,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(is('gauze_wipe')){
       blood.forEach(([u,v],j)=>{
         const r=(1-z.wipes[j])*34;
-        if(r>0)a+=circles(u,v,r,red,cream,Math.min(2,r*.18))+circles(u-r*.25,v-r*.22,r*.27,'var(--skin)')+circles(u+r*.6,v+r*.86,r*.36,red);
+        if(r>0)a+=exposure?exposure.stain(u,v,j):bloodSpot(u,v,r);
         bounds+=zone([u,v]);
       });
       tip=t.gesture;
@@ -467,7 +471,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(is('needle_holder')){
       a+=fixed.join('');
       z.pts.forEach((pt,j)=>{
-        if(j>=z.index)a+=marker(pt,j+1,17,j===z.index?gold:cream);
+        if(j>=z.index)a+=marker(pt,exposure?.working&&j===z.index?'':j+1,17,j===z.index?gold:cream);
         bounds+=zone(pt);
       });
       tip=D.tension+' · '+(z.index+1)+' / '+z.pts.length;
@@ -477,13 +481,13 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       if(p.object==='roll')for(const pt of rolls)if(pt!==z.origin){
         a+=image('roll',...pt,62,62)+circles(...pt,29,'none',gold,5);bounds+=zone(pt);
       }
-      if(effects.has('xray'))a+=circles(...z.origin,t.extract,'none',green,2);
+      if(!exposure?.landed&&effects.has('xray'))a+=circles(...z.origin,t.extract,'none',green,2);
       const size=p.object==='roll'?62:80;
       const center=p.id===4?[z.pos[0]-25,z.pos[1]-29]:z.pos;
       a+=image(p.object,...center,size,size);
       if(p.object==='roll'&&rolls.includes(upper)&&z.origin!==upper&&!down)a+=image('roll',...upper,62,62);
       const exposed=p.id!==9||s.proof||effects.has('xray')||help||!!down;
-      if(exposed){
+      if(exposed&&!exposure?.landed){
         const radius=p.id===4?16:29;
         a+=circles(...z.pos,radius,'none',z.free?cream:dim,7)+'<g class="grip'+(z.free?' free':'')+'">'+circles(...z.pos,radius,'none',z.free?green:gold,4)+'</g>';
       }
@@ -930,6 +934,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
         if(cursor.getAttribute('visibility')!=='visible')cursor.setAttribute('visibility','visible');
         pointer=null;
       }
+      if(paper?.changed(id,s.time,down,held(),t.min))dirty=true;
       if(dirty)targets();
       if(down||is('electrocautery')||advance||feedbackNeeded){feedback();feedbackNeeded=false;}
       updateToast();
@@ -946,6 +951,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(e.button!==0){cancel();return;}
     box=board.getBoundingClientRect();
     gestureStart(point(e),now());feedbackNeeded=true;
+    if(paper&&down)pointer=point(e);
   });
   listen(window,'mousemove',e=>{
     if(active && !advance && !paused() && e.target===board){
