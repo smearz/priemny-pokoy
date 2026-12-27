@@ -1,9 +1,16 @@
 'use strict';
-window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,store,save,riskText,paused,zones,stats,finish}){
+window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,store,save,riskText,visitHeader,paused,zones,stats,finish}){
   const p=s.p,C=[340,235],tray=[603,406],tableTools=p.tools;
   const effects=new Set(s.tests.map(i=>p.tests[i].effect));
   const rolls=[[272,235],[407,245],[337,202]];
   const canDelegate=()=>s.finale&&!event&&!save.practice[id]&&!active;
+  const later=()=>p.followUp&&s.step>=p.followUp.after;
+  const nurseTask=()=>is('scissors','pressure_pad','gauze_wipe','dressing_pad','medical_tape','bandage');
+  const eventGuide=type=>type==='drop'?D.dropControl:D.events[type][1];
+  const heatMap=()=>event?.type==='heat';
+  const toolIcon=a=>a==='applicator'&&heatMap()?'heat_map':a;
+  const toolLabel=a=>D.toolNames[toolIcon(a)];
+  let afterDrop=false;
   const choose=()=>!help&&!event&&!active;
   const learned=()=>save.practice[id]||0;
   // A fixed tray keeps ordinary instruments in place when support is needed.
@@ -43,10 +50,12 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   function curve(n,fn){return seq(n+1,i=>fn(i/n));}
   function init(tool){
     id=tool;t=toolOf(id);tol=t.tolerance*scale;active=false;down=null;used=s.time;
-    help=s.lesson||!learned();
+    if(is('electrocautery')&&p.woundCare)t={...t,...p.woundCare};
+    if(heatMap())t={...t,name:D.heatMap,gesture:D.heatMap,hint:D.heatHint,lesson:''};
+    help=s.lesson||!learned()||afterDrop;
     if(is('support')&&effects.has('steady'))t={...t,seconds:t.seconds*.55};
     if(is('pressure_pad')&&(effects.has('press')||effects.has('vessel')))t={...t,seconds:t.seconds*.65};
-    if(is('tweezers')&&effects.has('xray'))t={...t,extract:t.extract*.7};
+    if(is('tweezers')&&(effects.has('xray')||effects.has('xrayArea')))t={...t,extract:t.extract*.7};
     if(is('scalpel','tweezers','electrocautery')&&effects.has('vessel'))tol*=1.22;
     if(is('applicator')&&(effects.has('focus')||effects.has('focusScan')))t={...t,dose:t.dose*1.45};
     z={index:0,hot:0,lock:false,size:t.scale||1,angle:t.angle||0,mode:id==='splint'?'angle':'size',
@@ -79,7 +88,12 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   }
   function begin(){
     if(s.step>=tableTools.length){finish();return;}
-    init(tableTools[s.step]);message='';refresh();
+    init(tableTools[s.step]);message='';
+    if(s.step===p.followUp?.after){
+      visitHeader();
+      $('.opHead .label').textContent=p.followUp.label+' / № '+String(p.id).padStart(2,'0');
+    }
+    refresh();
   }
   function layout(){
     const available=s.lesson?[...new Set(tableTools.slice(0,s.step+1))]:trayTools.slice();
@@ -87,21 +101,27 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     const nav=$('#instruments');
     nav.className=trayTools.length>=9?'many':'';
     nav.classList.toggle('choosing',choose());
-    nav.innerHTML=available.map(a=>btn('tool:'+a,img('tools/'+a)+'<span>'+D.toolNames[a]+'</span>',a===id?(active?'selected':'expected'):'','title="'+toolOf(a).name+'" aria-label="'+toolOf(a).name+'"')).join('');
+    nav.innerHTML=available.map(a=>{
+      const name=a===id?t.name:toolOf(a).name;
+      return btn('tool:'+a,img('tools/'+toolIcon(a))+'<span>'+toolLabel(a)+'</span>',
+        a===id?(active?'selected':'expected'):'','title="'+name+'" aria-label="'+name+'"');
+    }).join('');
     $('.opStage').innerHTML='<b>'+D.step+' '+(s.step+1)+' / '+tableTools.length+'</b><div>'+tableTools.map((a,i)=>'<i class="'+(s.step===i?'current':i<s.step?'finished':'')+'"></i>').join('')+'</div>';
     const upcoming=p.complications.find(c=>c.after===s.step+1);
-    $('#risk').innerHTML=s.risk?(event?D.recoveryGuide:upcoming?'<b>'+D.riskSigns[upcoming.type]+'</b> · '+D.events[upcoming.type][1]:'<b>'+D.risk+'</b> · '+riskText()):D.pressure+' · '+D.pressures[s.pressure];
+    $('#risk').innerHTML=s.risk?(event?D.recoveryGuide:upcoming?'<b>'+D.riskSigns[upcoming.type]+'</b> · '+eventGuide(upcoming.type):'<b>'+D.risk+'</b> · '+riskText()):D.pressure+' · '+D.pressures[s.pressure];
     if(s.examined&&s.step===0&&!event)$('#risk').textContent=D.exam+' · '+p.diagnosis+'. '+riskText();
     if(is('electrocautery'))$('#risk').textContent=D.hotGuide;
+    if(afterDrop)$('#risk').textContent=D.events.drop[1];
+    if(s.step===p.followUp?.after&&!event)$('#risk').textContent=p.followUp.note;
     const goal=choose()&&(learned()===1||is('syringe','support'))?t.gesture:D.own;
-    $('#task').innerHTML=choose()?'<div class="label">'+D.goal+'</div><h3>'+goal+'</h3><p>'+D.look+'</p>':(event?'<div class="incident"><b>'+D.emergency+'</b><br>'+D.events[event.type][0]+'</div>':'')+'<div class="label">'+(active?D.chosen:D.select)+'</div><h3>'+t.name+'</h3><p>'+(event?D.events[event.type][1]:t.gesture)+'</p>';
+    $('#task').innerHTML=choose()?'<div class="label">'+D.goal+'</div><h3>'+goal+'</h3><p>'+D.look+'</p>':(event?'<div class="incident"><b>'+D.emergency+'</b><br>'+D.events[event.type][0]+'</div>':'')+'<div class="label">'+(active?D.chosen:D.select)+'</div><h3>'+t.name+'</h3><p>'+(event?eventGuide(event.type):t.gesture)+'</p>';
     const sized=is('dressing_pad')&&learned()&&!s.lesson&&aligned();
     const multi=is('tweezers')&&p.object==='roll';
     const prepared=is('syringe')&&effects.has('ampoule')&&z.jet;
     const prompt=prepared?D.preparedShot:sized?D.sizeReady:t.hint;
     $('#extra').innerHTML=(multi?'<p class="rolls">'+(rolls.length>1?D.chooseRoll+' · ':'')+D.remaining+' '+rolls.length+'</p>':'')+
       (help?'<div class="mini"><b>'+D.tamara+'</b>'+(!prepared&&(s.lesson||!learned())?t.lesson||'':'')+'<p>'+prompt+'</p></div>':'')+
-      (canDelegate()?btn('delegate',D.handOver,'outline compact','title="'+D.teamwork+'"'):'');
+      (canDelegate()?btn('delegate',nurseTask()?D.handOverNurse:D.handOver,'outline compact','title="'+(nurseTask()?D.teamworkNurse:D.teamwork)+'"'):'');
     $('[data-act=help]').textContent=help?D.hideHelp:D.help;
     options();cursor();
   }
@@ -120,7 +140,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   let pointer=null;
   function cursor(){
     pointer=null;
-    $('#marks').innerHTML=active?circles(28,-29,21,cream,dim,2)+image('tools/'+id,28,-29,32,32):'';
+    $('#marks').innerHTML=active?circles(28,-29,21,cream,dim,2)+image('tools/'+toolIcon(id),28,-29,32,32):'';
     $('#marks').setAttribute('visibility','hidden');
     board.classList.toggle('using',active);
   }
@@ -143,7 +163,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(choose())return setMeter(D.goal,0);
     if(is('scalpel'))return setMeter(D.depth,z.depth||0,B.doseLabels,gold);
     if(is('electrocautery'))return setMeter(D.heat,z.hot/B.heatLimit,null,z.hot>75?'#ff634e':gold,z.lock?D.cool:'');
-    if(is('applicator'))return setMeter(D.gel,z.dose/t.dose);
+    if(is('applicator'))return heatMap()?setMeter(D.heatMap,z.spots.length/coating.length):setMeter(D.gel,z.dose/t.dose);
     if(is('gauze_wipe'))return setMeter(D.clean,z.wipes.reduce((a,b)=>a+b,0)/blood.length);
     if(is('tweezers'))return setMeter(D.pull,dist(z.pos,z.origin)/t.extract,null,green,z.free?D.tweezersHelp:'');
     if(isGauge()){
@@ -175,16 +195,18 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   }
   function base(){
     let body=image('drape')+image(p.body);
-    const cut=p.body!=='stomach'||has('scalpel');
+    const cut=(p.body!=='stomach'&&!p.followUp)||has('scalpel');
     if(cut && p.body!=='burn'&&!has('dressing_pad'))body+=image('wound');
     if(has('tourniquet')&&!has('dressing_pad'))body+=image('tourniquet',145,231,54,208);
     if(has('needle_holder')&&!has('dressing_pad'))body+=fixed.join('');
     if(has('dressing_pad'))body+=image('dressing_pad',...C,...dimensions.dressing_pad);
     if(has('medical_tape'))body+=performed.join('');
-    if(has('splint'))body+=image('splint',...loc.splint,...dimensions.splint);
+    if(has('splint')&&!later())body+=image('splint',...loc.splint,...dimensions.splint);
     if(tableTools.includes('scissors')&&!has('scissors'))body+=image('sleeve');
-    if(tableTools.includes('electrocautery')&&!has('electrocautery')&&!is('scissors','electrocautery')&&has('scalpel'))body+=image('node',449,204,62,60);
-    if(is('electrocautery'))body+=image('node',...C,146,124);
+    if(p.woundCare){
+      if(has('scalpel')&&!has('dressing_pad'))body+=image('node',483,193,62,60);
+    }else if(is('electrocautery'))body+=image('node',...C,146,124);
+    else if(tableTools.includes('electrocautery')&&!has('electrocautery')&&has('scalpel'))body+=image('node',449,204,62,60);
     if(has('gauze_wipe')&&p.object==='glass'&&!has('tweezers')&&!is('tweezers'))body+=image('glass',...C,55,55);
     if(is('tweezers')&&p.object==='stamp')body+=path([[287,154],[323,176],[336,225],[345,266]],'#933526',22)+path([[287,154],[323,176],[336,225],[345,266]],'#d37654',11);
     if(effects.has('vessel')&&is('scalpel','tweezers','electrocautery')){
@@ -193,9 +215,9 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     }
     if(p.object==='roll'&&cut&&!is('tweezers')&&!has('dressing_pad'))body+=rolls.map(pt=>image('roll',...pt,58,58)).join('');
     if(is('scalpel','gauze_wipe','applicator')&&effects.has('xray')&&!has('tweezers')){
-      const points=p.object==='roll'?rolls:[C];
-      for(const pt of points)body+=image(p.object,...pt,51,51)+circles(...pt,32,'none',green,3);
+      body+=image(p.object,...C,51,51)+circles(...C,32,'none',green,3);
     }
+    if(!cut&&effects.has('xrayArea'))body+='<ellipse cx="340" cy="235" rx="128" ry="78" fill="#172c2922" stroke="'+green+'" stroke-width="3" stroke-dasharray="10 8"/>';
     if(is('applicator')&&(effects.has('focus')||effects.has('focusScan')))body+=circles(...C,75,'#df44215e',red,4);
     if(is('tweezers')&&p.object==='roll'&&effects.has('focusScan'))body+=circles(337,202,48,'#df44215e',red,4);
     if(is('tweezers','tourniquet','dressing_pad','splint')){
@@ -238,12 +260,13 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       tip=t.gesture;
     }
     if(is('applicator')){
+      if(heatMap())a+=rect(190,138,300,194,cream,dim);
       a+='<ellipse cx="340" cy="235" rx="'+t.radiusX+'" ry="'+t.radiusY+'" fill="#ffca4c33" stroke="'+dim+'" stroke-width="5"/>';
       coating.forEach((pt,j)=>{
         a+=z.spots.includes(j)?circles(...pt,22,'#1a956bbb')+circles(...pt,6,green):marker(pt,'',9);
         bounds+=zone(pt);
       });
-      tip=z.dose<=0?D.depleted:p.id===5?D.focus:D.gel;
+      tip=heatMap()?D.heatMap:z.dose<=0?D.depleted:p.id===5?D.focus:D.gel;
     }
     if(is('needle_holder')){
       a+=fixed.join('');
@@ -279,7 +302,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       if(is('pressure_pad')&&!down)a+='<circle class="beat" cx="'+pt[0]+'" cy="'+pt[1]+'" r="36" fill="none" stroke="'+cream+'" stroke-width="4"/>';
       bounds=zone(pt);tip=is('syringe')?(z.jet?D.inject:D.drug):D.hold;x=pt[0];
     }
-    if(!active)tip=D.pick+' · '+D.toolNames[id];
+    if(!active)tip=D.pick+' · '+toolLabel(id);
     if(advance)tip=D.done;
     const w=clamp(tip.length*11+45,122,610);x=clamp(x,w/2+12,748-w/2);
     if(!choose()&&(help||!active||event||advance))a+=rect(x-w/2,y-35,w,46,dim)+text(x,y-5,tip,cream);
@@ -300,7 +323,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(!help){help=true;layout();dirty=true;}
     const cost=B.precisionLoss*t.penalty*factor*(s.pressure==='hard'?B.highPulsePenalty:1)*(s.pressure==='soft'&&is('scalpel')?B.slowPressure:1);
     s.errors++;
-    s.lastError=D.toolNames[id]+' — '+msg;
+    s.lastError=toolLabel(id)+' — '+msg;
     s.precision=Math.max(0,s.precision-cost);
     if(event&&!event.missed){s.compLoss+=B.complicationLoss;event.missed=true;}
     if(s.pressure!=='none')s.pulse=Math.min(B.pulseLimit,s.pulse+B.baseVitalLoss);
@@ -347,13 +370,14 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   }
   function advanceStep(){
     advance=null;message='';down=null;
+    afterDrop=event?.type==='drop'&&tableTools[s.step]==='syringe';
     if(event){
       event=null;
       if(interrupted){
         const back=interrupted;interrupted=null;init(back.id);z=back.z;z.bleed=false;active=back.active;help=back.help;
         refresh();return;
       }
-      // A scheduled recovery can fulfil the next order, e.g. a single injection.
+      // Pressure during an incident can also fulfil a scheduled compression.
       if(id!==tableTools[s.step]){begin();return;}
     }
     s.step++;
@@ -439,7 +463,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   }
   function paint(pt,delta,start){
     if(!insideGel(pt)){fail(D.outside);return;}
-    z.dose=Math.max(0,z.dose-delta);
+    if(!heatMap())z.dose=Math.max(0,z.dose-delta);
     if(z.dose<=0){fail(D.depleted);return;}
     coating.forEach((v,j)=>{
       if(!z.spots.includes(j)&&(dist(pt,v)<=tol||start&&dist(start,v)<=tol))z.spots.push(j);

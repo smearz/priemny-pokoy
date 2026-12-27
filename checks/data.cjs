@@ -13,7 +13,10 @@ const balance=path.join(temp,'data/balance.json'),B=JSON.parse(read(balance));
 for(const p of P)for(const gift of [p.keepsake,p.alternate].filter(Boolean)){
   assert(fs.existsSync(path.join(root,'assets/keepsakes',gift.art+'.svg')),gift.art);
 }
+const dialogue=path.join(temp,'data/dialogue.json'),D=JSON.parse(read(dialogue));
 for(const [file,bad,field] of [
+  [dialogue,{...D,events:{...D.events,drop:[...D.events.drop.slice(0,2),'syringe']}},/events.drop/],
+  [patients,P.map(p=>p.id===6?{...p,followUp:{...p.followUp,after:1}}:p),/followUp.tools/],
   [patients,[{...P[0],keepsake:{...P[0].keepsake,art:'../file'}},...P.slice(1)],/keepsake.art/],
   [patients,[{...P[0],tests:P[0].tests.map(t=>t.useful?{...t,effect:'invalid'}:t)},...P.slice(1)],/tests.1.effect/],
   [patients,[{...P[0],complications:[{type:'heat',after:1,probability:1}]},...P.slice(1)],/complications.0.type/],
