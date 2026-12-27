@@ -91,3 +91,18 @@ test('explicit graph reports closed cycles, empty choices, dangling edges and un
   ]});
   assert.equal(run().status, 0);
 });
+
+test('character cards reject missing expressions, layers, invalid moods and absent images', t => {
+  const {read,write,run}=fixture(t),all=read('characters');
+  all[0].expressions.splice(3,1);
+  all[1].asset='not-in-the-atlas';
+  all[2].mood.truth='invalid';
+  all[3].asset='clinic';
+  delete all[4].asset;
+  all.pop();
+  write('characters',all);
+  const {status,stdout}=run();
+  assert.equal(status,1);
+  for(const expected of ['[0].expressions','[1].asset','[2].mood','[3].asset','[4].asset','нет персонажа intern'])
+    assert(stdout.includes(expected),stdout);
+});

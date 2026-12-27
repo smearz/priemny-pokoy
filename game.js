@@ -131,7 +131,7 @@ function typeset(root){
 }
 function go(next){
   if(life){screens[state].exit();life.abort();clearTimeout(idleTimer);main.replaceChildren();}
-  if(modal.open)modal.close();paused=false;
+  if(modal.open)modal.close();modal.replaceChildren();paused=false;$('#shell').classList.remove('frozen');
   state=next;life=new AbortController();main.className=next;
   mix();chrome();screens[next].enter();if(!op)typeset(main);debugUI();window.scrollTo(0,0);
 }
@@ -196,10 +196,20 @@ function setPressure(v){
 }
 function popupBox(body){
   paused=state!=='operation'||session.pressure!=='hard';
+  $('#shell').classList.toggle('frozen',paused);
+  if(paused){op?.freeze();clearTimeout(idleTimer);}
   mix();op?.cancel();modal.innerHTML=body;
   if(!modal.open)modal.showModal();
 }
-function closeBox(){modal.close();paused=false;mix();lastActive=Date.now();}
+function closeBox(){
+  const frozen=paused;
+  modal.close();modal.replaceChildren();paused=false;$('#shell').classList.remove('frozen');
+  if(frozen){
+    op?.resume();
+    if((state==='interview'||state==='card')&&$('#idle')&&!$('#idle .recordNote'))idle();
+  }
+  mix();lastActive=Date.now();
+}
 modal.oncancel=e=>{e.preventDefault();closeBox();};
 function pause(){
   if(state==='operation'&&session.pressure==='hard')return;
@@ -208,7 +218,7 @@ function pause(){
 function home(){
   const w=save.week,done=w?.phase==='done';
   const action=!w?D.start:done?C.revisit:C.continue;
-  main.innerHTML='<div class="heroArt">'+img('clinic')+img('intern')+'</div><section class="intro"><h1>'+img('wordmark')+'<span>'+D.title+'</span></h1>'+
+  main.innerHTML='<div class="heroArt">'+img('clinic')+figures.portrait('intern','neutral','standing')+'</div><section class="intro"><h1>'+img('wordmark')+'<span>'+D.title+'</span></h1>'+
     '<p>'+(done?C.afterLine:w&&w.phase!=='prologue'?C.resumeLine:D.intro)+'</p><div class="weekName">'+campaignTitle(w)+'</div>'+weekStrip(w)+
     '<div class="actions">'+primary('day',action)+btn('list',icon('list')+D.list,'outline')+'</div>'+
     '<div class="settings"><label class="guide"><input type="checkbox" '+(save.guide?'checked':'')+' id="guide">'+D.lessonToggle+'</label>'+
@@ -249,7 +259,7 @@ function room(){
   const ids=Object.keys(save.keepsakes).map(Number);
   const recent=ids.includes(save.lastVisit)?keepsake(save.lastVisit):null;
   main.innerHTML='<div class="titlebar"><h2>'+D.room+'</h2>'+btn('back',icon('back')+D.back,'plain')+'</div>'+
-    '<div class="staffroom"><aside>'+img('person9')+'<blockquote>'+(recent?.line||D.roomLine)+'</blockquote></aside><div class="cupboard">'+
+    '<div class="staffroom"><aside>'+figures.portrait('tamara','personal')+'<blockquote>'+(recent?.line||D.roomLine)+'</blockquote></aside><div class="cupboard">'+
     Array.from({length:Math.ceil(ids.length/4)},(_,i)=>shelf(ids.slice(i*4,i*4+4),'wood')).join('')+'</div></div>';
 }
 function lookAt(id){
@@ -307,16 +317,16 @@ function shot(art){
   };
   if(layers[art]){
     const [bg,person]=layers[art];
-    return '<div class="still '+art+'">'+img(bg)+img(person,'actor')+'</div>';
+    return '<div class="still '+art+'">'+img(bg)+figures.portrait(({person8:8,person9:'tamara',person10:'boss'})[person],art==='last'?'relieved':'talking','actor'+(art==='desk'?' standing':''),true)+'</div>';
   }
   if(['morning','water','chess','film'].includes(art)){
     const props={morning:'chalk',water:'ticket',chess:'rook',film:'film'};
     return '<div class="still tableStill '+art+'">'+img('week/table')+img('keepsakes/'+props[art],'prop')+'</div>';
   }
   const tape=art==='playing'||art==='tape';
-  const scene=img('week/'+(tape?(run.week.phase==='ending'?'side-b':'tape'):art));
+  const scene=tape?figures.portrait('prof',art==='playing'?'talking':'neutral','recorder'+(art==='tape'?' stillPhoto':''),art==='playing'):img('week/'+art);
   if(art==='tape')return btn('storyNext',scene,'still tape','aria-label="'+C.prologueFrames[5][6]+'"');
-  return '<div class="still '+art+'">'+scene+'</div>';
+  return '<div class="still '+art+(tape?' recording':'')+'">'+scene+'</div>';
 }
 function exchange(who,line){
   return '<p class="exchange"><b>'+who+'</b>'+line+'</p>';
@@ -382,7 +392,6 @@ function corridor(){
   const i=run.index,w=run.week,day=C.days[w.day],previous=run.results.at(-1);
   const opening=clinicShift.select(D,'opening',w.day);
   const {who,line,m,phone}=previous?postVisit(previous):{who:opening[0],line:opening[1],m:opening[2]};
-  const id={tamara:9,boss:10,inspector:8}[who];
   const job=m.job&&D.orders[m.job];
   const errand=!job?'':w.orders.includes(m.job)?'<span class="copyNote">✓ '+job.done+'</span>':
     btn('errand:'+m.job,icon('pen')+job.button,'outline compact','title="'+D.work+'"');
@@ -396,7 +405,7 @@ function corridor(){
 
   main.innerHTML='<div class="scene"><div class="hall">'+img('corridor')+
     (w.day===4&&!session.finale&&who!=='inspector'?img('inspector','shadowMan'):'')+
-    img(phone?'week/phone':'person'+id,'speaker'+(phone?' handset':''))+dayShelf()+
+    (phone?img('week/phone','speaker handset'):figures.portrait(who==='inspector'?8:who,'talking','speaker standing',true))+dayShelf()+
     '</div><section><div class="label">'+day.week+' · '+C.patient+' '+(i+1)+' / '+run.ids.length+'</div><h2>'+(first?day.title:D[who])+
     '</h2>'+(phone?'<small class="wire">'+C.phone+'</small>':'')+welcome+'<blockquote>'+line+'</blockquote>'+letter+exchange(D[m.replyBy],m.reply)+checks+
     (session.finale?'':'<div class="label">'+D.patients+' · № '+num(session.p.id)+'</div><h3>'+session.p.name+'</h3>')+
@@ -441,7 +450,7 @@ function summary(){
     primary('tomorrow',final?C.openEnding:C.nextDay)+(!final?'<p class="label">'+C.tomorrow+' · '+C.days[w.day+1].title+'</p>':'')+'</div></div>';
 }
 function hint(text,who='tamara'){
-  return '<div class="note">'+(who==='tamara'?img('person9'):icon('cassette'))+'<div><strong>'+D[who]+'</strong>'+text+'</div></div>';
+  return '<div class="note">'+(who==='tamara'?img('person9'):figures.portrait('prof','talking','recordNote',true))+'<div><strong>'+D[who]+'</strong>'+text+'</div></div>';
 }
 function professorHint(){
   const p=session.p;
@@ -476,7 +485,7 @@ function interview(){
     right+='<div class="actions">'+btn('ask',icon('back')+D.back,'plain')+cassette+'</div>';
   }
   else right=p.questions.map(([q],i)=>!s.follow&&i===p.follow?.question?'':btn('question:'+i,(i===p.follow?.question&&!s.asked.includes(i)?'Уточнить · ':'')+q+icon('next'),'choice '+(s.asked.includes(i)?'asked':''))).join('')+'<div class="actions">'+btn('evidence',icon('book')+D.inspect,'primary')+(p.id===1?'':btn('card',skipLabel,'plain','title="'+D.skipCost+'"'))+'</div>';
-  main.innerHTML='<div class="conversation"><section class="portrait">'+portrait(p)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech'+(reviewing?' reviewing':'')+'"><div class="label">№ '+num(p.id)+' / '+p.name+round+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+(reviewing?opening:s.line)+'</blockquote>')+(recalled?'<div class="recalled">'+recalled+'</div>':'')+right+
+  main.innerHTML='<div class="conversation"><section class="portrait">'+figures.line(s)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech'+(reviewing?' reviewing':'')+'"><div class="label">№ '+num(p.id)+' / '+p.name+round+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+(reviewing?opening:s.line)+'</blockquote>')+(recalled?'<div class="recalled">'+recalled+'</div>':'')+right+
     (s.proof?'':'<div id="idle">'+(s.lesson?hint(D.evidenceGuide):'')+'</div>'+(reviewing?'':cassette))+'</section></div>';
   idle();
 }
@@ -552,7 +561,7 @@ function epilogue(){
     const jobs=run.week?.orders||[],byHand=jobs.includes('copy')?'Аркадий расправил первый лист и положил рядом с чистовым.':'Аркадий подвинул к вам чернильницу. «Синие. Я уж сам распишусь».';
     const may=!s.proof?'<details class="mayFile"><summary>Заглянуть в майский акт</summary>'+p.evidence.find(e=>e.contradiction).text+'</details>':'';
     const documents=C.filing.map((label,i)=>i===2||jobs.includes(i===0?'copy':'sign')?btn('paper:'+i,label,'choice '+(s.paper===i?'checked':'')):'').join('');
-    main.innerHTML='<div class="conversation"><div class="portrait">'+img('person8')+'</div><section class="speech"><div class="label">'+D.phases[3]+'</div><h2>'+D.treat+'</h2><blockquote>'+D.finalNote+'</blockquote><p class="diary">'+byHand+'</p>'+may+documents+(s.paper==null?'':D.choices.map((t,i)=>btn('branch:'+i,t+icon('next'),'choice actBranch')).join(''))+'</section></div>';return;
+    main.innerHTML='<div class="conversation"><div class="portrait">'+figures.portrait(8,'relieved','loosened')+'</div><section class="speech"><div class="label">'+D.phases[3]+'</div><h2>'+D.treat+'</h2><blockquote>'+D.finalNote+'</blockquote><p class="diary">'+byHand+'</p>'+may+documents+(s.paper==null?'':D.choices.map((t,i)=>btn('branch:'+i,t+icon('next'),'choice actBranch')).join(''))+'</section></div>';return;
   }
   if(!s.logged){
     logVisit({id:p.id,...clinicShift.procedure(p.id,s),proof:s.proof,branch:s.branch,independent:s.independent,total:sc.total,grade:sc.grade,
@@ -567,7 +576,7 @@ function epilogue(){
   const after=s.proof||!p.unheard?p.epilogues[sc.grade]:p.unheard;
   const discharge=p.pretty?'<blockquote>'+(s.branch===1?p.pretty:p.epilogues)[sc.grade]+'</blockquote>':
     '<p class="today">'+(p.followUp?'Первая встреча':'Сегодня')+' · '+p.today+'</p>'+sheet+'<div class="label">Позднее · Из журнала</div><blockquote>'+after+'</blockquote>';
-  main.innerHTML='<div class="wrapup"><div><div class="label">'+D.phases[3]+' · '+p.fullName+'</div><h2>'+p.name+'</h2>'+discharge+examReview(s)+(s.finale?'':giftButton(p.id,'new'))+(s.lesson?hint(D.tutorialDone):'')+'<div class="actions">'+primary('next',run.day?(run.index===run.ids.length-1?D.finish:D.after):D.menu)+(!run.day?btn('retry',D.retry,'outline'):'')+'</div></div><section class="report"><div class="stamp" data-grade="'+sc.grade+'">'+D.grades[sc.grade]+'</div><h2>'+sc.total+' / 100</h2>'+rows()+diagnosisNotes()+'<small>'+D.stampTime+' '+Math.floor(s.time/60)+' '+D.minutes+' '+Math.floor(s.time%60)+' '+D.seconds+'</small></section></div>';
+  main.innerHTML='<div class="wrapup"><div>'+figures.portrait(p.id,'relieved','discharged stillPhoto')+'<div class="label">'+D.phases[3]+' · '+p.fullName+'</div><h2>'+p.name+'</h2>'+discharge+examReview(s)+(s.finale?'':giftButton(p.id,'new'))+(s.lesson?hint(D.tutorialDone):'')+'<div class="actions">'+primary('next',run.day?(run.index===run.ids.length-1?D.finish:D.after):D.menu)+(!run.day?btn('retry',D.retry,'outline'):'')+'</div></div><section class="report"><div class="stamp" data-grade="'+sc.grade+'">'+D.grades[sc.grade]+'</div><h2>'+sc.total+' / 100</h2>'+rows()+diagnosisNotes()+'<small>'+D.stampTime+' '+Math.floor(s.time/60)+' '+D.minutes+' '+Math.floor(s.time%60)+' '+D.seconds+'</small></section></div>';
 }
 function next(){
   if(!run.day)return go('menu');
@@ -593,7 +602,7 @@ const screens={
   operation:{enter(){op=window.startOperation({main,$,session,D,B,T,btn,img,icon,listen,sound,store,save,riskText,visitHeader,paused:()=>paused,zones:()=>zones,stats:debugStats,
     converse:()=>{session.firstAid=false;go('interview');},
     passage:()=>{popupBox('<div class="label">Из журнала · '+session.p.followUp.when+'</div><h2>Второй приём Белова</h2>'+
-      hint('Олег Миронович пришёл сам. Направление положил на стол, пальто уже сдал. Врач ждёт нас в операционной.')+primary('close','Открыть запись повторного приёма'));paused=true;mix();},
+      hint('Олег Миронович пришёл сам. Направление положил на стол, пальто уже сдал. Врач ждёт нас в операционной.')+primary('close','Открыть запись повторного приёма'));paused=true;op?.freeze();$('#shell').classList.add('frozen');mix();},
     finish:()=>go('epilogue')});},exit(){op.destroy();op=null;}},
   epilogue:{enter:epilogue,exit(){}},
   summary:{enter:summary,exit(){}}

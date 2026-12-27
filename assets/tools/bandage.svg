@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
-<path class="f-paper s-ink" stroke-width="4" d="M7 16L32 5L49 37L22 51Z"/>
-<circle class="f-paper s-ink" cx="35" cy="38" r="13" stroke-width="4"/><circle class="f-ink" cx="35" cy="38" r="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" stroke-linejoin="round">
+<path d="M4 14L30 5L49 29L24 48L8 35Z" class="s-ink f-paper-shade" stroke-width="4"/>
+<path d="M4 14L25 10L32 26L26 47L10 39Z" class="s-ink f-paper" stroke-width="3"/>
+<circle cx="36" cy="35" r="15" class="s-ink f-paper" stroke-width="4"/>
+<circle cx="36" cy="35" r="7" class="s-ink f-work" stroke-width="3"/>
+<path d="M9 20L20 16M11 25L22 21" fill="none" stroke-width="2" class="s-ink-soft" stroke-linecap="round"/>
 </svg>

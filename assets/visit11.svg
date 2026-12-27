@@ -1,1 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 410"><g class="s-ink" stroke-linecap="round" stroke-linejoin="bevel" stroke-width="4"><path class="f-work" d="M3 420L26 317L130 263H224L328 315L365 420Z" stroke-width="6"/><path class="f-dots" d="M13 388L49 327L98 303L136 421L63 371L64 402ZM248 359L316 320L354 418L302 400L272 422Z" stroke-width="0"/><path class="f-skin" d="M126 184L122 280L177 339L228 278L228 185Z" stroke-width="4"/><path class="f-ink" d="M119 210L127 275L165 298L228 255L229 208Z" stroke-width="4"/><path class="f-paper" d="M100 269L177 307L248 265L270 281L235 344L179 321L120 349L77 285Z" stroke-width="4"/><path class="f-ink" d="M149 315L172 303L194 322L183 338L210 412H151L164 338Z" stroke-width="4"/><path class="f-accent-green" d="M73 303L142 410H100L38 335ZM271 302L223 409H271L304 328Z" stroke-width="4"/><g transform="translate(-5.25 0) scale(1.03 1) rotate(-4 174 224)"><path class="f-skin" d="M94 152Q60 119 75 182L101 199L118 231L151 265L189 271L220 257L245 213L256 192Q289 184 277 151L256 156L254 92Q220 35 159 56L100 87Z" stroke-width="4"/><path class="f-shade" d="M93 149L107 169L112 128L153 103L206 103L239 148L228 159L248 176L232 210L204 248L171 266L191 269L219 255L247 208L259 182L255 92L136 65Z" stroke-width="0"/><path class="f-dots" d="M102 179L120 202L133 233L183 261L159 265L116 229ZM235 102L254 125L253 196L240 166Z" stroke-width="0"/><path class="f-paper" d="M89 164L82 83L106 49L133 52L114 136L99 168ZM222 55L247 67L266 96L256 163L242 158Z" stroke-width="5"/><g transform="translate(138 161) scale(1 1) rotate(-2)"><path class="f-paper" d="M-25 -14L-12 -22L19 -17L21 -12L-11 -16Z" stroke-width="2"/><path class="f-paper" d="M-20 1Q0 -8 19 2L5 6L-11 5Z" stroke-width="2"/><circle class="f-ink" cx="1" cy="0" r="5" stroke-width="0"/><path d="M-14 10L0 12" fill="none" stroke-width="2"/></g><g transform="translate(212 161) scale(-1 1) rotate(-2)"><path class="f-paper" d="M-25 -14L-12 -22L19 -17L21 -12L-11 -16Z" stroke-width="2"/><path class="f-paper" d="M-20 1Q0 -8 19 2L5 6L-11 5Z" stroke-width="2"/><circle class="f-ink" cx="7" cy="0" r="5" stroke-width="0"/><path d="M-14 10L0 12" fill="none" stroke-width="2"/></g><path class="f-ink" d="M176 154L182 174L194 187L174 193L157 188L184 184Z" stroke-width="1"/><path class="f-ink" d="M148 210Q167 203 184 210L204 213L188 216L165 215Z" stroke-width="1"/><path d="M164 224L184 223" fill="none" stroke-width="2"/><path d="M114 172L101 177M235 170L247 174M147 191L133 215M204 193L217 219M140 112L187 108M150 120L204 116" fill="none" stroke-width="2"/><g transform="translate(0 8)"><rect x="107" y="139" width="57" height="38" rx="12" fill="none"/><rect x="185" y="139" width="57" height="38" rx="12" fill="none"/><path d="M95 146L107 149M164 151L185 151M242 150L260 144" fill="none" stroke-width="5"/></g><path class="f-paper" d="M137 199L171 192L210 196L222 209L205 210L174 201L145 209L122 207Z" stroke-width="4"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" stroke-linecap="round" stroke-linejoin="round">
+<g class="figure figure-11">
+<g id="body">
+<g class="legs">
+<path class="f-ink s-ink" stroke-width="5" d="M87 423L268 427L252 681H197L178 533L154 679H90Z"/>
+<path class="s-work" fill="none" stroke-width="4" d="M117 493L114 644M224 506L239 631"/>
+<path class="f-ink-soft s-ink" stroke-width="4" d="M40 715L99 674L158 683L152 727H40ZM197 685L243 671L313 710V726H198Z"/>
+</g>
+<path class="f-stamp-blue s-ink" stroke-width="6" d="M12 486L30 292L124 249L240 263L334 290L351 487Z"/>
+<path class="f-dots s-ink" stroke-width="0" d="M52 346L115 398L66 435ZM251 304L311 330L316 424L228 438L280 370Z"/>
+<path class="f-skin s-ink" stroke-width="4" d="M134 192L128 269L170 329L211 314L235 273L220 194Z"/>
+<path class="f-shade s-ink" stroke-width="0" d="M132 213L226 210L230 262L171 305L130 265Z"/>
+</g>
+<g id="clothes">
+<path class="f-paper s-ink" stroke-width="4" d="M114 254L179 309L234 256L251 278L219 371L180 317L143 360L87 289Z"/>
+<path class="f-stamp-blue s-ink" stroke-width="4" d="M110 245L181 409L235 250L274 300L247 306L266 323L176 420L88 333L111 312L76 300Z"/>
+<g class="tie">
+<path class="f-accent-green s-ink" stroke-width="4" d="M157 308L188 294L202 317L188 336L206 427L178 451L155 422L176 336Z"/>
+<path class="s-ink" fill="none" stroke-width="3" d="M175 336H188"/>
+</g>
+<g class="opened">
+<path class="f-paper s-ink" stroke-width="4" d="M20 459L32 310L86 291L73 332L103 368L87 415Z"/>
+<path class="s-ink-soft" fill="none" stroke-width="3" d="M36 318L77 355M33 332L68 361"/>
+</g>
+</g>
+<g transform="translate(177 0) rotate(-1 0 219) scale(0.97 1.02) translate(-180 0)">
+<g id="head">
+<path class="f-skin s-ink" stroke-width="5" d="M87 169L93 105Q112 36 190 44Q271 49 265 160L258 182L238 234L200 260L160 264L120 232L99 194L95 197Q69 199 68 159Q71 145 91 159Z"/>
+<path class="f-shade s-ink" stroke-width="0" d="M228 90L250 141L238 168L249 179L231 207L225 228L187 257L211 247L229 233L251 189L260 151L256 111Z"/>
+<path class="s-ink-soft" fill="none" stroke-width="2.6" d="M116 174L138 179M232 177L245 170M145 102L202 100M146 201L134 220M214 201L222 217"/>
+<path class="f-paper-shade s-ink" stroke-width="4" d="M93 166L54 99L39 71L79 80L116 50L137 53L107 103L104 157ZM225 54L256 55L267 72L310 63L285 104L260 161L246 112Z"/>
+<path class="s-ink-soft" fill="none" stroke-width="3" d="M66 92L99 88M258 88L288 82"/>
+<g id="brows">
+<g transform="translate(143 132) scale(1 1)">
+<g class="nearBrow">
+<path class="f-ink-soft s-ink" stroke-width="0" d="M-28 3L-14 -7L12 0L24 3L15 5L-9 2Z"/>
+</g>
+</g>
+<g transform="translate(218 132) scale(-1 1)">
+<g class="farBrow">
+<path class="f-ink-soft s-ink" stroke-width="0" d="M-28 3L-14 -7L12 0L24 3L15 5L-9 2Z"/>
+</g>
+</g>
+</g>
+<g id="eyes">
+<g transform="translate(143 155) scale(0.9 1.15) rotate(2)">
+<g class="openEye">
+<path class="f-paper s-ink" stroke-width="2.7" d="M-21 1Q-9 -13 8 -6L21 1Q4 12 -21 1Z"/>
+<g class="pupil">
+<circle class="f-ink s-ink" stroke-width="0" cx="5" cy="0" r="6"/>
+<circle class="f-paper s-ink" stroke-width="0" cx="3" cy="-2" r="1.8"/>
+</g>
+</g>
+<g class="closedEye">
+<path class="s-ink" fill="none" stroke-width="4" d="M-20 1Q0 13 19 1"/>
+</g>
+</g>
+<g transform="translate(218 155) scale(0.9 1.15) rotate(-2)">
+<g class="openEye">
+<path class="f-paper s-ink" stroke-width="2.7" d="M-21 1Q-9 -13 8 -6L21 1Q4 12 -21 1Z"/>
+<g class="pupil">
+<circle class="f-ink s-ink" stroke-width="0" cx="5" cy="0" r="6"/>
+<circle class="f-paper s-ink" stroke-width="0" cx="3" cy="-2" r="1.8"/>
+</g>
+</g>
+<g class="closedEye">
+<path class="s-ink" fill="none" stroke-width="4" d="M-20 1Q0 13 19 1"/>
+</g>
+</g>
+</g>
+<path class="f-ink s-ink" stroke-width="0" d="M171 153L172 175L189 184L173 190L161 185L177 183Z"/>
+<path class="f-paper-shade s-ink" stroke-width="3" d="M135 220Q147 184 178 197Q216 177 234 217L185 205L168 209Z"/>
+<path class="s-ink" fill="none" stroke-width="3" d="M174 122L173 139M181 122L181 136M146 91L202 90"/>
+<g id="mouth">
+<g transform="translate(181 218)">
+<g class="rest">
+<path class="f-ink s-ink" stroke-width="1" d="M-25 0Q-7 -4 1 -2Q12 -4 25 -2Q5 6 -25 0Z"/>
+</g>
+<g class="speechLip">
+<path class="f-ink s-ink" stroke-width="2" d="M-23 -2Q0 -7 23 -4Q5 23 -23 -2Z"/>
+<path class="s-paper" fill="none" stroke-width="3" d="M-11 0L14 -1"/>
+</g>
+<g class="tightLip">
+<path class="s-ink" fill="none" stroke-width="3" d="M-26 4Q-9 -5 1 1L12 -2L23 3M-11 9H8"/>
+</g>
+<g class="hurtLip">
+<path class="f-ink s-ink" stroke-width="2" d="M-28 8Q0 -14 27 9L12 5L-19 6Z"/>
+<path class="s-paper" fill="none" stroke-width="2" d="M-12 2H11"/>
+</g>
+<g class="smile">
+<path class="f-ink s-ink" stroke-width="1" d="M-31 -6Q0 7 30 -9Q8 23 -31 -6Z"/>
+<path class="s-paper" fill="none" stroke-width="3" d="M-12 2Q2 6 16 0"/>
+</g>
+<g class="ownLip">
+<path class="s-ink" fill="none" stroke-width="4" d="M-21 4L-1 -2L24 4"/>
+</g>
+</g>
+</g>
+<g class="sweat">
+<g transform="translate(115 119)">
+<path class="f-work s-ink" stroke-width="2" d="M0 -9Q15 11 0 11Q-12 10 0 -9Z"/>
+<path class="s-paper" fill="none" stroke-width="2" d="M-2 2L-2 5"/>
+</g>
+<g transform="translate(241 183)">
+<path class="f-work s-ink" stroke-width="2" d="M0 -9Q15 11 0 11Q-12 10 0 -9Z"/>
+<path class="s-paper" fill="none" stroke-width="2" d="M-2 2L-2 5"/>
+</g>
+</g>
+</g>
+</g>
+<g id="prop">
+<g transform="rotate(-26 231 371)">
+<path class="f-paper s-ink" stroke-width="4" d="M171 260H312V415H171Z"/>
+<path class="s-ink" fill="none" stroke-width="2" d="M193 271H301M194 278H302"/>
+<circle class="f-ink s-ink" stroke-width="0" cx="243" cy="275" r="4"/>
+<path class="s-ink" fill="none" stroke-width="2" d="M247 275V258"/>
+<path class="f-ochre s-ink" stroke-width="4" d="M157 286H322V462H157Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M168 295h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M216 295h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M264 295h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M192 319h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M240 319h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M288 319h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M168 343h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M216 343h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M264 343h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M192 367h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M240 367h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M288 367h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M168 391h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M216 391h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M264 391h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M192 415h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M240 415h24v24h-24Z"/>
+<path class="f-ink-soft s-ink" stroke-width="0" d="M288 415h24v24h-24Z"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M236 290V440"/>
+</g>
+</g>
+<g id="hands">
+<g transform="rotate(-16 154 380)">
+<g transform="translate(154 380) scale(1 1)">
+<path class="f-stamp-blue s-ink" stroke-width="4" d="M-23 27L23 22L59 119L-28 139Z"/>
+<path class="f-skin s-ink" stroke-width="4" d="M-23 28Q-48 1 -29 -16L-4 -28L8 -26L25 -46Q38 -51 34 -35L18 -15L28 -9L32 10L18 26Z"/>
+<path class="s-ink" fill="none" stroke-width="2.6" d="M-35 -5L-9 -18L14 -20M-35 5L-12 -9L21 -13M-29 16L-10 2L22 -4M-16 28L-1 13L20 9"/>
+</g>
+</g>
+</g>
+<g id="overlay">
+
+</g>
+</g>
+</svg>

@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">
 <circle class="f-ochre s-ink" cx="-15" cy="-12" r="16" stroke-width="4"/><circle class="f-ink" cx="-15" cy="-12" r="6"/><path class="s-ink" fill="none" stroke-width="14" d="M-6 0L25 29L33 18M12 17L21 8"/>
 <path class="s-ochre" fill="none" stroke-width="10" d="M-6 0L25 29L33 18M12 17L21 8"/>
+<g style="opacity:var(--lift,1)"><path class="s-paper" stroke-width="3" d="M-29 -14Q-27 -25 -16 -25M6 10L23 27" fill="none" stroke-linecap="round"/>
+
+</g>
 </svg>

@@ -5,4 +5,5 @@
 <path class="s-ink-soft" fill="none" stroke-width="3" d="M461 121L493 349M-4 101L152 92L223 103M112 87L169 146L143 97M181 393L247 370M407 317L471 334"/>
 <circle class="f-paper s-ink" stroke-width="4" cx="523" cy="317" r="13"/>
 <path class="s-ink" fill="none" stroke-width="3" d="M518 317H528"/>
+<path class="s-paper" stroke-width="3" d="M6 370L125 365M10 108L111 102M504 147L521 241" fill="none" stroke-linecap="round"/>
 </svg>

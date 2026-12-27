@@ -2,4 +2,7 @@
 <path class="f-paper s-ink" stroke-width="4" d="M-119-54H119V54H-119Z"/>
 <path class="f-paper-shade" d="M-92-44H92V44H-92Z"/>
 <path class="s-accent-red" fill="none" stroke-width="12" d="M-20 0H20M0-20V20"/>
+<g style="opacity:var(--lift,1)"><path class="s-work" stroke-width="3" d="M-107 -39L-107 43H100M106 -40L106 39M-76 -35L-81 24M72 21L77 -19" fill="none" stroke-linecap="round"/><path class="s-paper" stroke-width="5" d="M-92 35L-46 34M30 -34L80 -34" fill="none" stroke-linecap="round"/>
+
+</g>
 </svg>

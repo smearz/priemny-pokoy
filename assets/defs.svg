@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
 <defs>
 <style>
+.figure :is(.opened,.sweat,.finalSweat,.closedEye,.speechLip,.tightLip,.hurtLip,.smile,.ownLip){display:none}
+
 .f-ink{fill:var(--ink)} .s-ink{stroke:var(--ink)}
 .f-ink-soft{fill:var(--ink-soft)} .s-ink-soft{stroke:var(--ink-soft)}
 .f-accent-green{fill:var(--accent-green)} .s-accent-green{stroke:var(--accent-green)}

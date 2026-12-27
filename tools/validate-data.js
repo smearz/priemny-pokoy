@@ -109,10 +109,45 @@ function patients(data, error) {
   });
 }
 
+function characters(value, data, error) {
+  const people=list(value),ids=new Set(),assets=new Set(),contours=new Set();
+  const required=[...list(data.patients).map(p=>p?.id),'tamara','boss','prof','intern'];
+  const expressions=['neutral','talking','nervous','pain','relieved','personal'];
+  const layers=['body','clothes','head','brows','eyes','mouth','hands','prop','overlay'];
+  const palette=['paper','paper-shade','ink','ink-soft','accent-red','accent-green','ochre','stamp-blue','work','skin'];
+  people.forEach((card,i)=>{
+    const f='$['+i+']';
+    if(!record(card))return error(f,'нет карточки персонажа');
+    const {id,asset,expressions:faces,accent,silhouette,mood}=card;
+    if(!required.includes(id)||ids.has(id))error(f+'.id','неизвестный или повторный персонаж');
+    ids.add(id);
+    for(const field of ['name','prop','feature','silhouette','clothing','posture','personal','idle','variation','clue','table','loop','rare']){
+      if(!string(card[field]))error(f+'.'+field,'нет описания');
+    }
+    if(!palette.includes(accent))error(f+'.accent','нет такой краски');
+    if(contours.has(accent+silhouette))error(f+'.silhouette','силуэт и краска повторяются');
+    contours.add(accent+silhouette);
+    if(!(Number.isFinite(card.seconds)&&card.seconds>=3&&card.seconds<=8))error(f+'.seconds','период вне диапазона');
+    for(const name of expressions)if(!list(faces).includes(name))error(f+'.expressions','нет выражения '+name);
+    if(mood!==undefined){
+      if(!record(mood))error(f+'.mood','ожидалась карта настроений');
+      else for(const face of Object.values(mood).flat())if(!expressions.includes(face))error(f+'.mood','неизвестное выражение '+face);
+    }
+    if(!string(asset)||!/^[a-zA-Z0-9_-]+$/.test(asset)||assets.has(asset))return error(f+'.asset','нет уникального идентификатора рисунка');
+    assets.add(asset);
+    const file=path.resolve(__dirname,'../assets',asset+'.svg');
+    if(!fs.existsSync(file))return error(f+'.asset','нет рисунка '+asset);
+    const src=fs.readFileSync(file,'utf8');
+    for(const name of layers)if(src.split('id="'+name+'"').length!==2)error(f+'.asset','проверьте слой '+name);
+    if(!src.includes('figure-'+id+'"'))error(f+'.asset','рисунок относится к другому персонажу');
+  });
+  for(const id of required)if(!ids.has(id))error('$','нет персонажа '+id);
+}
+
 function validate(dir, limit) {
   const issues = [], data = Object.create(null);
   const report = (level, file) => (field, problem) => issues.push({level, file: 'data/' + file, field, problem});
-  const required = ['dialogue','balance','tools','patients'];
+  const required = ['dialogue','balance','tools','patients','characters'];
   const names = new Set([...required, ...fs.readdirSync(dir).filter(v => /\.(json|js)$/.test(v))
     .map(v => path.parse(v).name)]);
   for (const name of names) {
@@ -127,6 +162,7 @@ function validate(dir, limit) {
     const value = data[name];
     inspect(value, '$', '', error, report('WARN', json), limit);
     if (name === 'patients') patients(data, error);
+    if (name === 'characters') characters(value, data, error);
     if (name === 'balance') {
       const weights = list(value?.weights);
       if (weights.length !== 5 || !weights.every(n => Number.isFinite(n) && n > 0) ||

@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" stroke-linecap="round" stroke-linejoin="round">
+<g class="figure figure-prof">
+<g transform="translate(67 22) rotate(-8 104 121)">
+<path class="f-paper s-ink" stroke-width="6" d="M0 0H224V275H0Z"/>
+<g transform="translate(10 5) scale(.56)">
+<g id="body">
+<g class="legs">
+<path class="f-ink s-ink" stroke-width="5" d="M87 423L268 427L252 681H197L178 533L154 679H90Z"/>
+<path class="s-work" fill="none" stroke-width="4" d="M117 493L114 644M224 506L239 631"/>
+<path class="f-ink-soft s-ink" stroke-width="4" d="M40 715L99 674L158 683L152 727H40ZM197 685L243 671L313 710V726H198Z"/>
+</g>
+<path class="f-stamp-blue s-ink" stroke-width="6" d="M12 480L31 304L132 260L236 263L330 302L350 491Z"/>
+<path class="f-dots s-ink" stroke-width="0" d="M52 346L115 398L66 435ZM251 304L311 330L316 424L228 438L280 370Z"/>
+<path class="f-skin s-ink" stroke-width="4" d="M134 192L128 269L170 329L211 314L235 273L220 194Z"/>
+<path class="f-shade s-ink" stroke-width="0" d="M132 213L226 210L230 262L171 305L130 265Z"/>
+</g>
+<g id="clothes">
+<path class="f-paper s-ink" stroke-width="4" d="M114 254L179 309L234 256L251 278L219 371L180 317L143 360L87 289Z"/>
+<path class="f-stamp-blue s-ink" stroke-width="4" d="M110 245L181 409L235 250L274 300L247 306L266 323L176 420L88 333L111 312L76 300Z"/>
+<g class="opened">
+<path class="f-paper s-ink" stroke-width="4" d="M20 459L32 310L86 291L73 332L103 368L87 415Z"/>
+<path class="s-ink-soft" fill="none" stroke-width="3" d="M36 318L77 355M33 332L68 361"/>
+</g>
+</g>
+<g transform="translate(177 0) rotate(-4 0 219) scale(0.95 1) translate(-180 0)">
+<g id="head">
+<path class="f-skin s-ink" stroke-width="5" d="M87 169L93 105Q112 36 190 44Q271 49 265 160L258 182L244 231L186 266L142 249L102 201L95 197Q69 199 68 159Q71 145 91 159Z"/>
+<path class="f-shade s-ink" stroke-width="0" d="M228 90L250 141L238 168L249 179L231 207L225 228L187 257L211 247L229 233L251 189L260 151L256 111Z"/>
+<path class="s-ink-soft" fill="none" stroke-width="2.6" d="M116 174L138 179M232 177L245 170M145 102L202 100M146 201L134 220M214 201L222 217"/>
+<path class="f-paper-shade s-ink" stroke-width="4" d="M99 170L67 97L84 57L160 26L228 36L276 74L264 151L246 88L216 73L118 112L106 166Z"/>
+<g id="brows">
+<g transform="translate(143 132) scale(1 1)">
+<g class="nearBrow">
+<path class="f-ink-soft s-ink" stroke-width="0" d="M-28 3L-14 -7L12 0L24 3L15 5L-9 0Z"/>
+</g>
+</g>
+<g transform="translate(218 127) scale(-1 1)">
+<g class="farBrow">
+<path class="f-ink-soft s-ink" stroke-width="0" d="M-28 3L-14 -7L12 0L24 3L15 5L-9 0Z"/>
+</g>
+</g>
+</g>
+<g id="eyes">
+<g transform="translate(143 155) scale(0.82 1.15) rotate(7)">
+<g class="openEye">
+<path class="f-paper s-ink" stroke-width="2.7" d="M-21 1Q-9 -16 8 -6L21 1Q4 12 -21 1Z"/>
+<g class="pupil">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="0" r="6"/>
+<circle class="f-paper s-ink" stroke-width="0" cx="-2" cy="-2" r="1.8"/>
+</g>
+</g>
+<g class="closedEye">
+<path class="s-ink" fill="none" stroke-width="4" d="M-20 1Q0 13 19 1"/>
+</g>
+</g>
+<g transform="translate(218 155) scale(0.82 1.15) rotate(-7)">
+<g class="openEye">
+<path class="f-paper s-ink" stroke-width="2.7" d="M-21 1Q-9 -16 8 -6L21 1Q4 12 -21 1Z"/>
+<g class="pupil">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="0" r="6"/>
+<circle class="f-paper s-ink" stroke-width="0" cx="-2" cy="-2" r="1.8"/>
+</g>
+</g>
+<g class="closedEye">
+<path class="s-ink" fill="none" stroke-width="4" d="M-20 1Q0 13 19 1"/>
+</g>
+</g>
+</g>
+<path class="f-ink s-ink" stroke-width="0" d="M171 153L172 175L189 184L173 190L161 185L177 183Z"/>
+<path class="f-ink-soft s-ink" stroke-width="4" d="M132 217L179 239L227 217L214 264L178 299L153 269Z"/>
+<path class="s-paper" fill="none" stroke-width="4" d="M163 245L178 275M190 249L186 278"/>
+<g id="mouth">
+<g transform="translate(179 218)">
+<g class="rest">
+<path class="f-ink s-ink" stroke-width="1" d="M-25 0Q-7 -4 1 -2Q12 -4 25 -4Q5 4 -25 0Z"/>
+</g>
+<g class="speechLip">
+<path class="f-ink s-ink" stroke-width="2" d="M-23 -2Q0 -7 23 -4Q5 23 -23 -2Z"/>
+<path class="s-paper" fill="none" stroke-width="3" d="M-11 0L14 -1"/>
+</g>
+<g class="tightLip">
+<path class="s-ink" fill="none" stroke-width="3" d="M-26 4Q-9 -5 1 1L12 -2L23 3M-11 9H8"/>
+</g>
+<g class="hurtLip">
+<path class="f-ink s-ink" stroke-width="2" d="M-28 8Q0 -14 27 9L12 5L-19 6Z"/>
+<path class="s-paper" fill="none" stroke-width="2" d="M-12 2H11"/>
+</g>
+<g class="smile">
+<path class="f-ink s-ink" stroke-width="1" d="M-31 -6Q0 7 30 -9Q8 23 -31 -6Z"/>
+<path class="s-paper" fill="none" stroke-width="3" d="M-12 2Q2 6 16 0"/>
+</g>
+<g class="ownLip">
+<path class="s-ink" fill="none" stroke-width="4" d="M-20 2Q4 5 31 -8M28 -9l4 4"/>
+</g>
+</g>
+</g>
+<path class="s-ink" fill="none" stroke-width="4" d="M100 149L122 153M167 152Q182 145 197 152M245 150L263 144"/>
+<ellipse cx="143" cy="156" rx="28" ry="16" fill="none" class="s-ink" stroke-width="5"/>
+<path class="s-paper" fill="none" stroke-width="3" d="M121 150l8 -8"/>
+<ellipse cx="220" cy="156" rx="28" ry="16" fill="none" class="s-ink" stroke-width="5"/>
+<path class="s-paper" fill="none" stroke-width="3" d="M198 150l8 -8"/>
+<g class="sweat">
+<g transform="translate(115 119)">
+<path class="f-work s-ink" stroke-width="2" d="M0 -9Q15 11 0 11Q-12 10 0 -9Z"/>
+<path class="s-paper" fill="none" stroke-width="2" d="M-2 2L-2 5"/>
+</g>
+<g transform="translate(241 183)">
+<path class="f-work s-ink" stroke-width="2" d="M0 -9Q15 11 0 11Q-12 10 0 -9Z"/>
+<path class="s-paper" fill="none" stroke-width="2" d="M-2 2L-2 5"/>
+</g>
+</g>
+</g>
+</g>
+<g id="prop">
+<g transform="translate(234 387) rotate(12)">
+<path class="f-work s-ink" stroke-width="4" d="M-67 -76H67V76H-67Z"/>
+<path class="f-paper s-ink" stroke-width="4" d="M-58 -74H31L56 -53V64H-58Z"/>
+<path class="s-ink-soft" fill="none" stroke-width="3" d="M31 -74V-52H56M-44 -37H12M-44 -24H39M-44 -11H39M-44 4H24M-44 23H22"/>
+<circle class="f-paper s-ink" stroke-width="3" cx="28" cy="30" r="16"/>
+<path class="s-stamp-blue" fill="none" stroke-width="4" d="M19 30L25 37L37 21"/>
+</g>
+</g>
+<g id="hands">
+<g transform="translate(193 393) scale(1 1)">
+<path class="f-stamp-blue s-ink" stroke-width="4" d="M-23 96L-29 34L22 30L36 100Z"/>
+<path class="s-ink" fill="none" stroke-width="3" d="M-28 48L24 45"/>
+<circle class="f-paper s-ink" stroke-width="2" cx="12" cy="40" r="4"/>
+</g>
+<g transform="translate(193 393) scale(1 1)">
+<path class="f-skin s-ink" stroke-width="4" d="M-23 37L-30 6L-19 -18Q-12 -23 -6 -16Q4 -26 11 -16Q23 -19 25 -6L31 1L23 22L20 34Z"/>
+<path class="s-ink" fill="none" stroke-width="2.7" d="M-6 -15L-12 0M11 -16L3 1M24 -6L16 9M-24 17L-8 12L4 5Q17 5 10 15L-5 25"/>
+</g>
+</g>
+<g id="overlay">
+
+</g>
+</g>
+<text class="f-ink imprint print-xs" stroke="none" x="45" y="268">ПРОФЕССОР</text>
+</g>
+<path class="s-ink" fill="none" stroke-width="15" d="M41 249V194H317V238"/>
+<path class="f-ink-soft s-ink" stroke-width="6" d="M9 233H353V433H9Z"/>
+<path class="f-paper-shade s-ink" stroke-width="3" d="M19 249H339V385H19Z"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M34 285v74"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M42 285v74"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M50 285v74"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M58 285v74"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M66 285v74"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M74 285v74"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M82 285v74"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M90 285v74"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M98 285v74"/>
+<path class="s-ink" fill="none" stroke-width="4" d="M106 285v74"/>
+<path class="f-ink s-ink" stroke-width="4" d="M122 259H325V375H122Z"/>
+<path class="f-ochre s-ink" stroke-width="2" d="M131 269H316V354H131Z"/>
+<g transform="translate(171 314)">
+<g class="spool">
+<g transform="translate(0 0) scale(0.4827586206896552)">
+<circle class="f-ink-soft s-ink" stroke-width="5" cx="0" cy="0" r="58"/>
+<circle class="f-paper-shade s-ink" stroke-width="3" cx="0" cy="0" r="49"/>
+<g transform="rotate(0)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<g transform="rotate(60)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<g transform="rotate(120)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<g transform="rotate(180)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<g transform="rotate(240)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<g transform="rotate(300)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<circle class="f-paper s-ink" stroke-width="4" cx="0" cy="0" r="9"/>
+</g>
+</g>
+</g>
+<g transform="translate(276 314)">
+<g class="spool">
+<g transform="translate(0 0) scale(0.4827586206896552)">
+<circle class="f-ink-soft s-ink" stroke-width="5" cx="0" cy="0" r="58"/>
+<circle class="f-paper-shade s-ink" stroke-width="3" cx="0" cy="0" r="49"/>
+<g transform="rotate(0)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<g transform="rotate(60)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<g transform="rotate(120)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<g transform="rotate(180)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<g transform="rotate(240)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<g transform="rotate(300)">
+<circle class="f-ink s-ink" stroke-width="0" cx="0" cy="-31" r="11"/>
+</g>
+<circle class="f-paper s-ink" stroke-width="4" cx="0" cy="0" r="9"/>
+</g>
+</g>
+</g>
+<path class="s-ink" fill="none" stroke-width="3" d="M168 340H277"/>
+<text class="f-ink imprint print-xs" stroke="none" x="28" y="272">Электроника</text>
+<path class="f-paper s-ink" stroke-width="3" d="M39 397h36v22h-36Z"/>
+<path class="f-paper s-ink" stroke-width="3" d="M86 397h36v22h-36Z"/>
+<path class="f-paper s-ink" stroke-width="3" d="M133 397h36v22h-36Z"/>
+<path class="f-paper s-ink" stroke-width="3" d="M180 397h36v22h-36Z"/>
+<path class="f-paper s-ink" stroke-width="3" d="M227 397h36v22h-36Z"/>
+<path class="f-accent-red s-ink" stroke-width="3" d="M274 397h36v22h-36Z"/>
+<path class="f-paper s-ink" stroke-width="2" d="M151 346H304V373H151Z"/>
+<path class="s-stamp-blue" fill="none" stroke-width="2" d="M163 368L171 351L185 351L180 366Q194 346 194 358T210 355L205 368L224 355Q213 369 230 361L241 353Q229 367 251 358M272 367L282 350L286 366M276 362H288"/>
+</g>
+</svg>

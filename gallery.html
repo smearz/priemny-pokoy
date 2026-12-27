@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Альбом приёмного покоя · 05c</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="figures.css">
+<script defer src="assets/atlas.js"></script><script defer src="art.js"></script>
+<script defer src="data/characters.js"></script><script defer src="data/dialogue.js"></script>
+<script defer src="data/tools.js"></script><script defer src="figures.js"></script><script defer src="effects.js"></script>
+<script defer src="gallery.js"></script>
+<style>
+.album{width:min(96%,1440px);margin:auto;padding:var(--s4) 0}
+.album header,.album nav,.album .rowName{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.album header{justify-content:space-between;margin-block:var(--s5)}
+.album nav{background:var(--paper);position:sticky;top:0;z-index:4;padding:var(--s2);border:var(--line) solid;box-shadow:var(--cut)}
+.album .rowName{margin:var(--s4) 0 var(--s2);font:bold var(--sm)/1.2 var(--copy);border-left:var(--s3) solid var(--swatch,var(--ink));padding-left:var(--s2)}
+.rowName small{font-weight:normal;color:var(--ink-soft)}
+.album section{scroll-margin:90px;padding:var(--s5) 0}
+.album .samples{display:grid;grid-template-columns:repeat(var(--columns,7),minmax(0,1fr));gap:var(--u)}
+.sample{padding:0;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:end;background:var(--paper);color:var(--ink);border:var(--line) solid transparent;position:relative;overflow:hidden;font:var(--xs)/var(--short) var(--copy)}
+.sample:hover,.sample:focus-visible,.sample.live{border-color:var(--accent-red);background:var(--wash);color:var(--ink)}
+.sample>span{display:block;color:var(--paper);background:var(--ink);padding:var(--u);width:100%}
+.sample.live>span{background:var(--accent-red)}
+.sample>svg{width:100%;height:auto;max-height:184px;display:block}
+.sample:not(.live) *{animation:none!important}
+.album .tableLook{align-self:center;background:var(--work)}
+.album .toolSamples{--columns:9}
+.album .plate{--columns:4}
+.album .sample img{width:48px;height:48px}
+.sample .toolStage{width:100%;min-height:80px;display:grid;place-items:center}
+.sample .toolStage svg{width:64px;height:64px;overflow:visible}
+.sample .preview{border:var(--line) solid var(--ink-soft);padding:var(--u)}
+.preview.hover{background:var(--paper-shade)}.preview.selected{background:var(--ochre)}
+.preview.expected{outline:2px solid var(--accent-red)}
+.preview.disabled{opacity:.42}
+.album:not(.showZones) .debugTip,.album:not(.showZones) .testMask{display:none}
+#shapes{display:none;grid-template-columns:repeat(6,1fr);background:var(--paper)}
+#shapes svg{width:100%;max-height:220px}
+#shapes svg *:not([fill=none]){fill:var(--ink)!important}
+#shapes svg *{stroke:var(--ink)!important}
+#shapes svg [stroke-width="0"]{stroke:none!important}
+.flat #shapes{display:grid}.flat #faces{display:none}
+.album.gray .plate{filter:grayscale(1)}
+.album button{transition:none}
+.album button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:900px){.album .samples{--columns:4}.album .plate{--columns:2}#shapes{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body class="album">
+<header><h1>Лица и руки</h1><a href="styleguide.html">Образцы печати</a></header>
+<nav><button class="primary" id="play">Пуск</button><button id="stop" class="outline">Пауза</button>
+<button id="quiet" class="outline">Без движения</button><button id="zone" class="outline">Зоны</button>
+<button id="flat" class="outline">Силуэты</button><button id="gray" class="outline">Без цвета</button>
+<a href="#people">Лица</a><a href="#injuries">Поле</a><a href="#tools">Лоток</a></nav>
+<section id="people"><h2>В очереди</h2><p>Нажмите на рисунок, чтобы оживить его. В каждый момент движется одна ячейка.</p><div id="shapes"></div><div id="faces"></div></section>
+<section id="injuries"><h2>Следы и повязки</h2><p>Зоны на образцах показаны для сверки. Точные границы каждого шага есть в режиме автора.</p></section>
+<section id="tools"><h2>Лоток и рабочий конец</h2><p>Крест на образце отмечает место нажатия. В игре он скрыт. Чтобы повторить жест, нажмите на «В работе».</p></section>
+</body></html>
