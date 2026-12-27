@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Дачник · Проба движения</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dachnik.css">
+  <script defer src="assets/atlas.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="dachnik.js"></script>
+  <style>
+    body{width:min(94%,940px);margin:0 auto;padding:var(--s4) 0}
+    header,.controls,footer{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+    header{border-bottom:var(--bar) solid;padding-bottom:var(--s3)}
+    header h1{margin-right:auto;font-size:var(--xl)}
+    header h1:before{content:"✚";color:var(--accent-red);margin-right:var(--s3)}
+    .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6);margin:var(--s4) auto}
+    figure{margin:0;box-shadow:var(--cut)}
+    figcaption{font:var(--sm)/1.4 var(--mono);padding:var(--s2) var(--s3);color:var(--paper);background:var(--ink)}
+    #test figcaption{background:var(--accent-green)}
+    .portrait img{width:100%;height:min(45vw,55svh,510px);object-fit:contain;object-position:bottom}
+    #overlay{position:absolute;inset:0;opacity:.5;pointer-events:none}
+    button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+    .controls{gap:var(--u)}
+    footer{margin-top:var(--s4);border-top:var(--line) solid;padding-top:var(--s3)}
+    footer span{font:var(--xs)/1.4 var(--mono);margin-left:auto}
+    #motion{color:var(--accent-red);margin-block:var(--s2)}
+    @media(max-width:680px){.pair{gap:var(--s2)}figcaption{font-size:var(--xs);padding:var(--u)}}
+  </style>
+</head>
+<body>
+  <header><h1>Семён Петрович Грачёв</h1><span class="label">Проба № 1 · Дачник</span><a href="index.html">В игру</a></header>
+  <div class="pair">
+    <figure><div class="portrait"><img id="original" alt="Исходный портрет Дачника"></div><figcaption>Оригинал · 11f991d</figcaption></figure>
+    <figure id="test"><div class="portrait"><img id="actor" data-art="person1" alt="Дачник в выбранном положении"><img id="overlay" alt="" hidden></div>
+      <figcaption id="caption" aria-live="polite">Проба · В ожидании</figcaption></figure>
+  </div>
+  <p id="motion" hidden>Движение отключено. Отдельные положения можно выбрать вручную.</p>
+  <div class="controls" id="controls">
+    <button id="run" class="primary">Повторить</button>
+    <button id="freeze">Пауза</button>
+    <button id="line">Реплика</button>
+    <button id="stack" aria-pressed="false">Наложить оригинал</button>
+  </div>
+  <footer>
+    <strong>По кадрам</strong>
+    <button data-pose="rest">Покой</button>
+    <button data-pose="first">Кивок 1</button>
+    <button data-pose="second">Кивок 2</button>
+    <button data-pose="word">Рот открыт</button>
+    <span>Цикл 5,2 с</span>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded',async()=>{
+      const q=id=>document.getElementById(id),img=q('actor'),rest=printKit.url('person1');
+      const poseButtons=document.querySelectorAll('[data-pose]'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+      const select=pose=>poseButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===pose)));
+      q('original').src=img.src=q('overlay').src=rest;
+      const ok=await dachnik.ready;
+      function pause(on){
+        q('test').classList.toggle('paused',on);
+        q('freeze').textContent=on?'Продолжить':'Пауза';
+      }
+      function play(line){
+        img.className='';img.src=rest;
+        void img.offsetWidth;
+        select('');pause(false);
+        const quiet=reduce.matches||document.documentElement.classList.contains('dachnik-off')||!ok;
+        q('freeze').disabled=q('line').disabled=quiet;
+        q('motion').hidden=!quiet;
+        q('caption').textContent=quiet?'Проба · Покой':line?'«Банка сама рванула»':'Проба · В ожидании';
+        if(!quiet)dachnik.mount(img,line);
+      }
+      q('run').onclick=()=>play(false);
+      q('line').onclick=()=>play(true);
+      q('freeze').onclick=()=>pause(!q('test').classList.contains('paused'));
+      q('stack').onclick=()=>{
+        q('overlay').hidden=!q('overlay').hidden;
+        q('stack').setAttribute('aria-pressed',String(!q('overlay').hidden));
+      };
+      for(const b of poseButtons)b.onclick=()=>{
+        const key=b.dataset.pose;
+        img.className='';pause(false);q('freeze').disabled=true;select(key);
+        img.src=dachnik.frames[key]||rest;
+        q('caption').textContent='Проба · '+b.textContent;
+      };
+      reduce.addEventListener('change',()=>play(false));
+      play(false);
+    });
+  </script>
+</body></html>

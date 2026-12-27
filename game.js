@@ -478,6 +478,7 @@ function interview(){
   else right=p.questions.map(([q],i)=>!s.follow&&i===p.follow?.question?'':btn('question:'+i,(i===p.follow?.question&&!s.asked.includes(i)?'Уточнить · ':'')+q+icon('next'),'choice '+(s.asked.includes(i)?'asked':''))).join('')+'<div class="actions">'+btn('evidence',icon('book')+D.inspect,'primary')+(p.id===1?'':btn('card',skipLabel,'plain','title="'+D.skipCost+'"'))+'</div>';
   main.innerHTML='<div class="conversation"><section class="portrait">'+portrait(p)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech'+(reviewing?' reviewing':'')+'"><div class="label">№ '+num(p.id)+' / '+p.name+round+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+(reviewing?opening:s.line)+'</blockquote>')+(recalled?'<div class="recalled">'+recalled+'</div>':'')+right+
     (s.proof?'':'<div id="idle">'+(s.lesson?hint(D.evidenceGuide):'')+'</div>'+(reviewing?'':cassette))+'</section></div>';
+  if(p.id===1)dachnik.mount(main.querySelector('.portrait>img'),!reviewing||!!s.reply);
   idle();
 }
 function card(){

@@ -1,0 +1,25 @@
+/* Static review build. Only the interview with Grachyov gets exposures. */
+*,*::before,*::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.dachnik-off) img.dachnik{
+    animation:dachnik-nod 5.2s steps(1,end) infinite!important;
+  }
+  html:not(.dachnik-off) img.dachnik.answering{
+    animation:dachnik-nod 5.2s steps(1,end) infinite,dachnik-word 2s steps(1,end) 1!important;
+  }
+  html:not(.dachnik-off):has(#modal[open]) img.dachnik,
+  html:not(.dachnik-off) .paused img.dachnik{animation-play-state:paused!important}
+  html:not(.dachnik-off) .interview:has(#idle .note svg) img.dachnik.answering{
+    animation-name:dachnik-nod!important;
+  }
+}
+/* Normal content uses the untouched src, with no change to the object box. */
+@keyframes dachnik-nod{
+  0%,66%,76%,100%{content:normal}
+  62%{content:var(--d-first)}
+  72%{content:var(--d-second)}
+}
+@keyframes dachnik-word{
+  0%,17%,44%,65%,91%,100%{content:normal}
+  8%,30%,57%,81%{content:var(--d-word)}
+}
