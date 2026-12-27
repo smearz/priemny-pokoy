@@ -54,10 +54,10 @@ async function play(browser,number){
     if(s.tool==='syringe')assert(!s.event);
     if(id===6&&s.step>=p.followUp.after){
       assert.equal(await page.locator('#top .date').textContent(),p.followUp.when);
-      assert.equal(await page.locator('#base image[href="assets/splint.svg"]').count(),0);
+      assert.equal(await page.locator('#base use[data-art="splint"]').count(),0);
     }
     if(id===8&&s.tool==='electrocautery'){
-      assert.equal(await page.locator('#base image[href="assets/node.svg"]').getAttribute('width'),'62');
+      assert.equal(await page.locator('#base use[data-art="node"]').getAttribute('width'),'62');
     }
     if(id===5&&s.tool==='tweezers'&&!bottom){
       bottom=true;assert.equal(s.points.length,3);

@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
-<defs><pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="#192824" opacity=".42"/></pattern></defs>
-<ellipse cx="123" cy="158" rx="98" ry="10" fill="#192824" opacity=".2"/>
-<g fill="#fff4d6" stroke="#192824" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M45 73L191 11" stroke-width="7"/><path d="M45 73L191 11" stroke="#fff4d6" stroke-width="2"/><circle cx="191" cy="11" r="5"/>
+<ellipse class="f-ink" cx="123" cy="158" rx="98" ry="10" opacity=".2"/>
+<g class="f-paper s-ink" stroke-width="4" stroke-linecap="round" stroke-linejoin="bevel">
+<path d="M45 73L191 11" stroke-width="7"/><path class="s-paper" d="M45 73L191 11" stroke-width="2"/><circle cx="191" cy="11" r="5"/>
 <path d="M171 71C179 6 246 69 214 136" fill="none" stroke-width="7"/>
-<rect x="39" y="49" width="169" height="107" rx="8" fill="#c93424"/><rect x="28" y="51" width="169" height="105" rx="8" fill="#e5a944"/>
-<rect x="34" y="58" width="157" height="26" rx="3" fill="#276558"/>
-<path d="M42 62v12" stroke="#fff4d6" stroke-width="2"/><path d="M50 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M58 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M66 62v12" stroke="#fff4d6" stroke-width="2"/><path d="M74 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M82 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M90 62v12" stroke="#fff4d6" stroke-width="2"/><path d="M98 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M106 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M114 62v12" stroke="#fff4d6" stroke-width="2"/><path d="M122 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M130 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M138 62v12" stroke="#fff4d6" stroke-width="2"/><path d="M146 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M154 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M162 62v12" stroke="#fff4d6" stroke-width="2"/><path d="M170 62v5" stroke="#fff4d6" stroke-width="2"/><path d="M178 62v5" stroke="#fff4d6" stroke-width="2"/>
-<path d="M78 56V85" stroke="#c93424"/>
-<rect x="36" y="91" width="104" height="57" fill="#fff4d6"/>
+<rect class="f-accent-red" x="39" y="49" width="169" height="107" rx="8"/><rect class="f-ochre" x="28" y="51" width="169" height="105" rx="8"/>
+<rect class="f-accent-green" x="34" y="58" width="157" height="26" rx="3"/>
+<path class="s-paper" d="M42 62v12" stroke-width="2"/><path class="s-paper" d="M50 62v5" stroke-width="2"/><path class="s-paper" d="M58 62v5" stroke-width="2"/><path class="s-paper" d="M66 62v12" stroke-width="2"/><path class="s-paper" d="M74 62v5" stroke-width="2"/><path class="s-paper" d="M82 62v5" stroke-width="2"/><path class="s-paper" d="M90 62v12" stroke-width="2"/><path class="s-paper" d="M98 62v5" stroke-width="2"/><path class="s-paper" d="M106 62v5" stroke-width="2"/><path class="s-paper" d="M114 62v12" stroke-width="2"/><path class="s-paper" d="M122 62v5" stroke-width="2"/><path class="s-paper" d="M130 62v5" stroke-width="2"/><path class="s-paper" d="M138 62v12" stroke-width="2"/><path class="s-paper" d="M146 62v5" stroke-width="2"/><path class="s-paper" d="M154 62v5" stroke-width="2"/><path class="s-paper" d="M162 62v12" stroke-width="2"/><path class="s-paper" d="M170 62v5" stroke-width="2"/><path class="s-paper" d="M178 62v5" stroke-width="2"/>
+<path class="s-accent-red" d="M78 56V85"/>
+<rect class="f-paper" x="36" y="91" width="104" height="57"/>
 <path d="M43 98h90" stroke-width="3"/><path d="M43 104h90" stroke-width="3"/><path d="M43 110h90" stroke-width="3"/><path d="M43 116h90" stroke-width="3"/><path d="M43 122h90" stroke-width="3"/><path d="M43 128h90" stroke-width="3"/><path d="M43 134h90" stroke-width="3"/><path d="M43 140h90" stroke-width="3"/>
-<circle cx="167" cy="111" r="17" fill="#192824"/><path d="M167 108L174 98" stroke="#fff4d6"/><text x="167" y="146" font-size="16" fill="#192824" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle" stroke="none">ВЭФ</text>
+<circle class="f-ink" cx="167" cy="111" r="17"/><path class="s-paper" d="M167 108L174 98"/><text class="imprint print-sm f-ink" x="167" y="146" text-anchor="middle" stroke="none">ВЭФ</text>
 </g></svg>

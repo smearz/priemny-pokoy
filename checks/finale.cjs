@@ -20,7 +20,7 @@ async function examine(browser,mode){
         const i=s.returning==='arc'?1:0;
         assert.equal(s.polyline.length,finalExam.arcs[i]+1);
         arcs.add(i);
-        const box=await page.locator('#base image[href="assets/node.svg"]').boundingBox();
+        const box=await page.locator('#base use[data-art="node"]').boundingBox();
         const cx=box.x+box.width/2,cy=box.y+box.height/2;
         for(const [x,y] of s.polyline)assert(Math.hypot(x-cx,y-cy)>box.width/2,'Contour crosses old node');
       }

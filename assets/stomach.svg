@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490">
-<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="2" cy="2" r="1.25" fill="#172c29"/></pattern></defs>
-<path fill="#dd9365" stroke="#172c29" stroke-width="5" d="M36 17Q12 176 77 470H671Q751 250 685 12Z"/>
-<path fill="#852f27" stroke="#172c29" stroke-width="5" d="M125 131Q325 53 547 117Q704 287 501 382Q245 449 103 330Z"/>
-<path fill="#dd7050" stroke="#172c29" stroke-width="5" d="M246 64L326 54Q319 161 393 125Q557 64 579 214Q581 389 315 363Q211 342 199 286L137 320L96 283Q133 195 215 212Q292 241 246 64Z"/>
-<path fill="url(#dots)" stroke="#172c29" stroke-width="0" d="M127 269L177 232L239 241L246 277Q449 377 559 205Q527 358 350 351Q242 350 203 261Z"/>
-<path fill="none" stroke="#feb47e" stroke-width="8" d="M429 153Q466 129 508 173M277 74L289 155M310 302Q440 349 520 259"/>
-
+<path class="f-skin s-ink" stroke-width="5" d="M36 17Q12 176 77 470H671Q751 250 685 12Z"/>
+<path class="f-shade" d="M78 465L49 312L91 407L450 436L671 416L669 467Z"/>
+<path class="f-accent-red s-ink" stroke-width="5" d="M125 131Q325 53 547 117Q704 287 501 382Q245 449 103 330Z"/>
+<path class="f-skin s-ink" stroke-width="5" d="M246 64L326 54Q319 161 393 125Q557 64 579 214Q581 389 315 363Q211 342 199 286L137 320L96 283Q133 195 215 212Q292 241 246 64Z"/>
+<path class="f-shade" d="M106 284Q166 221 221 248Q278 314 374 327Q517 339 575 210Q565 385 316 360Q215 345 198 281L137 317Z"/>
+<path class="s-paper" fill="none" stroke-width="6" d="M429 153Q466 129 508 173M277 74L289 155"/>
 </svg>

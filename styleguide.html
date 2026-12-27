@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Образцы печати · Приёмный покой</title>
+<link rel="stylesheet" href="style.css">
+<script src="assets/atlas.js" defer></script><script src="art.js" defer></script>
+<style>
+.samples{width:min(94%,1320px);margin:auto;padding:var(--s8) 0}
+.samples section{padding-block:var(--s6);border-bottom:var(--line) solid}
+.samples h2,.samples h3{margin-block:var(--s4)}
+.samples .grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s5)}
+.samples .actions,.samples .seg{margin-block:var(--s3)}
+.samples .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s2)}
+.swatches b{display:block;height:var(--s10);border:var(--hair) solid}
+.samples .stamp{margin:var(--s4)}
+.samples .panel>p{margin-top:var(--s2)}
+.samples table{width:100%;text-align:left}
+.samples tr{vertical-align:top}
+.samples th{padding:var(--s2);font-weight:var(--regular);width:20%}
+.samples .tray{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
+.samples .still,.samples .hall{max-width:480px}
+.samples .pair{display:flex;align-items:center;gap:var(--s3)}
+.samples .portrait{width:100%;max-width:316px}
+.samples .portrait>img{width:100%;background:var(--work)}
+.samples .soundTest{display:grid;align-content:center;justify-content:center;gap:var(--s2)}
+.samples .soundTest label{display:flex;align-items:center;gap:var(--s4);justify-content:space-between}
+.samples input[type=range]:disabled{opacity:.55}
+.samples .soundTest input{width:140px}
+.samples .choice{margin-block:var(--u)}
+.samples .examples>*{margin-bottom:var(--s3)}
+.samples table{border-spacing:var(--s3)}
+.samples .grid .portrait{justify-self:center}
+.samples .caption{margin-top:var(--s4);font:var(--xs)/var(--short) var(--mono)}
+.samples figure{min-width:0}
+.samples figure>img{width:100%;height:166px;object-fit:contain;background:var(--paper)}
+.samples figcaption{font:var(--xs)/var(--short) var(--mono);padding:var(--s2);overflow-wrap:anywhere}
+.samples .platesIndex{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:var(--s4)}
+.samples #tokens b{white-space:normal;overflow-wrap:anywhere}
+.samples .bench{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.samples #instrumentSheet{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:var(--s2)}
+.samples #instrumentSheet img{width:var(--s10);height:var(--s10)}
+@media(max-width:850px){.samples .bench{grid-template-columns:1fr}.samples table{display:block;overflow:auto}}
+
+</style>
+</head>
+<body><main class="samples">
+<div class="label">Районная поликлиника № 3 · образцы для печати</div>
+<h1>Санпросвет и канцелярия</h1>
+<section><h2>Краски и набор</h2><div class="swatches"></div>
+<div class="grid"><div id="sizes"></div><div class="document">
+<p class="label">Заказ типографии</p><p>Заголовок — Oswald. Реплики и бланки — PT Sans. Записи в журнале — PT Mono.</p>
+<div id="space"></div><p class="serial">Срез прямой · линия 1, 2 или 4 пикселя</p></div>
+<svg viewBox="0 0 310 180" aria-label="Растр, штриховка и оттиск">
+<rect x="6" y="12" width="290" height="152" class="f-paper" filter="url(#print-shadow)"/>
+<g filter="url(#print-edge)"><circle cx="87" cy="85" r="63" class="f-ochre"/><circle cx="87" cy="85" r="63" class="f-dots"/></g>
+<path d="M92 146L194 30H276L170 146Z" class="f-accent-red" filter="url(#print-register)"/>
+<rect x="210" y="77" width="62" height="67" class="f-slash"/><rect x="210" y="30" width="62" height="36" class="f-bar"/>
+</svg></div>
+<details><summary>Все переменные</summary><div id="tokens"></div></details></section>
+<section><h2>Действия</h2><table><thead><tr><th>Обычно</th><th>Наведение</th><th>Нажатие</th><th>Фокус</th><th>Недоступно</th></tr></thead><tbody id="states"></tbody></table>
+<div class="grid"><div><label class="guide"><input type="checkbox" checked>Обучение с Тамарой</label>
+<label class="guide"><input type="checkbox">Музыка</label><label class="guide"><input type="checkbox" disabled>Обучение недоступно</label></div>
+<div class="soundTest"><label>Звук<input id="vol" type="range"></label><label>Выключено<input disabled type="range" value="0"></label></div>
+<div><div class="seg"><button class="active">Обычная</button><button>Повышенная</button></div><div class="weekstrip"><span class="past">✓ ПН</span><span class="current">ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span></div></div></div></section>
+<section><h2>Очередь и показания</h2><div class="grid">
+<div><div class="hall frame"><img data-art="corridor" alt=""><img data-art="inspector" class="shadowMan" alt=""><img data-art="person9" class="speaker" alt=""></div>
+<div class="caption">Понедельник · перед приёмом</div><div class="exchange"><b>Тамара Ильинична</b>Доктор, вас уже ждут.</div></div>
+<div class="portrait"><img data-art="person1" alt=""><div class="trust">Доверие<meter max="100" value="80"></meter><b>80</b></div></div>
+<div class="speech panel"><p class="label">Карта № 01</p><h3>Семён Петрович Грачёв</h3><blockquote>Банка сама лопнула. На полке стояла, я мимо шёл.</blockquote>
+<button class="choice">На какой полке?</button><button class="choice asked">Кисть разогнёте?</button>
+<button class="paperChoice"><b>Запись фельдшера <span>Предъявить →</span></b>На сгибе руки отпечаток крышки.</button>
+<button class="paperChoice" disabled><b>Направление <span>Предъявить</span></b>Сосед доставил Грачёва на мотоцикле.</button></div></div></section>
+<section><h2>Бланк и журнал</h2><div class="grid">
+<div class="document"><p class="label">Направления</p><button class="choice test"><span>Рентген</span><b>1</b></button>
+<button class="choice test checked" disabled><span>Осмотр</span><b>✓</b></button><button class="choice test" disabled><span>УЗИ</span><b>2</b></button>
+<div class="row">Осталось талонов <span class="coupon">01</span></div></div>
+<div class="document"><div class="row">Фамилия <b>Грачёв</b></div><button class="choice diagnosis">Ушиб</button><button class="choice diagnosis checked">Порез</button><button class="primary">К столу</button></div>
+<div class="document"><p class="diary">Запись дежурного врача</p><div class="row">Точность<b>38 / 40</b></div><div class="row">Темп<b>10 / 10</b></div><p class="warning">Следите за давлением.</p></div>
+</div><div class="actions" id="stamps"></div></section>
+<section><h2>Инструментальный стол</h2><div class="tray"></div>
+<div class="grid"><div class="examples"><h3>Состояние</h3>
+<div class="vital"><svg viewBox="0 0 120 40"><path d="M0 22H30L40 6L50 34L58 21H120"/></svg><span>Пульс<b>76</b></span></div>
+<div class="vital high"><span>Пульс<b>118</b></span></div>
+<div id="meter"><div id="reading">Прижим 48%</div><div class="track"><div id="safe" style="left:60%;width:17%"></div><i id="bar" style="width:48%"></i></div></div>
+<button class="plain" id="heat">Нагрев / прижим</button>
+</div><div class="examples"><h3>Сигналы</h3><div class="opStage"><b>Шаг 2 / 4</b><div><i class="finished"></i><i class="current"></i><i></i><i></i></div></div>
+<div class="toast">Готово</div><div class="toast bad">Рывок</div><div class="tooltip">Возьмите ножницы</div><div class="mini"><b>Тамара Ильинична</b>Продолжайте от метки.</div>
+</div><div class="examples"><h3>Два участка</h3><div class="sites"><button class="site here">Мокрый край</button><button class="site">Защёлка</button></div><div class="incident"><b>Осложнение</b><br>Стрелка пошла вниз.</div><button class="outline" id="open">Показать подтверждение</button></div>
+</div></section>
+<section><h2>Записи и отметки</h2>
+<div class="bench">
+<div class="examples"><button class="entry"><img data-art="person1" alt=""><div><small>Понедельник · № 01</small><strong>Дачник</strong><span>Первый приём</span></div></button>
+<button class="entry"><img data-art="person1" alt=""><div><small>Понедельник · № 01</small><strong>Дачник</strong><span class="stamp" data-grade="2">Хорошо · 78</span></div></button>
+<button class="entry" disabled><img data-art="person1" alt=""><div><small>Понедельник · № 01</small><strong>Дачник</strong><span>После выписки</span></div></button></div>
+<div class="examples"><div class="copyNote">Второй экземпляр</div><div class="diagnosisNotes" data-correct="true"><b>Диагноз подтвердился.</b></div>
+<div class="diagnosisNotes" data-correct="false"><b>Диагноз не подтвердился.</b></div><div class="examReview"><strong>Запись Тамары Ильиничны</strong><ol><li>Первый стежок на месте.</li></ol></div>
+<div class="seg"><button class="active">Размер</button><button>Поворот</button></div>
+<div class="tune"><button>−</button><button>+</button><b>100% · 0°</b></div></div>
+<div class="examples"><div class="note"><img data-art="person9" alt=""><div><strong>Тамара Ильинична</strong>Сверьтесь с картой.</div></div>
+<button class="gift new"><img data-art="keepsakes/ticket" alt=""><span><small>Ординаторская</small>Билет<em>Рассмотреть →</em></span></button>
+<div class="vials"><button><i></i>Анальгин</button><button class="checked"><i></i>Кордиамин</button></div>
+<div class="warning">Нагрузка повышена</div></div>
+</div></section>
+<section><h2>Инструменты</h2><p>Здесь собран весь набор. В игре инструменты открываются постепенно.</p>
+<div id="instrumentSheet" class="tray"></div>
+<details><summary>Посмотреть все рисунки</summary><div id="allArt" class="platesIndex"></div></details>
+</section></main>
+<dialog id="modal"><h2>Начать заново?</h2><p>Образец подтверждения в журнале.</p><form method="dialog" class="actions"><button class="outline">Назад</button><button class="danger">Начать заново</button></form></dialog>
+<script>
+window.addEventListener('load',()=>{
+const q=s=>document.querySelector(s),v=getComputedStyle(document.documentElement);
+document.querySelectorAll('img[data-art]').forEach(i=>i.src=printKit.url(i.dataset.art));
+for(const [id,title] of Object.entries({paper:'Бумага','paper-shade':'Подложка',ink:'Краска','ink-soft':'Пометки','accent-red':'Киноварь','accent-green':'Больничная зелень',ochre:'Охра','stamp-blue':'Штемпель',work:'Поле',skin:'Ткань'}))
+ q('.swatches').innerHTML+='<div><b style="background:var(--'+id+')"></b>'+title+' · '+v.getPropertyValue('--'+id)+'</div>';
+for(const n of ['xs','sm','md','lg','xl','poster'])q('#sizes').innerHTML+='<div style="font-size:var(--'+n+')">'+v.getPropertyValue('--'+n)+' · Приём</div>';
+for(const n of ['u','s2','s3','s4','s5','s6','s8','s10','s12','s16'])q('#space').innerHTML+='<div class="pair"><b style="display:inline-block;height:var(--u);width:var(--'+n+');background:var(--ink)"></b>'+v.getPropertyValue('--'+n)+'</div>';
+for(const n of Array.from(v).filter(k=>k.startsWith('--')&&k!=='--grain').sort())q('#tokens').innerHTML+='<div class="row">'+n+'<b>'+v.getPropertyValue(n)+'</b></div>';
+for(const [kind,text] of [['primary','Начать историю'],['outline','В меню'],['plain','Назад'],['danger','Стереть журнал']])
+ q('#states').innerHTML+='<tr>'+['','spec-hover','spec-active','spec-focus','disabled'].map(s=>'<td><button class="'+kind+' '+s+'" '+(s==='disabled'?s:'')+'>'+text+'</button></td>').join('')+'</tr>';
+['Неудовлетворительно','Удовлетворительно','Хорошо','Отлично'].forEach((t,i)=>q('#stamps').innerHTML+='<div class="stamp" data-grade="'+i+'">'+t+'</div>');
+['scissors','gauze_wipe','tweezers','bandage'].forEach((k,i)=>q('.tray').innerHTML+='<button class="'+['','selected','expected',''][i]+'" '+(i===3?'disabled':'')+'><img src="'+printKit.url('tools/'+k)+'" alt="">'+['Ножницы','Салфетка','Пинцет','Бинт'][i]+'</button>');
+const icons={scissors:'Ножницы',gauze_wipe:'Салфетка',applicator:'Тампон',tweezers:'Пинцет',needle_holder:'Игла и нить',dressing_pad:'Повязка',medical_tape:'Пластырь',bandage:'Бинт',pressure_pad:'Валик',tourniquet:'Жгут',splint:'Шина',syringe:'Шприц',scalpel:'Скальпель',electrocautery:'Электронож',support:'Придержать',heat_map:'Схема'};
+for(const [id,title] of Object.entries(icons)){
+ const b=document.createElement('button');b.innerHTML='<img alt="" src="'+printKit.url('tools/'+id)+'">'+title;
+ q('#instrumentSheet').append(b);
+}
+for(const id of Object.keys(clinicSheets).filter(n=>n!=='defs'&&n!=='paper'&&!n.startsWith('tools/'))){
+ const f=document.createElement('figure');
+ f.innerHTML='<img alt="" src="'+printKit.url(id)+'"><figcaption>'+id+'.svg</figcaption>';
+ q('#allArt').append(f);
+}
+q('#heat').onclick=()=>q('#meter').classList.toggle('heat');
+q('#open').onclick=()=>q('dialog').showModal();
+document.querySelectorAll('.seg button,.tray button').forEach(b=>b.onclick=()=>[...b.parentNode.children].forEach(t=>t.classList.toggle(t.parentNode.classList.contains('seg')?'active':'selected',t===b)));
+});
+</script></body></html>

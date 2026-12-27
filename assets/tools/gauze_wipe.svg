@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
-<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="2" cy="2" r="1.25" fill="#172c29"/></pattern></defs>
-<path fill="#ffefd2" stroke="#172c29" stroke-width="4" d="M5 18L36 6L51 40L19 52Z"/>
-<path fill="none" stroke="#172c29" stroke-width="3" d="M11 24L39 13M21 45L46 35"/>
-
+<path class="f-work s-ink" stroke-width="4" d="M6 16L38 5L51 39L19 51Z"/>
+<path class="f-paper s-ink" stroke-width="3" d="M7 16L36 6L41 17L11 29Z"/>
+<path class="s-ink" fill="none" stroke-width="3" d="M18 35L41 27M20 41L44 33"/>
 </svg>

@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490">
-<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="2" cy="2" r="1.25" fill="#172c29"/></pattern></defs>
-<path fill="#bb914e" stroke="#172c29" stroke-width="6" d="M0 86L179 78L352 98L527 118L564 348L312 390L0 400Z"/>
-<path fill="url(#dots)" stroke="#172c29" stroke-width="0" d="M0 86L156 80L240 161L214 99L430 139L456 176L551 296L563 345L310 381L0 402Z"/>
-<path fill="none" stroke="#ffefd2" stroke-width="6" d="M0 184L476 186L504 293H0M459 109L499 363"/>
-
+<path class="f-paper-shade s-ink" stroke-width="5" d="M-4 86L179 78L352 98L527 118L564 348L312 390L-4 400Z"/>
+<path class="f-work" d="M0 343L190 363L445 336L343 320L521 298L557 344L311 388L0 397Z"/>
+<path class="f-work s-ink" stroke-width="4" d="M450 110L527 117L564 348L487 361Z"/>
+<path class="s-ink-soft" fill="none" stroke-width="3" d="M461 121L493 349M-4 101L152 92L223 103M112 87L169 146L143 97M181 393L247 370M407 317L471 334"/>
+<circle class="f-paper s-ink" stroke-width="4" cx="523" cy="317" r="13"/>
+<path class="s-ink" fill="none" stroke-width="3" d="M518 317H528"/>
 </svg>

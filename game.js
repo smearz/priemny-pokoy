@@ -107,16 +107,33 @@ const paths={music:'M9 17V6L20 3V14M9 10L20 7M9 17C9 13 2 15 2 19S9 21 9 17M20 1
 const icon=id=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[id]+'"/></svg>';
 const btn=(a,t,c='',extra='')=>'<button data-act="'+a+'" class="'+c+'" '+extra+'>'+t+'</button>';
 const primary=(a,t)=>btn(a,t+icon('next'),'primary');
-const img=(name,c='')=>'<img draggable="false" class="'+c+'" src="assets/'+name+'.svg" alt="">';
+const img=(name,c='')=>'<img draggable="false" class="'+c+'" data-art="'+name+'" src="'+printKit.url(name)+'" alt="">';
 const portrait=p=>img((p.id>8?'visit':'person')+p.id);
 const num=n=>String(n).padStart(2,'0');
 let state='',life,session,run,paused=false,debug=false,zones=false,op,idleTimer,lastActive;
 const listen=(target,type,fn,opts={})=>target.addEventListener(type,fn,{...opts,signal:life.signal});
+// Bind short prepositions without changing dialogue strings or textContent.
+function typeset(root){
+  const pair=/(?:^|(?<=\s))(?:(?:в|к|с|у|о|от|об|по|ко|во|со|на|до|за|из|без|под|для|над) )+[«А-ЯЁа-яё0-9][^\s]*/giu;
+  for(const block of root.querySelectorAll('blockquote,.narration,.exchange,.diary,.results p,.reply,.note>div,.recalled,.today,.passage,.copyNote,.report p,.paperChoice')){
+    const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT),nodes=[];
+    while(walker.nextNode())if(!walker.currentNode.parentElement.closest('.bound'))nodes.push(walker.currentNode);
+    for(const node of nodes){
+      const parts=[],src=node.data;
+      let end=0;
+      for(const m of src.matchAll(pair)){
+        const span=document.createElement('span');span.className='bound';span.textContent=m[0];
+        parts.push(src.slice(end,m.index),span);end=m.index+m[0].length;
+      }
+      if(end)node.replaceWith(...parts,src.slice(end));
+    }
+  }
+}
 function go(next){
   if(life){screens[state].exit();life.abort();clearTimeout(idleTimer);main.replaceChildren();}
   if(modal.open)modal.close();paused=false;
   state=next;life=new AbortController();main.className=next;
-  mix();chrome();screens[next].enter();debugUI();window.scrollTo(0,0);
+  mix();chrome();screens[next].enter();if(!op)typeset(main);debugUI();window.scrollTo(0,0);
 }
 function visitHeader(){
   const p=session?.p, treating=state==='operation'||state==='epilogue';
@@ -195,7 +212,7 @@ function home(){
     '<p>'+(done?C.afterLine:w&&w.phase!=='prologue'?C.resumeLine:D.intro)+'</p><div class="weekName">'+campaignTitle(w)+'</div>'+weekStrip(w)+
     '<div class="actions">'+primary('day',action)+btn('list',icon('list')+D.list,'outline')+'</div>'+
     '<div class="settings"><label class="guide"><input type="checkbox" '+(save.guide?'checked':'')+' id="guide">'+D.lessonToggle+'</label>'+
-    (w?btn('restart',C.again,'plain compact'):'')+'</div></section>';
+    (w?btn('restart',C.again,'plain compact'):'')+'</div></section><small class="serial edition">Макет 1.0</small>';
   $('#guide').onchange=e=>{save.guide=e.target.checked;store();};
 }
 function replayOpen(id){
@@ -207,8 +224,8 @@ function menuList(){
     '<p class="kitNote">Повторный приём открывается после выписки. Выдано инструментов за неделю · '+issued.size+' / '+Object.keys(T).length+'</p>'+
     '<div class="roster">'+clinicShift.sort(P).map(p=>{
       const open=replayOpen(p.id),day=C.days.find(d=>d.ids.includes(p.id));
-      return btn('patient:'+p.id,portrait(p)+'<div><small>'+day.week+' · № '+num(p.id)+'</small><strong>'+p.name+'</strong><span>'+
-        (!open?'После выписки':save.best[p.id]?D.grades[save.best[p.id].grade]+' · '+save.best[p.id].total:D.unseen)+'</span></div>'+icon('next'),'entry',open?'':'disabled');
+      return btn('patient:'+p.id,portrait(p)+'<div><small>'+day.week+' · № '+num(p.id)+'</small><strong>'+p.name+'</strong><span'+(open&&save.best[p.id]?' class="stamp" data-grade="'+save.best[p.id].grade+'"':'')+'>'+
+        (!open?'После выписки':save.best[p.id]?D.grades[save.best[p.id].grade]+' · '+save.best[p.id].total:D.unseen)+'</span></div>'+(open?icon('next'):'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 14V17"/></svg>'),'entry',open?'':'disabled');
     }).join('')+'</div>';
 }
 function keepsake(id){
@@ -466,7 +483,7 @@ function interview(){
 function card(){
   const s=session,p=s.p;
   const note=run.week?.orders.map(key=>'<div class="copyNote">'+(key==='copy'?D.orders.copy.note+' · '+p.fullName:D.requestSheet+' · '+D.tamara)+'</div>').join('')||'';
-  const tests=p.tests.map((t,i)=>btn('test:'+i,'<span>'+t.name+(t.cost===2?'<small>'+(t.note||D.shortage)+'</small>':'')+'</span><b>'+(s.tests.includes(i)?'✓':t.cost||D.free)+'</b>','choice test '+(s.tests.includes(i)?'checked':''),s.tests.includes(i)||s.vouchers<t.cost?'disabled':'')).join('');
+  const tests=p.tests.map((t,i)=>btn('test:'+i,'<span>'+t.name+(t.cost===2?'<small>'+(t.note||D.shortage)+'</small>':'')+'</span><b>'+(s.tests.includes(i)?'✓':t.cost||D.free)+'</b>','choice test '+(t.cost?'':'free ')+(s.tests.includes(i)?'checked':''),s.tests.includes(i)||s.vouchers<t.cost?'disabled':'')).join('');
   const results=s.tests.map(i=>{
     const t=p.tests[i];
     return '<p><b>'+t.name+'</b> '+t.result+(t.effect?'<small>✓ '+D.perks[t.effect]+'</small>':'')+'</p>';
@@ -512,7 +529,7 @@ function diagnosisNotes(){
   if(lostRisk)reasons.push(D.riskLoss+' −'+lostRisk);
   if(lostVouchers>0)reasons.push((!s.risk?'Нет обоснованного исследования':!s.proof?'Не сверили рассказ':'Лишнее направление')+' −'+lostVouchers);
   const tip=p.tests.find(t=>t.useful&&t.cost<=p.vouchers);
-  return '<div class="diagnosisNotes"><b>'+(correct?D.correct:D.incorrect)+'</b> '+p.diagnosis+'.'+
+  return '<div class="diagnosisNotes" data-correct="'+correct+'"><b>'+(correct?D.correct:D.incorrect)+'</b> '+p.diagnosis+'.'+
     (reasons.length?'<small>'+reasons.join(' · ')+'</small>':'')+
     (!s.risk&&tip?'<small>'+D.advice+' — '+tip.name+'. '+tip.result+'</small>':
       !correct?'<small>'+p.exam+'</small>':s.lastError?'<small>'+D.advice+' · '+s.lastError+'</small>':'')+'</div>';
@@ -550,7 +567,7 @@ function epilogue(){
   const after=s.proof||!p.unheard?p.epilogues[sc.grade]:p.unheard;
   const discharge=p.pretty?'<blockquote>'+(s.branch===1?p.pretty:p.epilogues)[sc.grade]+'</blockquote>':
     '<p class="today">'+(p.followUp?'Первая встреча':'Сегодня')+' · '+p.today+'</p>'+sheet+'<div class="label">Позднее · Из журнала</div><blockquote>'+after+'</blockquote>';
-  main.innerHTML='<div class="wrapup"><div><div class="label">'+D.phases[3]+' · '+p.fullName+'</div><h2>'+p.name+'</h2>'+discharge+examReview(s)+(s.finale?'':giftButton(p.id,'new'))+(s.lesson?hint(D.tutorialDone):'')+'<div class="actions">'+primary('next',run.day?(run.index===run.ids.length-1?D.finish:D.after):D.menu)+(!run.day?btn('retry',D.retry,'outline'):'')+'</div></div><section class="report"><div class="stamp">'+D.grades[sc.grade]+'</div><h2>'+sc.total+' / 100</h2>'+rows()+diagnosisNotes()+'<small>'+D.stampTime+' '+Math.floor(s.time/60)+' '+D.minutes+' '+Math.floor(s.time%60)+' '+D.seconds+'</small></section></div>';
+  main.innerHTML='<div class="wrapup"><div><div class="label">'+D.phases[3]+' · '+p.fullName+'</div><h2>'+p.name+'</h2>'+discharge+examReview(s)+(s.finale?'':giftButton(p.id,'new'))+(s.lesson?hint(D.tutorialDone):'')+'<div class="actions">'+primary('next',run.day?(run.index===run.ids.length-1?D.finish:D.after):D.menu)+(!run.day?btn('retry',D.retry,'outline'):'')+'</div></div><section class="report"><div class="stamp" data-grade="'+sc.grade+'">'+D.grades[sc.grade]+'</div><h2>'+sc.total+' / 100</h2>'+rows()+diagnosisNotes()+'<small>'+D.stampTime+' '+Math.floor(s.time/60)+' '+D.minutes+' '+Math.floor(s.time%60)+' '+D.seconds+'</small></section></div>';
 }
 function next(){
   if(!run.day)return go('menu');
@@ -599,7 +616,7 @@ document.addEventListener('click',e=>{
     }
     session.cardClick=action==='evidence'&&e.detail?{x:e.clientX,y:e.clientY,time:e.timeStamp}:null;
   }
-  act(action);debugStats();
+  act(action);if(!op)typeset(main);debugStats();
 });
 function act(action){
   const [key,v]=action.split(':'),i=+v,s=session,p=s?.p;
