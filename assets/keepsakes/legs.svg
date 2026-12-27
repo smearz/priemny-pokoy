@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+<defs><pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="#192824" opacity=".42"/></pattern></defs>
+<ellipse cx="123" cy="158" rx="98" ry="10" fill="#192824" opacity=".2"/>
+<g fill="#fff4d6" stroke="#192824" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(42 7) rotate(9 0 75)">
+<path d="M-7 32V9H7V32" fill="#93b8a5"/><path d="M-19 27H19V53H13Q2 65 14 79L11 125Q22 132 10 145H-10Q-22 132-11 125L-14 79Q-2 65-13 53H-19Z" fill="#e5a944"/>
+<path d="M-14 53H13M-10 125H10M-14 79H13M-7 16H7M-7 22H7" stroke-width="3"/><path d="M2 32H14V49H3ZM1 84H10L8 120H1Z" fill="url(#dot)" stroke="none"/></g><g transform="translate(86 11) rotate(4 0 75)">
+<path d="M-7 32V9H7V32" fill="#93b8a5"/><path d="M-19 27H19V53H13Q2 65 14 79L11 125Q22 132 10 145H-10Q-22 132-11 125L-14 79Q-2 65-13 53H-19Z" fill="#e5a944"/>
+<path d="M-14 53H13M-10 125H10M-14 79H13M-7 16H7M-7 22H7" stroke-width="3"/><path d="M2 32H14V49H3ZM1 84H10L8 120H1Z" fill="url(#dot)" stroke="none"/></g><g transform="translate(130 7) rotate(-1 0 75)">
+<path d="M-7 32V9H7V32" fill="#93b8a5"/><path d="M-19 27H19V53H13Q2 65 14 79L11 125Q22 132 10 145H-10Q-22 132-11 125L-14 79Q-2 65-13 53H-19Z" fill="#e5a944"/>
+<path d="M-14 53H13M-10 125H10M-14 79H13M-7 16H7M-7 22H7" stroke-width="3"/><path d="M2 32H14V49H3ZM1 84H10L8 120H1Z" fill="url(#dot)" stroke="none"/></g><g transform="translate(174 11) rotate(-6 0 75)">
+<path d="M-7 32V9H7V32" fill="#93b8a5"/><path d="M-19 27H19V53H13Q2 65 14 79L11 125Q22 132 10 145H-10Q-22 132-11 125L-14 79Q-2 65-13 53H-19Z" fill="#e5a944"/>
+<path d="M-14 53H13M-10 125H10M-14 79H13M-7 16H7M-7 22H7" stroke-width="3"/><path d="M2 32H14V49H3ZM1 84H10L8 120H1Z" fill="url(#dot)" stroke="none"/></g>
+<g transform="rotate(-12 120 102)"><rect x="62" y="81" width="116" height="32" fill="#c93424"/><text x="120" y="106" font-size="22" fill="#fff4d6" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle" stroke="none">4 ШТ.</text></g>
+</g></svg>

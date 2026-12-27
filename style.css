@@ -68,7 +68,7 @@ h1 img{display:block;width:100%}
 .scene h2,.speech h2,.wrapup h2,.scene h3,.summary h2{margin:.35em 0 .65em}
 .hall,.portrait{position:relative;overflow:hidden;border-bottom:5px solid var(--ink)}
 .hall{aspect-ratio:1.17}
-.hall img:first-child{width:100%;height:100%;object-fit:cover}
+.hall>img:first-child{width:100%;height:100%;object-fit:cover}
 .hall .speaker{position:absolute;left:1%;width:70%;bottom:0}
 .shadowMan{position:absolute;height:34%;bottom:27%;left:71%}
 blockquote{font:1.38em/1.35 Georgia,serif;margin:1em 0}
@@ -274,3 +274,73 @@ dialog::backdrop{background:#102320ad}
 }
 @media(max-width:1030px){header .date{display:none}header .brand{margin-right:auto}}
 @media(max-width:760px){header{flex-wrap:wrap;gap:.5em}header .brand{width:100%}}
+
+/* Things the patients left behind */
+.roomLink,.gift.new em,.results p small,.diary{color:var(--green)}
+.gift{padding:0;gap:.45em;position:relative}
+.gift img{display:block;width:100%;transition:transform .18s ease}
+.gift:hover img,.gift:focus-visible img{transform:translateY(-5%) rotate(-3deg)}
+.gift.new{width:100%;border-block:1px dashed var(--dim);text-align:left;justify-content:flex-start;gap:1em;padding:.35em 0;font-size:1.13em}
+.gift.new img{width:24%;max-width:170px}
+.gift.new small,.gift.new em{font-size:.77em;display:block;margin:.4em 0;font-style:normal}
+.gift.new small{font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.shelf{display:flex;position:relative;align-items:flex-end;justify-content:center;isolation:isolate}
+.shelf::before{content:"";position:absolute;inset:auto 0 0;height:19%;background:#c78d4b;border-block:2px solid var(--ink);box-shadow:0 6px var(--ink);z-index:-1}
+.hall .shelf{position:absolute;inset:auto 0 0;justify-content:flex-end;padding:0 4% 1%}
+.hall .shelf::before{height:20%;background:var(--ochre)}
+.gift.ledge{width:21%;max-width:120px}
+.staffroom{display:grid;grid-template-columns:30% 1fr;gap:4%;align-items:center;margin-top:2em}
+.staffroom aside img{display:block;width:85%;max-height:34vh;object-fit:contain;object-position:bottom;border-bottom:4px solid var(--ink);background:radial-gradient(circle at 50% 56%,var(--ochre) 56%,transparent 56.3%)}
+.staffroom blockquote{font-size:1.24em}
+.cupboard{background:repeating-linear-gradient(90deg,#1928240b 0 2px,transparent 2px 3.5em),#b8cdb5;border:3px solid var(--ink);padding:0 4% 2.8em;box-shadow:inset 0 0 0 5px var(--sage,#89ad98),6px 6px var(--ink)}
+.shelf.wood{padding:2em .4em 0;align-items:flex-start}
+.shelf.wood::before{bottom:2.6em;height:1.85em;box-shadow:0 5px var(--ink),0 12px #19282430}
+.gift.wood{width:25%;flex-direction:column;justify-content:end;font-size:.95em;gap:0}
+.gift.wood span{display:grid;place-items:center;min-height:2.6em;font-size:.88em;background:var(--light);padding:.3em .6em;border:1.5px solid var(--ink);max-width:100%;transform:rotate(-2deg)}
+.gift.wood:nth-child(even) span{transform:rotate(2deg)}
+.memory{text-align:center}
+.memory img{display:block;width:min(78%,320px);margin:1em auto;background:radial-gradient(circle,var(--cream) 53%,transparent 53.5%)}
+.memory h3{margin-bottom:.23em;font-size:1.8em}
+.memory b,.recalled{color:var(--green)}
+.memory p{font:1.2em/1.4 Georgia,serif}
+.recalled small,.diagnosisNotes small{display:block;margin:.35em 0}
+.diagnosisNotes{margin:.8em 0}
+.diagnosisNotes small:first-of-type{color:var(--red);font-weight:bold}
+dialog .actions{margin-top:1em}
+.summary.report{padding:1.5em 2em}
+.summary .stamp{margin:.8em 0 .4em}
+.summary .note{margin-top:1.25em}
+.summary .shelf{margin-top:-.6em}
+.summary .diary{font-weight:bold}
+.summary .row{padding-block:.4em}
+@media(min-width:711px) and (max-height:850px){
+  main.epilogue,main.summary{padding-block:1em}
+  .wrapup .report,.summary.report{padding:1.1em 1.5em}
+  .report .stamp{font-size:1.1em;margin-block:.6em}
+  .report .row{padding-block:.4em}
+  .wrapup .actions{margin-top:1em}
+  .wrapup blockquote{font-size:1.25em}
+  .summary h2{margin-block:.25em}
+  .summary .gift{max-width:105px}
+}
+@media(max-width:950px){
+  .staffroom{grid-template-columns:1fr}
+  .staffroom aside{display:flex;align-items:center;gap:1em}
+  .staffroom aside img{width:105px}
+}
+@media(max-width:710px){
+  .shelf.wood{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+  .gift.wood{width:100%}
+  .shelf.wood::before{display:none}
+  .summary.report{padding:1em}
+  .staffroom{gap:1em;margin:1em 0}
+  .staffroom blockquote{font-size:1.05em}
+}
+#instruments.choosing button.expected{border:1.5px solid var(--ink);color:inherit}
+#instruments.choosing button.expected:hover{color:var(--red)}
+#instruments:not(.choosing) button.expected{border-width:1.5px;box-shadow:inset 0 0 0 1px var(--red)}
+.rolls{font-weight:bold;color:var(--green);margin-bottom:.8em}
+#extra [data-act=delegate]{margin-top:.65em}
+.menu:has(.staffroom)+footer .roomLink{display:none}
+.exam:has(.choice){display:block}
+.exam .choice:disabled{opacity:1;color:var(--red);border-style:dashed}

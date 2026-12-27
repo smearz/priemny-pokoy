@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+<defs><pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="#192824" opacity=".42"/></pattern></defs>
+<ellipse cx="123" cy="158" rx="98" ry="10" fill="#192824" opacity=".2"/>
+<g fill="#fff4d6" stroke="#192824" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-8 120 90)">
+<path d="M43 32L207 20L222 147L46 156Z" fill="#93b8a5"/>
+<path d="M36 19H202L194 148H26Z"/><path d="M26 148H194L202 136H30Z" fill="#e5a944"/>
+<path d="M48 54H190M46 59H189" stroke-width="2"/>
+<text x="118" y="47" font-size="26" fill="#c93424" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle" stroke="none">ЦЕХОВАЯ</text>
+<text x="117" y="79" font-size="18" fill="#192824" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle" stroke="none">Сердце одно!</text>
+<path fill="#c93424" d="M76 125L52 104C40 86 65 79 76 95C91 79 110 89 99 104Z"/>
+<path fill="none" stroke="#fff4d6" stroke-width="3" d="M53 102H67L72 95L77 110L83 98L88 102H98"/>
+<path d="M110 90h68" stroke-width="3"/><path d="M110 97h68" stroke-width="3"/><path d="M110 104h68" stroke-width="3"/><path d="M110 111h68" stroke-width="3"/><path d="M110 118h68" stroke-width="3"/><path d="M110 125h46" stroke-width="3"/></g>
+</g></svg>

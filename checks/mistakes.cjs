@@ -14,7 +14,7 @@ const {pathToFileURL}=require('node:url');
   const choose=async name=>{
    for(let j=0;j<28;j++){
     const current=await page.locator('#instruments .expected, #instruments .selected').getAttribute('data-act');
-    if(current==='tool:'+name&&!await page.locator('.incident').count())return click(current);
+    if(current==='tool:'+name&&(name==='syringe'||!await page.locator('.incident').count()))return click(current);
     await click('step');
    }
    throw Error(name);

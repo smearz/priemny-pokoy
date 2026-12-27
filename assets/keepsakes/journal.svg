@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+<defs><pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="#192824" opacity=".42"/></pattern></defs>
+<ellipse cx="123" cy="158" rx="98" ry="10" fill="#192824" opacity=".2"/>
+<g fill="#fff4d6" stroke="#192824" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M19 102L58 65H214L219 121L181 159H20Z" fill="#c93424"/>
+<path d="M33 106H184L218 77V114L181 151H33Z"/>
+<path d="M35 116H181L212 86M35 125H181L212 96M35 137H181L212 108" fill="none" stroke-width="2"/>
+<path d="M22 109L58 69H215L184 109Z" fill="#c93424"/>
+<path d="M21 109H51V157H21Z" fill="#276558"/><path d="M60 106L94 141L86 163L104 156L118 164L125 141L90 106Z" fill="#e5a944"/>
+<path d="M61 91L57 21H179L166 91Z" fill="#e5a944"/><path d="M179 21L197 11L186 74L166 91Z" fill="#ae632e"/>
+<path d="M69 30L77 81H156L165 30ZM63 50H175" fill="url(#dot)" stroke-width="3"/>
+<circle cx="120" cy="38" r="7" fill="#fff4d6"/>
+</g></svg>
