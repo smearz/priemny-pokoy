@@ -26,9 +26,9 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   const held=()=>down?.start!=null?Math.max(0,performance.now()/1000-down.start):0;
   let id,t,tol,z,down=null,active=false,event=null,interrupted=null,help=false;
   let message='',messageUntil=0,advance=null,frame,closed=false,previous=performance.now(),used=0,beep=0,monitor=-1,statAt=0,flash=0;
-  let performed=[],fixed=[],dirty=false;
+  let performed=[],fixed=[],dirty=false,monitorDrop=false;
   main.innerHTML='<div class="opHead"><div><span class="label">'+D.phases[2]+' / № '+String(p.id).padStart(2,'0')+'</span><h2>'+p.name+'</h2></div><div class="opStage"></div><div class="vital"><svg viewBox="0 0 124 40"><path d="M0 22H22L28 18L36 24L41 22H49L55 33L61 4L66 34L73 22H85L94 16L100 22H124"/></svg><span>'+D.pulse+'<b id="bpm"></b></span></div></div>'+
-    '<div class="desk"><nav id="instruments"></nav><div class="field"><svg id="board" viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg"><g id="base"></g><g id="scene"></g><g id="zones"></g><g id="marks"></g></svg><div id="toast" role="status"></div><div id="meter" title="'+D.disclaimer+'"><div id="reading"></div><div class="track"><div id="safe"></div><i id="bar"></i></div></div></div><aside class="orders"><div id="task"></div><div id="options"></div><div id="extra"></div><div class="smallButtons">'+btn('help',D.help,'plain')+btn('cancel',D.cancel,'plain')+'</div></aside></div><div class="opBottom"><div id="risk"></div><small>'+D.instrumentNote+'</small></div>';
+    '<div class="desk"><nav id="instruments"></nav><div class="field"><div class="workArea"><svg id="board" viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg"><g id="base"></g><g id="scene"></g><g id="zones"></g><g id="marks"></g></svg><div id="toast" role="status"></div></div><div id="meter" title="'+D.disclaimer+'"><div id="reading"></div><div class="track"><div id="safe"></div><i id="bar"></i></div></div></div><aside class="orders"><div id="task"></div><div id="options"></div><div id="extra"></div><div class="smallButtons">'+btn('help',D.help,'plain')+btn('cancel',D.cancel,'plain')+'</div></aside></div><div class="opBottom"><div id="risk"></div><small>'+D.instrumentNote+'</small></div>';
   const board=$('#board'), bar=$('#bar'),read=$('#reading'),safe=$('#safe'),toast=$('#toast');
   const blood=[[243,232],[294,218],[339,244],[389,227],[440,243]];
   const coating=seq(3,i=>seq(5,j=>[C[0]+(j-2)*43,C[1]+(i-1)*39])).flat();
@@ -135,6 +135,17 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   function transform(){
     const pt=down?.pos||tray;
     return move(pt)+' rotate('+z.angle+') scale('+z.size+')';
+  }
+  // Invert the SVG rotate/scale for pickup, then keep the same local point under the mouse.
+  function pieceVector([x,y],inverse=false){
+    const angle=z.angle*Math.PI/180*(inverse?-1:1);
+    const scale=inverse?1/z.size:z.size;
+    const c=Math.cos(angle)*scale,s=Math.sin(angle)*scale;
+    return [x*c-y*s,x*s+y*c];
+  }
+  function placePiece(){
+    const offset=pieceVector(down.grab);
+    down.pos=down.last.map((v,i)=>v-offset[i]);
   }
   function base(){
     let body=image('drape')+image(p.body);
@@ -308,6 +319,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(!is('dressing_pad','splint')||!active||advance)return;
     if(z.mode==='size')z.size=clamp(+(z.size+t.scaleStep*direction).toFixed(2),B.adjustMin,B.adjustMax);
     else z.angle=clamp(z.angle+direction*t.angleStep,-90,90);
+    if(down)placePiece();
     dirty=true;options();feedback();
   }
   function action(key,v){
@@ -327,7 +339,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       else{z.jet=false;penalize(D.wrongDrug);}
       options();dirty=true;
     }
-    if(key==='refill'&&is('applicator')){z.dose=t.dose;options();dirty=true;message='';}
+    if(key==='refill'&&is('applicator')){z.dose=t.dose;options();feedback();dirty=true;message='';}
     if(key==='adjust'&&is('dressing_pad','splint')){z.mode=v;options();}
     if(key==='tune')tune(+v);
   }
@@ -348,7 +360,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(is('gauze_wipe')&&blood.every(v=>dist(v,pt)>tol+B.guideRadius))return fail(D.spot,B.threadPenalty);
     if(is('applicator')){
       if(z.dose<=0){cancel();notify(D.depleted);return;}
-      paint(pt,0);
+      if(!insideGel(pt))return fail(D.outside);
     }
     if(is('tweezers')&&dist(pt,z.origin)>tol)return fail(D.spot);
     if(is('pressure_pad','support','syringe')){
@@ -362,18 +374,23 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     }
     if(is('tourniquet','dressing_pad','splint')){
       const [w,h]=dimensions[id];
-      if(Math.abs(tray[0]-pt[0])>w/2||Math.abs(tray[1]-pt[1])>h/2)return fail(D.tray);
-      down.start=null;down.offset=[tray[0]-pt[0],tray[1]-pt[1]];
+      down.grab=pieceVector([pt[0]-tray[0],pt[1]-tray[1]],true);
+      if(Math.abs(down.grab[0])>w/2||Math.abs(down.grab[1])>h/2)return fail(D.tray);
+      down.start=null;
       down.pos=tray;
     }
     sound(t.sound);dirty=true;
   }
-  function paint(pt,delta){
-    const r=Math.hypot((pt[0]-340)/t.radiusX,(pt[1]-235)/t.radiusY);
-    if(r>1){fail(D.outside);return;}
+  function insideGel(pt){
+    return Math.hypot((pt[0]-340)/t.radiusX,(pt[1]-235)/t.radiusY)<=1;
+  }
+  function paint(pt,delta,start){
+    if(!insideGel(pt)){fail(D.outside);return;}
     z.dose=Math.max(0,z.dose-delta);
     if(z.dose<=0){fail(D.depleted);return;}
-    coating.forEach((v,j)=>{if(!z.spots.includes(j)&&dist(pt,v)<=tol)z.spots.push(j);});
+    coating.forEach((v,j)=>{
+      if(!z.spots.includes(j)&&(dist(pt,v)<=tol||start&&dist(start,v)<=tol))z.spots.push(j);
+    });
     if(z.spots.length===coating.length)success();
   }
   function trace(pt){
@@ -404,7 +421,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     down.length+=delta;down.when=time;down.last=pt;down.pos=pt;
     used=s.time;dirty=true;
     if(is('tourniquet','dressing_pad','splint')){
-      down.pos=pt.map((x,i)=>x+down.offset[i]);
+      placePiece();
       if(is('tourniquet')){
         if(dist(down.pos,loc[id])<=tol){down.start??=time;}
         else if(down.start!=null){if(held()>t.max)return fail(D.tightHarm);down.start=null;}
@@ -438,7 +455,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     const n=Math.ceil(delta/4);
     for(let i=1;down&&i<=n;i++){
       const q=at(prev,pt,i/n);
-      if(is('applicator'))paint(q,delta/n);
+      if(is('applicator'))paint(q,delta/n,i===1?prev:null);
       else if(is('gauze_wipe')){
         blood.forEach((v,j)=>{if(dist(q,v)<tol)z.wipes[j]=clamp(z.wipes[j]+delta/n/t.rub);});
         if(z.wipes.every(a=>a>=1))success();
@@ -509,10 +526,12 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
       s.time+=dt;
       s.pulse=Math.min(B.pulseLimit,s.pulse+B.pressure[s.pressure][0]*dt*(p.unstable?B.unstableFactor:1));
       if(s.time-beep>=B.monitorSeconds*B.firstPulse/s.pulse){beep=s.time;sound('monitor');}
-      if(Math.round(s.pulse)!==monitor){
+      const drop=event?.type==='drop';
+      if(Math.round(s.pulse)!==monitor||drop!==monitorDrop){
+        monitorDrop=drop;
         monitor=Math.round(s.pulse);$('#bpm').textContent=monitor;
-        $('.vital').classList.toggle('high',monitor>B.riskPulse||event?.type==='drop');
-        $('.vital').title=event?.type==='drop'?D.vitalDrop:monitor>B.riskPulse?D.pressureAlert:monitor+' '+D.rate;
+        $('.vital').classList.toggle('high',monitor>B.riskPulse||drop);
+        $('.vital').title=drop?D.vitalDrop:monitor>B.riskPulse&&monitor<B.pulseLimit?D.pressureAlert:monitor+' '+D.rate;
       }
       tick(dt,now/1000);
       if(closed)return;

@@ -46,6 +46,18 @@ const {pathToFileURL}=require('node:url');
   b=await rect();await down(244,235);await move(298,235);await up();await wait(100);
   assert.match(await page.locator('#reading').innerText(),/[1-9]\d?%/);
   console.log('PASS partial wipe retained');
+  await choose('applicator');b=await rect();
+  for(const y of [196,235,274])for(const x of [254,297,340,383,426]){await down(x,y);await up();}
+  await wait(100);
+  assert.equal(await page.locator('#scene circle[r="22"]').count(),0);
+  assert.match(await page.locator('#reading').innerText(),/100%/);
+  await down(254,196);await move(292,196);await up();await wait(100);
+  assert.equal(await page.locator('#scene circle[r="22"]').count(),2);
+  assert.doesNotMatch(await page.locator('#reading').innerText(),/100%/);
+  await down(254,235);
+  for(let i=0;i<5;i++)await move(i%2?254:426,235);
+  await up();await click('refill');
+  assert.match(await page.locator('#reading').innerText(),/100%/);
   await bad('applicator',async()=>{await down(340,235);await move(520,235);});
   await bad('scalpel',async()=>{await down(213,235);await wait(680);});
   await bad('tweezers',async()=>{await down(340,235);await move(509,235);});
@@ -67,6 +79,15 @@ const {pathToFileURL}=require('node:url');
   await bad('dressing_pad',async()=>{await down(603,406);await move(340,235);});
   await bad('medical_tape',async()=>{await down(246,147);await move(316,177);});
   await bad('splint',async()=>{await down(603,406);await move(340,318);});
+  const prior=await mistakes();
+  for(const x of [-130,130]){
+    const angle=25*Math.PI/180;
+    await down(603+x*Math.cos(angle),406+x*Math.sin(angle));
+    await page.keyboard.press('Escape');await up();
+    assert.equal(await mistakes(),prior);
+  }
+  await down(473,406);await up();
+  assert.equal(await mistakes(),prior+1);
   await bad('bandage',async()=>{await down(535,235);await move(390,235);});
   await click('step');
   await page.locator('[data-act="branch:0"]').waitFor();await click('branch:0');

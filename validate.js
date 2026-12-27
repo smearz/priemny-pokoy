@@ -32,10 +32,18 @@ function validate(key,value,base,data) {
       test(p.tests?.some(t=>t.useful)&&p.tests.every(t=>t.cost>=0&&t.name&&t.result),'tests');
       test(i!==0||p.tests.some(t=>t.cost<=p.vouchers),'tests.cost');
       test(p.hypotheses?.includes(p.diagnosis),'diagnosis');
-      test(p.epilogues?.length===4,'epilogues');
-      test(i!==7||p.pretty?.length===4,'pretty');
+      for(const field of ['epilogues','pretty']){
+        if(field==='pretty'&&i!==7&&!(field in p))continue;
+        const endings=p[field];
+        test(Array.isArray(endings)&&endings.length===4,field);
+        for(let j=0;j<4;j++)test(typeof endings[j]==='string'&&endings[j].trim(),field+'['+j+']');
+      }
       test(data.dialogue.drugs[p.drug],'drug');
-      test(p.complications?.every(c=>data.dialogue.events[c.type] && c.probability>=0 && c.probability<=1 && c.after>=1 && c.after<p.tools.length),'complications');
+      test(Array.isArray(p.complications),'complications');
+      p.complications.forEach((c,j)=>{
+        test(Number.isFinite(c.probability)&&c.probability>=0&&c.probability<=1,'complications.'+j+'.probability');
+        test(data.dialogue.events[c.type]&&c.after>=1&&c.after<p.tools.length,'complications.'+j);
+      });
     });
   }
   if(key==='dialogue') {
@@ -48,11 +56,16 @@ function validate(key,value,base,data) {
     if(id==='medical_tape')check(Number.isInteger(t.strips)&&t.strips>=2&&t.strips<=4,'medical_tape.strips');
     if(id==='applicator')check(Math.hypot(86/t.radiusX,39/t.radiusY)<1,'applicator.radiusX/radiusY');
     if(id==='scalpel')check(t.slow>0&&t.fast>t.slow,'scalpel.fast');
-    if(t.limit) check(t.min>0&&t.max>t.min&&t.limit>=t.max,id+'.min/max');
+    if(['syringe','tourniquet','needle_holder'].includes(id)){
+      check(Number.isFinite(t.min)&&t.min>0,id+'.min');
+      check(Number.isFinite(t.max)&&t.max>t.min,id+'.max');
+      check(Number.isFinite(t.limit)&&t.limit>=t.max,id+'.limit');
+    }
     for(const f of ['turns','pairs','dose','seconds','extract','rub','heat','cooling','strips','angleStep','scaleStep','radiusX','radiusY'])
       if(f in t) check(t[f]>0,id+'.'+f);
   }
   if(key==='balance'){
+    check(Number.isFinite(value.bleedChance)&&value.bleedChance>=0&&value.bleedChance<=1,'bleedChance');
     check(value.music?.tempo>=40&&value.music.tempo<=200,'music.tempo');
     for(const [k,v] of Object.entries(value.music))if(k!=='tempo')check(v>=0&&v<=1,'music.'+k);
     for(const f of ['monitorSeconds','firstPulse','pulseLimit','hintSeconds','heatLimit','supportSeconds','adjustMin','supportTolerance'])check(value[f]>0,f);

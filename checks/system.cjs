@@ -54,7 +54,12 @@ for(const name of ['dialogue','tools','balance','patients']){
     if(id===3){await click('skip');continue;}
     for(let i=0;i<30&&await page.locator('#board').count();i++)await click('step');
     await scene('epilogue');
-    if(id===8)await click('branch:1');
+    if(id===8){
+      await click('branch:1');await click('leave');
+      assert.equal(await page.locator('#modal[open] h2').innerText(),require('../data/dialogue.json').exitDay);
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('priem-1986.1')).days),0);
+      await click('close');
+    }
     await click('next');
   }
   await scene('summary');await screenshot('summary');
@@ -67,7 +72,21 @@ for(const name of ['dialogue','tools','balance','patients']){
   const reset=await page.evaluate(()=>JSON.parse(localStorage.getItem('priem-1986.1')));
   assert.equal(reset.days,0);assert.deepEqual(reset.completed,[]);assert(!reset.mute);
   console.log('PASS shift, author controls, storage, reset');
-  await click('lesson');await click('evidence');await click('present:0');await click('card');
+  await page.evaluate(()=>localStorage.setItem('priem-1986.1','{bad'));
+  await page.reload();await scene('menu');assert.equal(await page.locator('#errors').innerText(),'');
+  await page.evaluate(()=>localStorage.setItem('priem-1986.1',JSON.stringify({
+    completed:[2],best:{2:{total:99,grade:3}},pressure:{1:'legacy',2:'soft'},days:'legacy',volume:'high'
+  })));
+  await page.reload();await scene('menu');await click('length:3');
+  const repaired=await page.evaluate(()=>JSON.parse(localStorage.getItem('priem-1986.1')));
+  assert.deepEqual(repaired.pressure,{2:'soft'});assert.equal(repaired.best[2].total,99);
+  assert.equal(repaired.days,0);assert.equal(repaired.volume,require('../data/balance.json').volume);
+  await click('lesson');await click('question:0');
+  await page.locator('[data-act=evidence]').click({clickCount:3,delay:35});
+  assert.equal(await page.locator('.paperChoice:enabled').count(),3);
+  assert.equal(await page.locator('.trust b').innerText(),'100');
+  assert.equal(await page.locator('.speech blockquote').textContent(),P[0].story);
+  await click('present:0');await click('card');
   await click('test:2');await click('dx:1');await click('operate');await screenshot('desk');
   await click('leave');await click('close');await click('leave');await click('home');
   await scene('menu');

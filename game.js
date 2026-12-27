@@ -38,10 +38,31 @@ for(const [key,f] of failures) warn(D.fileError+' data/'+key+'.json, '+D.field+'
 const storageKey='priem-1986.1', clean=()=>({best:{},completed:[],volume:B.volume,mute:false,music:true,pressure:{},seen:[],length:B.dayLength,days:0,guide:true});
 let save=clean(), warned=false;
 function storageFail(){if(!warned)warn(D.savedFail);warned=true;}
-try{
-  const prev=JSON.parse(localStorage.getItem(storageKey));
-  if(prev && ['seen','completed'].every(k=>Array.isArray(prev[k]))&&prev.best&&prev.pressure) Object.assign(save,prev);
-} catch {storageFail();}
+function loadSave(){
+  let raw,prev;
+  try{raw=localStorage.getItem(storageKey);}catch{storageFail();return;}
+  try{prev=JSON.parse(raw);}catch{return;}
+  const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  if(!record(prev))return;
+  for(const key of ['mute','music','guide'])if(typeof prev[key]==='boolean')save[key]=prev[key];
+  if(Number.isFinite(prev.volume)&&prev.volume>=0&&prev.volume<=100)save.volume=prev.volume;
+  if([3,4,5].includes(prev.length))save.length=prev.length;
+  if(Number.isSafeInteger(prev.days)&&prev.days>=0)save.days=prev.days;
+  if(Array.isArray(prev.seen))save.seen=[...new Set(prev.seen.filter(id=>typeof id==='string'&&(id==='support'||Object.hasOwn(T,id))))];
+  if(Array.isArray(prev.completed))save.completed=[...new Set(prev.completed.filter(id=>Number.isInteger(id)&&P[id-1]?.id===id))];
+  for(const {id} of P){
+    const mode=record(prev.pressure)&&prev.pressure[id];
+    if(['none','soft','hard'].includes(mode))save.pressure[id]=mode;
+    const best=record(prev.best)&&prev.best[id];
+    if(!record(best)||!Number.isInteger(best.total)||best.total<0||best.total>100)continue;
+    const {total,parts}=best;
+    save.best[id]={total,grade:B.grades.filter(n=>total>=n).length};
+    if(Array.isArray(parts)&&parts.length===B.weights.length&&
+       parts.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=B.weights[i])&&
+       parts.reduce((a,b)=>a+b,0)===total)save.best[id].parts=parts;
+  }
+}
+loadSave();
 function store(){try{localStorage.setItem(storageKey,JSON.stringify(save));}catch{storageFail();}}
 let ctx,out,music;
 function mix(){
@@ -164,12 +185,15 @@ function corridor(){
 function hint(text,who='tamara'){
   return '<div class="note">'+(who==='tamara'?img('person9'):icon('cassette'))+'<div><strong>'+D[who]+'</strong>'+text+'</div></div>';
 }
+function professorHint(){
+  return hint(state==='card'?D.diagnosticsGuide:session.p.professor,'prof');
+}
 function idle(){
   clearTimeout(idleTimer);
   lastActive=Date.now();
   function checkIdle(){
     if(!paused&&Date.now()-lastActive>=B.hintSeconds*1000 && $('#idle')){
-      $('#idle').innerHTML=hint(session.p.professor,'prof');return;
+      $('#idle').innerHTML=professorHint();return;
     }
     idleTimer=setTimeout(checkIdle,1000);
   }
@@ -177,12 +201,18 @@ function idle(){
 }
 function interview(){
   const s=session,p=s.p;
+  const reviewing=s.evidence&&!s.proof;
+  const cassette=btn('prof',icon('cassette')+D.cassette,'plain prof');
   let right='';
   if(s.proof) right='<div class="label">'+D.newTruth+'</div><blockquote>'+p.truth+'</blockquote>'+primary('card',D.next);
-  else if(s.evidence)right='<div class="label">'+D.evidenceTitle+'</div>'+p.evidence.map((c,i)=>btn('present:'+i,'<b>'+c.title+' <span>'+D.present+' →</span></b>'+c.text,'paperChoice',''+(s.shown.includes(i)?'disabled':''))).join('')+btn('ask',icon('back')+D.back,'plain');
+  else if(reviewing){
+    if(s.line===p.wrong)right='<p class="reply">'+p.wrong+'</p>';
+    right+='<div class="label">'+D.evidenceTitle+'</div>'+p.evidence.map((c,i)=>btn('present:'+i,'<b>'+c.title+' <span>'+D.present+' →</span></b>'+c.text,'paperChoice',s.shown.includes(i)?'disabled':'')).join('');
+    right+='<div class="actions">'+btn('ask',icon('back')+D.back,'plain')+cassette+'</div>';
+  }
   else right=p.questions.map(([q],i)=>btn('question:'+i,q+icon('next'),'choice '+(s.asked.includes(i)?'asked':''))).join('')+'<div class="actions">'+btn('evidence',icon('book')+D.inspect,'primary')+(p.id===1?'':btn('card',D.noProof,'plain'))+'</div>';
-  main.innerHTML='<div class="conversation"><section class="portrait">'+img('person'+p.id)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech"><div class="label">№ '+num(p.id)+' / '+p.name+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+s.line+'</blockquote>')+right+
-    (s.proof?'':'<div id="idle">'+(s.lesson?hint(D.evidenceGuide):'')+'</div>'+btn('prof',icon('cassette')+D.cassette,'plain prof'))+'</section></div>';
+  main.innerHTML='<div class="conversation"><section class="portrait">'+img('person'+p.id)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech'+(reviewing?' reviewing':'')+'"><div class="label">№ '+num(p.id)+' / '+p.name+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+(reviewing?p.story:s.line)+'</blockquote>')+right+
+    (s.proof?'':'<div id="idle">'+(s.lesson?hint(D.evidenceGuide):'')+'</div>'+(reviewing?'':cassette))+'</section></div>';
   idle();
 }
 function card(){
@@ -191,7 +221,7 @@ function card(){
   const results=s.tests.map(i=>'<p><b>'+p.tests[i].name+'</b> '+p.tests[i].result+'</p>').join('');
   const choice=p.hypotheses.map((t,i)=>btn('dx:'+i,t,'choice diagnosis '+(s.diagnosis===t?'checked':''))).join('');
   main.innerHTML='<div class="titlebar"><div><div class="label">'+D.book+' № '+num(p.id)+' · '+D.age+' '+p.age+'</div><h2>'+p.fullName+'</h2></div>'+btn('prof',icon('cassette')+D.cassette,'plain prof')+'</div><div class="cardGrid"><section><div class="label">'+D.tests+'</div><h3>'+(p.vouchers?D.vouchers+' · '+s.vouchers:D.free)+'</h3>'+tests+'</section><section class="results"><div class="label">'+D.results+'</div><p>'+ (s.proof?p.truth:p.story)+'</p>'+(results||'<em>'+D.empty+'</em>')+(s.risk?'<div class="warning">'+D.risk+'<strong>'+riskText()+'</strong></div>':'')+'</section><section><div class="label">'+D.diagnose+'</div>'+choice+
-    (p.tools.includes('syringe')?'<p>'+D.prescription+' — <b>'+D.drugs[p.drug]+'</b></p>':'')+(p.id===8?pressure(false)+'<small>'+D.hardNote+'</small>':'')+btn('operate',D.operation+icon('next'),'primary',s.diagnosis&&(!s.lesson||s.tests.length)?'':'disabled')+'</section></div><div id="idle">'+(s.lesson?hint(D.cardGuide):p.id===2?hint(D.voucherGuide):!s.tests.length?hint(D.diagnosticsGuide):'')+'</div>';
+    (p.tools.includes('syringe')?'<p>'+D.prescription+' — <b>'+D.drugs[p.drug]+'</b></p>':'')+(p.id===8?pressure(false)+'<small>'+D.hardNote+'</small>':'')+btn('operate',D.operation+icon('next'),'primary',s.diagnosis&&(!s.lesson||s.tests.length)?'':'disabled')+'</section></div><div id="idle">'+(s.lesson?hint(D.cardGuide):p.vouchers?hint(D.voucherGuide):!s.tests.length?hint(D.diagnosticsGuide):'')+'</div>';
   idle();
 }
 function riskText(){return [...new Set(session.p.complications.map(c=>D.riskSigns[c.type]))].join(' · ');}
@@ -244,7 +274,19 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',e=>{
   const target=e.target.closest('button[data-act]');
-  if(target&&!target.disabled){act(target.dataset.act);debugStats();}
+  if(!target||target.disabled)return;
+  const action=target.dataset.act;
+  // The card replaces its opener under the mouse. Only ignore the same click burst.
+  if(state==='interview'){
+    const open=session.cardClick;
+    if(open&&e.detail&&Math.hypot(e.clientX-open.x,e.clientY-open.y)<=5&&
+       (e.detail>1||e.timeStamp-open.time<350)){
+      open.time=e.timeStamp;
+      return;
+    }
+    session.cardClick=action==='evidence'&&e.detail?{x:e.clientX,y:e.clientY,time:e.timeStamp}:null;
+  }
+  act(action);debugStats();
 });
 function act(action){
   const [key,v]=action.split(':'),i=+v,s=session,p=s?.p;
@@ -262,9 +304,12 @@ function act(action){
     case 'pause':pause();break;
     case 'close':closeBox();break;
     case 'home':go('menu');break;
-    case 'leave':
-      if(['summary','epilogue'].includes(state)&&(!p?.pretty||s.branch>=0))go('menu');
-      else popupBox('<h2>'+D.exit+'</h2><p>'+D.lose+'</p><div class="actions">'+btn('close',D.resume,'primary')+btn('home',D.menu,'outline')+'</div>');break;
+    case 'leave':{
+      if(state==='summary'||(state==='epilogue'&&s.logged&&!run.day)){go('menu');break;}
+      const savedVisit=state==='epilogue'&&s.logged&&run.day;
+      popupBox('<h2>'+(savedVisit?D.exitDay:D.exit)+'</h2><p>'+(savedVisit?D.loseDay:D.lose)+'</p><div class="actions">'+btn('close',D.resume,'primary')+btn('home',D.menu,'outline')+'</div>');
+      break;
+    }
     case 'accept':go('interview');break;
     case 'question':
       if(!s.asked.includes(i)){s.asked.push(i);s.trust=Math.min(100,s.trust+B.bonusTrust);}
@@ -276,7 +321,7 @@ function act(action){
       if(p.evidence[i].contradiction)s.proof=true;
       else {s.trust=Math.max(0,s.trust-B.trustLoss);s.line=p.wrong;}
       interview();break;
-    case 'prof':$('#idle').innerHTML=hint(p.professor,'prof');$('#idle').scrollIntoView({block:'nearest'});break;
+    case 'prof':$('#idle').innerHTML=professorHint();$('#idle').scrollIntoView({block:'nearest'});break;
     case 'card':go('card');break;
     case 'test':s.tests.push(i);s.vouchers-=p.tests[i].cost;s.risk||=p.tests[i].useful;card();break;
     case 'dx':s.diagnosis=p.hypotheses[i];card();break;

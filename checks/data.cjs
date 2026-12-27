@@ -9,6 +9,18 @@ const patients=path.join(temp,'data/patients.json'),tools=path.join(temp,'data/t
 const read=path=>fs.readFileSync(path,'utf8');
 const before=read(path.join(temp,'data/patients.js'));
 const P=JSON.parse(read(patients)),T=JSON.parse(read(tools));
+const balance=path.join(temp,'data/balance.json'),B=JSON.parse(read(balance));
+for(const [file,bad,field] of [
+  [patients,[...P.slice(0,7),{...P[7],pretty:[...P[7].pretty.slice(0,3),' ']}],/patients.json.*\[7\]\.pretty\[3\]/],
+  [balance,{...B,bleedChance:2},/balance.json.*bleedChance/],
+  [tools,{...T,syringe:{...T.syringe,limit:0}},/tools.json.*syringe.limit/]
+]){
+  const original=read(file);
+  fs.writeFileSync(file,JSON.stringify(bad));
+  assert.match(run().stderr,field);
+  assert.equal(read(path.join(temp,'data/patients.js')),before);
+  fs.writeFileSync(file,original);
+}
 P[0].name='Пробная запись';
 fs.writeFileSync(patients,JSON.stringify(P));
 T.electrocautery.cooling=0;fs.writeFileSync(tools,JSON.stringify(T));
