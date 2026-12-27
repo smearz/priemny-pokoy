@@ -30,18 +30,23 @@ async function play(browser,number,dayPage){
   await click('present:'+proof);await click('card');
   await click('test:'+p.tests.findIndex(t=>t.useful));
   await click('dx:'+(id===2?1:p.hypotheses.indexOf(p.diagnosis)));
-  if(number===9)await click('pressure:soft');
+  if(id===8)assert.equal(await page.locator('.seg .active').first().getAttribute('data-act'),'pressure:soft');
+  if(number===8&&!dayPage)await click('pressure:hard');
   await click('operate');
+  if(id===2)await click('examine');
   const board=page.locator('#board');await board.waitFor();
-  if(number===8)assert.equal(await page.locator('[data-act=pause]').count(),0);
+  if(number===8&&!dayPage)assert.equal(await page.locator('[data-act=pause]').count(),0);
   else {await click('pause');await click('close');}
-  let round=0;
+  let round=0,shots=0,presses=0,rolls=0;
   while(await board.count()){
     if(++round>35)throw Error('Operation did not end');
     const stage=await page.locator('.opStage b').innerText();
     const tool=await page.locator('#instruments .expected').getAttribute('data-act');
     const name=tool.slice(5);
     const emergency=await page.locator('.incident').count();
+    if(name==='syringe')shots++;
+    if(name==='pressure_pad')presses++;
+    if(name==='electrocautery'||name==='applicator')assert(!emergency,'No random heat');
     step=[stage,name,emergency].join(' ');
     console.log(number,step);
     await click(tool);
@@ -69,7 +74,7 @@ async function play(browser,number,dayPage){
       if(id===2)await trace([[340,235],[500,235]]);
       await trace([[254,196],[426,196],[426,235],[254,235],[254,274],[426,274]]);
     }else if(name==='tweezers'){
-      const origin=await page.locator('#scene circle').last().evaluate(el=>[+el.getAttribute('cx'),+el.getAttribute('cy')]);
+      const origin=id===5?[[337,202],[407,245],[272,235]][rolls++]:await page.locator('#scene circle').last().evaluate(el=>[+el.getAttribute('cx'),+el.getAttribute('cy')]);
       const [x,y]=origin;
       await trace([...seq(11,i=>[x+i*8,y]),[603,406]],38);
     }else if(name==='needle_holder'){
@@ -77,11 +82,13 @@ async function play(browser,number,dayPage){
       for(let j=0;j<n;j++)for(const y of [188,282])await hold([251+j*178/(n-1),y],390);
     }else if(name==='dressing_pad'||name==='splint'){
       const pad=name==='dressing_pad';
-      if(pad){
+      const sized=pad&&(await page.locator('[data-act="adjust:size"]').innerText()).includes('100%');
+      if(pad&&dayPage&&id!==1)assert(sized,'The repeat dressing is ready for placement');
+      if(pad&&!sized){
         await move([603,406]);await page.mouse.wheel(0,-100);await wait(80);await page.mouse.wheel(0,-100);await wait(80);
         await click('adjust:angle');
       }
-      for(let j=0;j<(pad?3:5);j++)await click('tune:-1');
+      for(let j=0;j<(pad?(sized?0:3):5);j++)await click('tune:-1');
       await trace([[603,406],[340,pad?235:318]]);
     }else if(name==='medical_tape'){
       const n=id===8?4:id>=5?3:2;
@@ -108,6 +115,9 @@ async function play(browser,number,dayPage){
       return !el||el.innerText!==stage||document.querySelectorAll('.incident').length!==emergency||document.querySelector('#task h3')?.textContent!==name;
     },[stage,emergency,tools[name]?.name||require('../data/dialogue.json').support],{timeout:3200});
   }
+  if([3,8].includes(id))assert.equal(shots,1);
+  if(id===7)assert.equal(presses,2);
+  if(id===5)assert.equal(rolls,3);
   if(id===8)await click('branch:'+(number===9?1:0));
   const result=await page.locator('.report h2').innerText();
   const total=+result.split(' ')[0];
@@ -139,6 +149,8 @@ async function play(browser,number,dayPage){
     for(const n of [1,2,8]){await play(browser,n,shift);if(errors.length)throw Error(JSON.stringify(errors));}
     await shift.locator('main.summary').waitFor();
     assert.equal(await shift.locator('.summary .row').count(),3);
+    assert.match(await shift.locator('.summary .note').innerText(),/Сами всё знаете/);
+    assert.equal(await shift.locator('.summary .gift').count(),3);
     console.log('PASS full day');
     return;
   }

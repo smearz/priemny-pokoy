@@ -20,7 +20,12 @@ function validate(key,value,base,data) {
         const {unstable,pretty,...ref}=base[i];
         shape(p,ref,'['+i+']');
       }
-      for(const f of ['name','story','fullName','truth','professor','wrong','body','diagnosis']) test(typeof p[f]==='string'&&p[f].trim(),f);
+      for(const f of ['name','story','fullName','truth','professor','wrong','body','diagnosis','exam']) test(typeof p[f]==='string'&&p[f].trim(),f);
+      for(const f of i===7?['keepsake','alternate']:['keepsake']){
+        const item=p[f];
+        test(typeof item?.art==='string'&&/^[a-z0-9_-]+$/.test(item.art),f+'.art');
+        for(const k of ['title','note','line'])test(typeof item[k]==='string'&&item[k].trim(),f+'.'+k);
+      }
       test(['arm','burn','stomach'].includes(p.body),'body');
       test(['none','soft','hard'].includes(p.pressure),'pressure');
       test(p.evidence?.some(c=>c.contradiction&&c.text),'evidence.contradiction');
@@ -30,6 +35,7 @@ function validate(key,value,base,data) {
       test(!p.tools.includes('tweezers')||data.dialogue.objectNames[p.object],'object');
       test(p.questions?.length && p.questions.every(q=>q.length===2),'questions');
       test(p.tests?.some(t=>t.useful)&&p.tests.every(t=>t.cost>=0&&t.name&&t.result),'tests');
+      p.tests.forEach((t,j)=>test(t.useful?Object.hasOwn(data.dialogue.perks,t.effect):t.effect==='','tests.'+j+'.effect'));
       test(i!==0||p.tests.some(t=>t.cost<=p.vouchers),'tests.cost');
       test(p.hypotheses?.includes(p.diagnosis),'diagnosis');
       for(const field of ['epilogues','pretty']){
@@ -41,6 +47,7 @@ function validate(key,value,base,data) {
       test(data.dialogue.drugs[p.drug],'drug');
       test(Array.isArray(p.complications),'complications');
       p.complications.forEach((c,j)=>{
+        test(c.type!=='heat','complications.'+j+'.type');
         test(Number.isFinite(c.probability)&&c.probability>=0&&c.probability<=1,'complications.'+j+'.probability');
         test(data.dialogue.events[c.type]&&c.after>=1&&c.after<p.tools.length,'complications.'+j);
       });

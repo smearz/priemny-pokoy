@@ -35,7 +35,7 @@ for(const [i,key] of names.entries()){
 }
 const {dialogue:D,patients:P,balance:B,tools:T}=data;
 for(const [key,f] of failures) warn(D.fileError+' data/'+key+'.json, '+D.field+' '+f+'. '+D.fallback);
-const storageKey='priem-1986.1', clean=()=>({best:{},completed:[],volume:B.volume,mute:false,music:true,pressure:{},seen:[],length:B.dayLength,days:0,guide:true});
+const storageKey='priem-1986.1', clean=()=>({best:{},completed:[],volume:B.volume,mute:false,music:true,pressure:{},seen:[],practice:{},keepsakes:{},length:B.dayLength,days:0,guide:true});
 let save=clean(), warned=false;
 function storageFail(){if(!warned)warn(D.savedFail);warned=true;}
 function loadSave(){
@@ -49,8 +49,15 @@ function loadSave(){
   if([3,4,5].includes(prev.length))save.length=prev.length;
   if(Number.isSafeInteger(prev.days)&&prev.days>=0)save.days=prev.days;
   if(Array.isArray(prev.seen))save.seen=[...new Set(prev.seen.filter(id=>typeof id==='string'&&(id==='support'||Object.hasOwn(T,id))))];
+  for(const id of save.seen)save.practice[id]=prev.practice?.[id]===2?2:1;
   if(Array.isArray(prev.completed))save.completed=[...new Set(prev.completed.filter(id=>Number.isInteger(id)&&P[id-1]?.id===id))];
+  if(save.completed.includes(prev.lastVisit))save.lastVisit=prev.lastVisit;
   for(const {id} of P){
+    // Older saves kept completed visits, but never recorded the inspector's choice.
+    if(save.completed.includes(id)){
+      if(!P[id-1].alternate)save.keepsakes[id]=0;
+      else if([0,1].includes(prev.keepsakes?.[id]))save.keepsakes[id]=prev.keepsakes[id];
+    }
     const mode=record(prev.pressure)&&prev.pressure[id];
     if(['none','soft','hard'].includes(mode))save.pressure[id]=mode;
     const best=record(prev.best)&&prev.best[id];
@@ -113,7 +120,8 @@ function chrome(){
   const home=state==='menu', hard=state==='operation'&&session.pressure==='hard';
   $('#top').innerHTML='<div class="brand"><i></i>'+D.clinic+'</div><div class="date">'+D.date+'</div><div class="audio">'+btn('music',icon('music')+'<span>'+D.music+'</span>','plain soundtrack','aria-pressed="'+save.music+'" aria-label="'+D.music+'" title="'+(save.music?D.musicOn:D.musicOff)+'"')+btn('mute',icon(save.mute?'mute':'sound'),'plain','title="'+(save.mute?D.soundOff:D.soundOn)+'"')+'<input type="range" min="0" max="100" value="'+save.volume+'" aria-label="'+D.volume+'"></div>'+
     (home?'':(!hard&&state!=='epilogue'?btn('pause',icon('pause')+D.pause,'plain'):'')+btn('leave',D.menu,'outline compact'));
-  $('#foot').innerHTML=(home?btn('lesson',icon('book')+(save.completed.includes(1)?D.repeat:D.lesson),'plain'):progress())+btn('author',icon('pen')+D.author,'plain'+(debug?' on':''));
+  const room=home&&Object.keys(save.keepsakes).length?btn('room',D.room+icon('next'),'plain roomLink'):'';
+  $('#foot').innerHTML=(home?btn('lesson',icon('book')+(save.completed.includes(1)?D.repeat:D.lesson),'plain')+room:progress())+btn('author',icon('pen')+D.author,'plain'+(debug?' on':''));
 }
 function progress(){
   const pos=['interview','card','operation','epilogue'].indexOf(state);
@@ -128,7 +136,7 @@ function newRun(ids,day=false,guide=false){
 }
 function newPatient(){
   const id=run.ids[run.index],p=P[id-1];
-  session={p,lesson:run.guide&&id===1,trust:100,asked:[],line:p.story,shown:[],proof:false,
+  session={p,lesson:run.guide&&id===1,finale:run.day&&id===P.length,independent:0,trust:100,asked:[],line:p.story,shown:[],proof:false,
     tests:[],vouchers:p.vouchers,diagnosis:'',risk:false,pressure:save.pressure[id]||p.pressure,
     errors:0,precision:100,handled:0,incidents:0,compLoss:0,time:0,step:0,pulse:B.firstPulse,branch:-1};
   go(run.day?'corridor':'interview');
@@ -171,6 +179,35 @@ function home(){
 function menuList(){
   main.innerHTML='<div class="titlebar"><h2>'+D.patients+'</h2>'+btn('back',icon('back')+D.back,'plain')+'</div><div class="roster">'+P.map(p=>btn('patient:'+p.id,img('person'+p.id)+'<div><small>№ '+num(p.id)+'</small><strong>'+p.name+'</strong><span>'+(save.best[p.id]?D.grades[save.best[p.id].grade]+' · '+save.best[p.id].total:D.unseen)+'</span></div>'+icon('next'),'entry')).join('')+'</div>';
 }
+function keepsake(id){
+  const p=P[id-1];
+  return save.keepsakes[id]===1?p.alternate:p.keepsake;
+}
+function giftButton(id,mode){
+  const item=keepsake(id);
+  const caption=mode==='ledge'?'':'<span>'+(mode==='new'?'<small>'+D.room+'</small>':'')+item.title+(mode==='new'?'<em>'+D.openGift+' →</em>':'')+'</span>';
+  return btn('gift:'+id,img('keepsakes/'+item.art)+caption,'gift '+mode,'aria-label="'+item.title+'" title="'+item.title+'"');
+}
+function shelf(ids,mode='ledge'){
+  if(!ids.length)return '';
+  return '<div class="shelf '+mode+'">'+ids.map(id=>giftButton(id,mode)).join('')+'</div>';
+}
+function dayShelf(){
+  return shelf(run.results.filter(r=>!r.skipped).map(r=>r.id));
+}
+function room(){
+  const ids=Object.keys(save.keepsakes).map(Number);
+  const recent=ids.includes(save.lastVisit)?keepsake(save.lastVisit):null;
+  main.innerHTML='<div class="titlebar"><h2>'+D.room+'</h2>'+btn('back',icon('back')+D.back,'plain')+'</div>'+
+    '<div class="staffroom"><aside>'+img('person9')+'<blockquote>'+(recent?.line||D.roomLine)+'</blockquote></aside><div class="cupboard">'+
+    shelf(ids.slice(0,4),'wood')+shelf(ids.slice(4),'wood')+'</div></div>';
+}
+function lookAt(id){
+  const item=keepsake(id);
+  const reaction=$('.staffroom blockquote');
+  if(reaction)reaction.textContent=item.line;
+  popupBox('<div class="memory"><div class="label">'+D.kept+' · № '+num(id)+'</div>'+img('keepsakes/'+item.art)+'<h3>'+item.title+'</h3><b>'+P[id-1].fullName+'</b><p>'+item.note+'</p>'+btn('close',D.backShelf,'outline compact')+'</div>');
+}
 function startDay(){
   const pool=P.slice(1,-1).map(p=>p.id),take=save.length-2;
   const mid=Array.from({length:take},(_,i)=>pool[(save.days*take+i)%pool.length]).sort((a,b)=>a-b);
@@ -178,15 +215,15 @@ function startDay(){
 }
 function corridor(){
   const i=run.index,last=i===run.ids.length-1,mid=i>=Math.floor(run.ids.length/2);
-  const [who,line]=!i?['tamara',D.first]:last?D.scenes[4]:D.scenes[(i-1+save.days)% (mid?4:2)];
+  const [who,line]=!i?['tamara',D.first]:last?['boss',D.bossNear]:i===run.ids.length-2?D.scenes[2]:mid?D.scenes[3]:D.scenes[(i-1+save.days)%2];
   const id={tamara:9,boss:10,inspector:8}[who];
-  main.innerHTML='<div class="scene"><div class="hall">'+img('corridor')+(mid&&!last&&who!=='inspector'?img('inspector','shadowMan'):'')+img('person'+id,'speaker')+'</div><section><div class="label">'+D.corridor+' · '+D.day+' '+(i+1)+' / '+run.ids.length+'</div><h2>'+D[who]+'</h2><blockquote>'+line+'</blockquote><div class="label">'+D.patients+' · № '+num(session.p.id)+'</div><h3>'+session.p.name+'</h3>'+primary('accept',D.accept)+'</section></div>';
+  main.innerHTML='<div class="scene"><div class="hall">'+img('corridor')+(mid&&!last&&who!=='inspector'?img('inspector','shadowMan'):'')+img('person'+id,'speaker')+dayShelf()+'</div><section><div class="label">'+D.corridor+' · '+D.day+' '+(i+1)+' / '+run.ids.length+'</div><h2>'+D[who]+'</h2><blockquote>'+line+'</blockquote><div class="label">'+D.patients+' · № '+num(session.p.id)+'</div><h3>'+session.p.name+'</h3>'+primary('accept',D.accept)+'</section></div>';
 }
 function hint(text,who='tamara'){
   return '<div class="note">'+(who==='tamara'?img('person9'):icon('cassette'))+'<div><strong>'+D[who]+'</strong>'+text+'</div></div>';
 }
 function professorHint(){
-  return hint(state==='card'?D.diagnosticsGuide:session.p.professor,'prof');
+  return hint(state==='card'&&session.p.id!==2?D.diagnosticsGuide:session.p.professor,'prof');
 }
 function idle(){
   clearTimeout(idleTimer);
@@ -204,44 +241,81 @@ function interview(){
   const reviewing=s.evidence&&!s.proof;
   const cassette=btn('prof',icon('cassette')+D.cassette,'plain prof');
   let right='';
+  const recalled=reviewing?s.asked.map(i=>'<small>'+p.questions[i][1]+'</small>').join(''):'';
   if(s.proof) right='<div class="label">'+D.newTruth+'</div><blockquote>'+p.truth+'</blockquote>'+primary('card',D.next);
   else if(reviewing){
-    if(s.line===p.wrong)right='<p class="reply">'+p.wrong+'</p>';
+    if(s.reply)right='<p class="reply">'+s.reply+'</p>';
     right+='<div class="label">'+D.evidenceTitle+'</div>'+p.evidence.map((c,i)=>btn('present:'+i,'<b>'+c.title+' <span>'+D.present+' →</span></b>'+c.text,'paperChoice',s.shown.includes(i)?'disabled':'')).join('');
     right+='<div class="actions">'+btn('ask',icon('back')+D.back,'plain')+cassette+'</div>';
   }
   else right=p.questions.map(([q],i)=>btn('question:'+i,q+icon('next'),'choice '+(s.asked.includes(i)?'asked':''))).join('')+'<div class="actions">'+btn('evidence',icon('book')+D.inspect,'primary')+(p.id===1?'':btn('card',D.noProof,'plain'))+'</div>';
-  main.innerHTML='<div class="conversation"><section class="portrait">'+img('person'+p.id)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech'+(reviewing?' reviewing':'')+'"><div class="label">№ '+num(p.id)+' / '+p.name+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+(reviewing?p.story:s.line)+'</blockquote>')+right+
+  main.innerHTML='<div class="conversation"><section class="portrait">'+img('person'+p.id)+'<div class="trust"><span>'+D.trust+'</span><meter min="0" max="100" value="'+s.trust+'"></meter><b>'+s.trust+'</b></div></section><section class="speech'+(reviewing?' reviewing':'')+'"><div class="label">№ '+num(p.id)+' / '+p.name+'</div><h2>'+p.fullName+'</h2>'+(s.proof?'':'<blockquote>'+(reviewing?p.story:s.line)+'</blockquote>')+(recalled?'<div class="recalled">'+recalled+'</div>':'')+right+
     (s.proof?'':'<div id="idle">'+(s.lesson?hint(D.evidenceGuide):'')+'</div>'+(reviewing?'':cassette))+'</section></div>';
   idle();
 }
 function card(){
   const s=session,p=s.p;
   const tests=p.tests.map((t,i)=>btn('test:'+i,'<span>'+t.name+(t.cost===2?'<small>'+D.shortage+'</small>':'')+'</span><b>'+(s.tests.includes(i)?'✓':t.cost||D.free)+'</b>','choice test '+(s.tests.includes(i)?'checked':''),s.tests.includes(i)||s.vouchers<t.cost?'disabled':'')).join('');
-  const results=s.tests.map(i=>'<p><b>'+p.tests[i].name+'</b> '+p.tests[i].result+'</p>').join('');
+  const results=s.tests.map(i=>{
+    const t=p.tests[i];
+    return '<p><b>'+t.name+'</b> '+t.result+(t.effect?'<small>✓ '+D.perks[t.effect]+'</small>':'')+'</p>';
+  }).join('');
   const choice=p.hypotheses.map((t,i)=>btn('dx:'+i,t,'choice diagnosis '+(s.diagnosis===t?'checked':''))).join('');
   main.innerHTML='<div class="titlebar"><div><div class="label">'+D.book+' № '+num(p.id)+' · '+D.age+' '+p.age+'</div><h2>'+p.fullName+'</h2></div>'+btn('prof',icon('cassette')+D.cassette,'plain prof')+'</div><div class="cardGrid"><section><div class="label">'+D.tests+'</div><h3>'+(p.vouchers?D.vouchers+' · '+s.vouchers:D.free)+'</h3>'+tests+'</section><section class="results"><div class="label">'+D.results+'</div><p>'+ (s.proof?p.truth:p.story)+'</p>'+(results||'<em>'+D.empty+'</em>')+(s.risk?'<div class="warning">'+D.risk+'<strong>'+riskText()+'</strong></div>':'')+'</section><section><div class="label">'+D.diagnose+'</div>'+choice+
     (p.tools.includes('syringe')?'<p>'+D.prescription+' — <b>'+D.drugs[p.drug]+'</b></p>':'')+(p.id===8?pressure(false)+'<small>'+D.hardNote+'</small>':'')+btn('operate',D.operation+icon('next'),'primary',s.diagnosis&&(!s.lesson||s.tests.length)?'':'disabled')+'</section></div><div id="idle">'+(s.lesson?hint(D.cardGuide):p.vouchers?hint(D.voucherGuide):!s.tests.length?hint(D.diagnosticsGuide):'')+'</div>';
   idle();
 }
-function riskText(){return [...new Set(session.p.complications.map(c=>D.riskSigns[c.type]))].join(' · ');}
+function riskText(){
+  const p=session.p,risks=p.complications.map(c=>D.riskSigns[c.type]);
+  if(p.tools.includes('electrocautery'))risks.push(D.riskSigns.heat);
+  return [...new Set(risks)].join(' · ');
+}
+function operate(){
+  const s=session;
+  if(s.diagnosis===s.p.diagnosis&&s.risk)return go('operation');
+  const wrong=s.diagnosis!==s.p.diagnosis;
+  const decisions=wrong?s.p.hypotheses.filter(h=>h!==s.diagnosis)
+    .map(h=>btn(h===s.p.diagnosis?'examine':'recheck',h,'choice')).join(''):primary('examine',D.moreLook);
+  popupBox('<div class="label">'+D.exam+'</div><h3>'+s.p.name+'</h3><p>'+
+    (wrong?D.firstDx+' «'+s.diagnosis+'». '+D.inspectDx:D.inspectTest)+'</p>'+hint(s.p.exam)+
+    '<div class="actions exam">'+decisions+'</div>');
+}
+function diagnosisNotes(){
+  const s=session,p=s.p,correct=s.diagnosis===p.diagnosis;
+  const [dx,risk,kept]=B.diagnosticPoints,unit=B.weights[2]/(dx+risk+kept);
+  const reasons=[];
+  const lostDx=correct?0:Math.round(unit*dx),lostRisk=s.risk?0:Math.round(unit*risk);
+  const lostVouchers=B.weights[2]-score().parts[2]-lostDx-lostRisk;
+  if(lostDx)reasons.push(D.dxLoss+(s.diagnosis?' «'+s.diagnosis+'»':'')+' −'+lostDx);
+  if(lostRisk)reasons.push(D.riskLoss+' −'+lostRisk);
+  if(lostVouchers>0)reasons.push(D.spent+' '+(p.vouchers-s.vouchers)+'/'+p.vouchers+' (−'+lostVouchers+')');
+  const tip=p.tests.find(t=>t.useful&&t.cost<=p.vouchers);
+  return '<div class="diagnosisNotes"><b>'+(correct?D.correct:D.incorrect)+'</b> '+p.diagnosis+'.'+
+    (reasons.length?'<small>'+reasons.join(' · ')+'</small>':'')+
+    (!s.risk&&tip?'<small>'+D.advice+' — '+tip.name+'. '+tip.result+'</small>':
+      !correct?'<small>'+p.exam+'</small>':s.lastError?'<small>'+D.advice+' · '+s.lastError+'</small>':'')+'</div>';
+}
 function epilogue(){
   const s=session,p=s.p,sc=score();
   if(p.pretty&&s.branch<0){
     main.innerHTML='<div class="conversation"><div class="portrait">'+img('person8')+'</div><section class="speech"><div class="label">'+D.phases[3]+'</div><h2>'+D.treat+'</h2><blockquote>'+D.finalNote+'</blockquote>'+D.choices.map((t,i)=>btn('branch:'+i,t+icon('next'),'choice')).join('')+'</section></div>';return;
   }
   if(!s.logged){
-    run.results.push({id:p.id,...sc});s.logged=true;
+    run.results.push({id:p.id,branch:s.branch,independent:s.independent,...sc});s.logged=true;
+    save.keepsakes[p.id]=s.branch===1?1:0;save.lastVisit=p.id;
     if(!save.best[p.id]||save.best[p.id].total<sc.total)save.best[p.id]=sc;
     if(!save.completed.includes(p.id))save.completed.push(p.id);
     store();
   }
-  main.innerHTML='<div class="wrapup"><div><div class="label">'+D.phases[3]+' · '+p.fullName+'</div><h2>'+p.name+'</h2><blockquote>'+(s.branch===1?p.pretty:p.epilogues)[sc.grade]+'</blockquote>'+(s.lesson?hint(D.tutorialDone):'')+'<div class="actions">'+primary('next',run.day?(run.index===run.ids.length-1?D.finish:D.after):D.menu)+(!run.day?btn('retry',D.retry,'outline'):'')+'</div></div><section class="report"><div class="stamp">'+D.grades[sc.grade]+'</div><h2>'+sc.total+' / 100</h2>'+rows()+'<p>'+(s.diagnosis===p.diagnosis?D.correct:D.incorrect)+' '+p.diagnosis+'.</p><small>'+D.stampTime+' '+Math.floor(s.time/60)+' '+D.minutes+' '+Math.floor(s.time%60)+' '+D.seconds+'</small></section></div>';
+  main.innerHTML='<div class="wrapup"><div><div class="label">'+D.phases[3]+' · '+p.fullName+'</div><h2>'+p.name+'</h2><blockquote>'+(s.branch===1?p.pretty:p.epilogues)[sc.grade]+'</blockquote>'+giftButton(p.id,'new')+(s.lesson?hint(D.tutorialDone):'')+'<div class="actions">'+primary('next',run.day?(run.index===run.ids.length-1?D.finish:D.after):D.menu)+(!run.day?btn('retry',D.retry,'outline'):'')+'</div></div><section class="report"><div class="stamp">'+D.grades[sc.grade]+'</div><h2>'+sc.total+' / 100</h2>'+rows()+diagnosisNotes()+'<small>'+D.stampTime+' '+Math.floor(s.time/60)+' '+D.minutes+' '+Math.floor(s.time%60)+' '+D.seconds+'</small></section></div>';
 }
 function summary(){
   const avg=Math.round(run.results.reduce((n,r)=>n+r.total,0)/run.ids.length);
   save.days++;store();
-  main.innerHTML='<div class="summary report"><div class="label">'+D.total+'</div><h2>'+D.mean+' · '+avg+'</h2>'+run.results.map(r=>'<div class="row">'+P[r.id-1].name+'<b>'+(r.skipped?D.failed:D.grades[r.grade]+' · '+r.total)+'</b></div>').join('')+(avg>=B.commendation?'<div class="stamp">'+D.thanks+'</div>':'')+primary('home',D.menu)+'</div>';
+  const finale=run.results.at(-1);
+  const line=finale.independent>=6?D.independent:run.results.some(r=>r.independent)?D.team:D.together;
+  const ending=finale.skipped?'':'<p class="diary">'+D.diary[finale.branch]+'</p>';
+  main.innerHTML='<div class="summary report"><div class="label">'+D.total+'</div><h2>'+D.mean+' · '+avg+'</h2>'+run.results.map(r=>'<div class="row">'+P[r.id-1].name+'<b>'+(r.skipped?D.failed:D.grades[r.grade]+' · '+r.total)+'</b></div>').join('')+(avg>=B.commendation?'<div class="stamp">'+D.thanks+'</div>':'')+ending+dayShelf()+hint(line)+primary('home',D.menu)+'</div>';
 }
 function next(){
   if(!run.day)return go('menu');
@@ -298,6 +372,8 @@ function act(action){
     case 'day':startDay();break;
     case 'length':save.length=i;store();home();break;
     case 'list':menuList();break;
+    case 'room':room();break;
+    case 'gift':lookAt(i);break;
     case 'back':home();break;
     case 'patient':newRun([i],false,save.guide);break;
     case 'retry':newRun([p.id],false,s.lesson);break;
@@ -319,14 +395,20 @@ function act(action){
     case 'present':
       s.shown.push(i);
       if(p.evidence[i].contradiction)s.proof=true;
-      else {s.trust=Math.max(0,s.trust-B.trustLoss);s.line=p.wrong;}
+      else if(p.evidence[i].clue)s.reply=p.evidence[i].clue;
+      else {s.trust=Math.max(0,s.trust-B.trustLoss);s.reply=p.wrong;}
       interview();break;
     case 'prof':$('#idle').innerHTML=professorHint();$('#idle').scrollIntoView({block:'nearest'});break;
     case 'card':go('card');break;
     case 'test':s.tests.push(i);s.vouchers-=p.tests[i].cost;s.risk||=p.tests[i].useful;card();break;
     case 'dx':s.diagnosis=p.hypotheses[i];card();break;
     case 'pressure':setPressure(v);break;
-    case 'operate':go('operation');break;
+    case 'operate':operate();break;
+    case 'recheck':{
+      const answer=$('#modal [data-act=recheck]');
+      answer.disabled=true;answer.textContent=D.confirmExam;break;
+    }
+    case 'examine':s.examined=true;go('operation');break;
     case 'branch':s.branch=i;epilogue();break;
     case 'next':next();break;
     case 'author':debug=!debug;if(!debug)zones=false;op?.cancel();chrome();debugUI();op?.refresh();break;

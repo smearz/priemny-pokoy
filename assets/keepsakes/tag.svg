@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+<defs><pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="#192824" opacity=".42"/></pattern></defs>
+<ellipse cx="123" cy="158" rx="98" ry="10" fill="#192824" opacity=".2"/>
+<g fill="#fff4d6" stroke="#192824" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M74 95C32 29 147-10 174 49S143 124 118 104" fill="none" stroke-width="10"/>
+<path d="M74 95C32 29 147-10 174 49S143 124 118 104" fill="none" stroke="#93b8a5" stroke-width="4"/>
+<g transform="rotate(-24 103 104)"><rect x="36" y="61" width="134" height="88" rx="22" fill="#c93424"/>
+<rect x="40" y="56" width="134" height="88" rx="22" fill="#e5a944"/>
+<circle cx="64" cy="99" r="10"/><path d="M64 99Q59 88 71 60" fill="none" stroke-width="8"/>
+<text x="120" y="84" font-size="20" fill="#192824" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle" stroke="none">ЦУМ</text><text x="119" y="122" font-size="37" fill="#192824" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle" stroke="none">№ 2</text></g>
+<path d="M159 51L177 46L200 112L216 107L225 133L209 138L204 125L197 127L201 143L188 147Z" fill="#93b8a5"/>
+<circle cx="168" cy="48" r="21" fill="#93b8a5"/><circle cx="168" cy="48" r="9"/>
+</g></svg>
