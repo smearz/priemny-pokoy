@@ -99,7 +99,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   main.innerHTML='<div class="opHead"><div><span class="label">'+(p.beats?(p.inpatient?D.hospitalStage:D.clinicRoom):D.phases[2])+' / № '+String(p.id).padStart(2,'0')+'</span><h2>'+p.name+'</h2></div><div class="opStage"></div><div id="tip"></div><div class="vital"><svg viewBox="0 0 124 40"><path d="M0 22H22L28 18L36 24L41 22H49L55 33L61 4L66 34L73 22H85L94 16L100 22H124"/></svg><span>'+D.pulse+'<b id="bpm"></b></span></div></div>'+
     '<div class="desk"><nav id="instruments"></nav><div class="field"><div class="workArea"><svg id="board" viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg"><g id="base"></g><g id="overlay"><g id="scene"></g><g id="zones"></g><g id="marks"></g></g></svg></div><div id="meter" title="'+D.disclaimer+'"><div id="reading"></div><div class="track"><div id="safe"></div><i id="bar"></i></div></div></div><aside class="orders"><div id="task"></div><div id="options"></div><div id="extra"></div><div class="smallButtons">'+btn('help',D.help,'plain')+btn('cancel',D.cancel,'plain')+'</div></aside></div><div class="opBottom"><div id="toast" role="status"></div><div id="risk"></div><small>'+D.instrumentNote+'</small></div>';
   const board=$('#board'), bar=$('#bar'),read=$('#reading'),safe=$('#safe'),toast=$('#toast');
-  const paper=p.id===1?window.dachnikOperation?.(main,board,image):null;
+  const paper=window.operationArt?.(main,board,image,p,B);
   const stains=p.id===13?[[279,217],[318,246],[373,249]]:[[243,232],[294,218],[339,244],[389,227],[440,243]];
   let blood=stains;
   const coating=(p.id===10?[-2,-1,1,2]:[-2,-1,0,1,2]).flatMap(j=>[-1,0,1].map(i=>[340+j*43,235+i*39]));
@@ -423,7 +423,10 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
   }
   const bloodSpot=(u,v,r)=>circles(u,v,r,red,cream,Math.min(2,r*.18))+circles(u-r*.25,v-r*.22,r*.27,'var(--skin)')+circles(u+r*.6,v+r*.86,r*.36,red);
   function targets(){
-    const exposure=paper?.expose(id,z,down,advance,blood,bloodSpot);
+    const moving=is('tourniquet','dressing_pad','splint');
+    const fit=moving&&down&&dist(down.pos,loc[id])<=tol&&(is('tourniquet')||aligned());
+    const exposure=paper?.expose({tool:toolIcon(id),z,down,advance,blood,spot:bloodSpot,t,loc,fit,has,returning,
+      interrupted,discovered:uncovered||s.proof||effects.has('cover'),fixed});
     let a=is('scissors')?'':exposure?.layer||'',bounds='',tip='';
     const zone=pt=>circles(...pt,tol,'var(--zone)','var(--ochre)',2);
     const tube=pts=>path(pts,'var(--zone)',tol*2);
@@ -434,7 +437,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
         a+=circles(...last,24,'none',gold,5)+circles(...last,30,'none',dim,3);
       if(is('bandage'))a+=path(pts.slice(0,z.index+1),cream,25)+path(pts.slice(0,z.index+1),'var(--paper-shade)',2);
       else a+=path(pts.slice(0,z.index+1),is('scalpel')?red:green,11);
-      if(is('scissors')&&exposure)a+=exposure.layer;
+      if(exposure)a+=is('scissors')?exposure.layer:exposure.onPath;
       const rest=pts.slice(z.index);
       a+=path(rest,dim,8)+path(rest,cream,4,'11 9')+rect(last[0]-10,last[1]-10,20,20,cream,dim);
       if(is('electrocautery','bandage')&&rest.length>9){
@@ -448,7 +451,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
     if(is('medical_tape')){
       a+=performed.join('');
       for(const [j,pair] of z.pts.entries())if(j>=z.index)a+=line(...pair,j+1);
-      if(down)a+=path([z.pts[down.strip][0],down.pos],cream,18);
+      if(down)a+=path([z.pts[down.strip][0],down.pos],cream,18)+(exposure?.onPath||'');
       bounds=z.pts.map(tube).join('');tip=D.tape+' · '+(z.index+1);
     }
     if(is('gauze_wipe')){
@@ -491,15 +494,18 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
         const radius=p.id===4?16:29;
         a+=circles(...z.pos,radius,'none',z.free?cream:dim,7)+'<g class="grip'+(z.free?' free':'')+'">'+circles(...z.pos,radius,'none',z.free?green:gold,4)+'</g>';
       }
-      if(p.id===4)a+=marker(z.pos,'',9);
+      if(p.id===4&&!exposure?.landed)a+=marker(z.pos,'',9);
       if(p.id===5&&s.proof&&rolls.includes(upper)&&!down)a+=path([[277,146],[313,168]],green,5);
       bounds+=zone(z.origin)+circles(...z.origin,t.extract,'none',green,2);
       tip=z.free?D.tweezersHelp:D.objectNames[p.object]+' · '+D.slowPull;
     }
-    if(is('tourniquet','dressing_pad','splint')){
+    if(moving){
       const dest=loc[id],[w,h]=dimensions[id];
-      const good=down && dist(down.pos,dest)<=tol && (is('tourniquet')||aligned());
-      a+=rect(dest[0]-w/2,dest[1]-h/2,w,h,'var(--fade)',good?cream:dim)+rect(dest[0]-w/2,dest[1]-h/2,w,h,'none',good?green:cream,'10 5')+marker(dest)+g(image(id,0,0,w,h),transform(),'piece');
+      if(!exposure?.landed){
+        a+=rect(dest[0]-w/2,dest[1]-h/2,w,h,'var(--fade)',fit?cream:dim)+
+          rect(dest[0]-w/2,dest[1]-h/2,w,h,'none',fit?green:cream,'10 5')+marker(dest);
+      }
+      a+=g(image(id,0,0,w,h)+(exposure?.pieceInk||''),exposure?.landed?move(dest):transform(),'piece');
       if(p.id===2&&is('dressing_pad')&&active){
         // Compare corners in the local coordinates of the rotated pad.
         const center=down?.pos||dest;
@@ -510,24 +516,27 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
           a+=circles(...pt,7,open?gold:green,dim,3);
         }
         $('#risk').textContent=!aligned()?'Жёлтые углы останутся открыты. Подгоните размер и поворот.':
-          good?'Оба края закрыты. Теперь отпускайте.':down?'Сведите крестик с центром контура.':'Углы совпали. Перенесите повязку за крестик.';
+          fit?'Оба края закрыты. Теперь отпускайте.':down?'Сведите крестик с центром контура.':'Углы совпали. Перенесите повязку за крестик.';
       }
-      if(good)a+=circles(...dest,17,green,dim);
+      if(fit)a+=circles(...dest,17,green,dim);
       bounds=zone(dest);tip=is('tourniquet')?D.tight:aligned()?D.drag:D.adjust;
     }
     if(is('syringe','support','pressure_pad')){
       const pt=loc[id];
-      if(is('pressure_pad'))a+=circles(...pt,38,red)+circles(pt[0]+22,pt[1]-17,19,'var(--accent-red)');
-      a+=spot(pt);
-      if(down)a+=circles(...pt,31,'none',green,6);
-      if(is('pressure_pad')&&!down)a+='<circle class="beat" cx="'+pt[0]+'" cy="'+pt[1]+'" r="36" fill="none" stroke="'+cream+'" stroke-width="4"/>';
+      if(exposure?.press)a+=exposure.press;
+      else{
+        if(is('pressure_pad'))a+=circles(...pt,38,red)+circles(pt[0]+22,pt[1]-17,19,'var(--accent-red)');
+        if(!exposure?.landed)a+=spot(pt);
+      }
+      if(down||exposure?.landed)a+=circles(...pt,31,'none',green,6);
+      if(is('pressure_pad')&&!down&&!exposure?.landed)a+='<circle class="beat" cx="'+pt[0]+'" cy="'+pt[1]+'" r="36" fill="none" stroke="'+cream+'" stroke-width="4"/>';
       bounds=zone(pt);tip=is('syringe')?(z.jet?D.inject:D.drug):D.hold;
     }
     if(!active)tip=parallel()?D.chooseSite:D.pick+' · '+toolLabel(id);
     if(advance)tip=D.done;
     const lineTip=!choose()&&(help||!active||event||advance)?tip:'';
     if($('#tip').textContent!==lineTip)$('#tip').textContent=lineTip;
-    $('#scene').innerHTML=a;
+    $('#scene').innerHTML=a+(exposure?.front||'');
     $('#zones').innerHTML=zones()?bounds:'';
     dirty=false;
   }
@@ -866,6 +875,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
         if(h<t.min||h>t.max)return fail(h<t.min?D.early:is('tourniquet')?D.tightHarm:D.late);
         if(is('needle_holder')){
           fixed.push((z.index%2?path([z.lastMark,pt],dim,5):'')+circles(...pt,5,dim));
+          paper?.stitch(pt,z.pts.length);
           z.lastMark=pt;
           z.index++;
           if(exam&&z.index===2&&!s.seam){
@@ -934,7 +944,7 @@ window.startOperation=function({main,$,session:s,D,B,T,btn,img,listen,sound,stor
         if(cursor.getAttribute('visibility')!=='visible')cursor.setAttribute('visibility','visible');
         pointer=null;
       }
-      if(paper?.changed(id,s.time,down,held(),t.min))dirty=true;
+      if(paper?.changed(id,s.time,down,held(),t,z))dirty=true;
       if(dirty)targets();
       if(down||is('electrocautery')||advance||feedbackNeeded){feedback();feedbackNeeded=false;}
       updateToast();

@@ -1,6 +1,6 @@
 # Приёмный покой
 
-[**Играть в браузере**](https://smearz.github.io/priemny-pokoy/) · [Скачать игру для запуска без сети](https://github.com/smearz/priemny-pokoy/archive/refs/heads/main.zip) · [Альбом героев](https://smearz.github.io/priemny-pokoy/gallery.html) · [Руководство](GUIDE.md)
+[**Играть в браузере**](https://smearz.github.io/priemny-pokoy/) · [Скачать игру для запуска без сети](https://github.com/smearz/priemny-pokoy/archive/refs/heads/main.zip) · [Альбом героев](https://smearz.github.io/priemny-pokoy/gallery.html) · [Альбом операций](https://smearz.github.io/priemny-pokoy/operations.html) · [Руководство](GUIDE.md)
 
 [![Заставка игры «Приёмный покой»](cover.jpg)](https://smearz.github.io/priemny-pokoy/)
 
@@ -10,7 +10,9 @@
 
 После первой выписки загляните в **ординаторскую** из главного меню. На полке останется вещь пациента. Щёлкните по ней, чтобы прочитать историю, и посмотрите, что скажет Тамара. Последнюю вещь определит ваша запись в журнале инспектора.
 
-В [альбоме](https://smearz.github.io/priemny-pokoy/gallery.html) можно выбрать любого из 18 героев и сравнить жест с исходным рисунком. У Крылова есть ещё силуэт в коридоре, у профессора можно перевернуть кассету. [Играть со статичными портретами](https://smearz.github.io/priemny-pokoy/?still=1).
+В [альбоме героев](https://smearz.github.io/priemny-pokoy/gallery.html) можно выбрать любого из 18 героев и сравнить жест с исходным рисунком. У Крылова есть ещё силуэт в коридоре, у профессора можно перевернуть кассету. [Играть без анимации героев и операций](https://smearz.github.io/priemny-pokoy/?still=1).
+
+В [альбоме операций](https://smearz.github.io/priemny-pokoy/operations.html) собраны записи всех четырнадцати приёмов. Выберите портрет и нужный этап. Можно посмотреть, как у Зориной на салфетке остаётся мел, у Серова после первого витка смещается шина, а [у Крылова](https://smearz.github.io/priemny-pokoy/operations.html#8-12) меняются цвет кончика электроножа и след на ткани. Там же есть [запись с осложнениями](https://smearz.github.io/priemny-pokoy/operations.html#interrupted-13). Просмотр не открывает инструменты и не меняет журнал.
 
 ## Управление
 

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Операционный стол · Приёмный покой</title>
+  <link rel="icon" href="assets/tools/scissors.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dachnik.css">
+  <script defer src="assets/atlas.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="data/dialogue.js"></script>
+  <script defer src="data/patients.js"></script>
+  <script defer src="data/tools.js"></script>
+  <script defer src="operations-reel.js"></script>
+  <script defer src="operations.js"></script>
+  <style>
+    body{width:min(94%,1220px);margin:auto;padding:14px 0}
+    header{display:flex;align-items:center;gap:18px;border-bottom:4px solid;padding-bottom:10px}
+    header h1{font-size:clamp(23px,3vw,36px);margin-right:auto}
+    header h1:before{content:"✚";color:var(--accent-red);margin-right:12px}
+    header a{color:var(--accent-green);font-weight:bold;white-space:nowrap}
+    #cases{display:flex;gap:4px;overflow:auto;margin:12px 0 16px;padding:2px;scrollbar-width:thin}
+    #cases button{display:grid;justify-items:center;flex:1 0 78px;padding:3px 1px 5px;gap:3px;font-size:15px}
+    #cases img{height:50px;width:62px;object-fit:contain}
+    #cases button[aria-current]{background:var(--ochre);color:var(--ink);box-shadow:inset 0 -4px var(--accent-red)}
+    main{display:grid;grid-template-columns:61fr 39fr;gap:20px}
+    figure,aside{border:3px solid;box-shadow:var(--cut);background:var(--paper);min-width:0}
+    #board{cursor:pointer}
+    figcaption{display:flex;align-items:center;gap:8px;padding:9px;background:var(--ink);color:var(--paper)}
+    figcaption button{padding:4px;--type:var(--ink);--edge:var(--paper)}
+    #play{min-width:92px;--surface:var(--ochre);--edge:var(--ochre)}
+    #seek{flex:1;width:100%;min-width:35px}
+    #seek::-webkit-slider-runnable-track{background:var(--work)}
+    #seek::-webkit-slider-thumb{background:var(--ochre);border-color:var(--paper)}
+    #count{font:15px var(--mono);white-space:nowrap}
+    aside{display:flex;flex-direction:column;min-height:0;contain:size}
+    .record{padding:14px 18px;border-bottom:3px solid}
+    #day{font:700 14px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--accent-red)}
+    h2{margin:5px 0;font-size:clamp(23px,2.1vw,30px)}
+    #variant{margin-top:10px;padding:4px 10px;min-height:34px;--edge:var(--accent-green);--type:var(--accent-green)}
+    #steps{min-height:0;flex:1 1 0px;overflow:auto;scrollbar-color:var(--ink-soft) var(--paper-shade);scrollbar-width:thin}
+    #steps button{width:100%;display:grid;grid-template-columns:25px 48px 1fr;align-items:center;gap:8px;text-align:left;border:0;border-bottom:1px solid var(--fine);padding:8px 14px}
+    #steps img{width:44px;background:var(--paper);border:1px solid var(--ink)}
+    #steps b{font:16px var(--mono)}
+    #steps small{display:block;font-weight:400;margin-top:3px}
+    #steps button[aria-current]{background:var(--accent-green);color:var(--paper);box-shadow:inset 6px 0 var(--ochre)}
+    #steps button:focus-visible,#cases button:focus-visible{outline-offset:-3px}
+    @media(max-width:900px){
+      main{grid-template-columns:1fr;gap:14px}
+      aside{contain:none}
+      #steps{height:auto;max-height:300px;flex:auto}
+      #cases{margin:8px 0}
+      #cases img{height:40px}
+      .record{padding:10px 12px}
+    }
+    @media(max-width:550px){
+      header{flex-wrap:wrap;gap:5px 20px}
+      header h1{width:100%}
+      figcaption{gap:4px;padding:6px}
+      #play{min-width:70px;font-size:14px}
+      #count{font-size:12px}
+      figcaption button{min-width:34px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Операционный стол</h1>
+    <a href="gallery.html">К героям</a>
+    <a href="index.html">В игру →</a>
+  </header>
+  <nav id="cases" aria-label="Пациенты по дням приёма"></nav>
+  <main>
+    <figure>
+      <svg id="board" viewBox="0 0 760 490" role="img" aria-label="Запись операции"></svg>
+      <figcaption>
+        <button id="play">Пуск</button>
+        <button id="prev" aria-label="Предыдущий кадр">←</button>
+        <button id="next" aria-label="Следующий кадр">→</button>
+        <input id="seek" type="range" min="0" max="0" value="0" aria-label="Кадр записи">
+        <output id="count"></output>
+      </figcaption>
+    </figure>
+    <aside>
+      <div class="record">
+        <p id="day"></p>
+        <h2 id="who"></h2>
+        <p id="reason"></p>
+        <button id="variant" hidden></button>
+      </div>
+      <nav id="steps" aria-label="Этапы операции"></nav>
+    </aside>
+  </main>
+  <p id="error" role="alert" hidden></p>
+  <svg class="plates" aria-hidden="true"><defs id="symbols"></defs></svg>
+</body>
+</html>

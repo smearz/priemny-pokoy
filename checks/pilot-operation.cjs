@@ -160,7 +160,7 @@ async function checkCancel(b){
   await p.close();result.pauseAndCancel=true;
 }
 async function isolation(b){
-  const p=await open(b),q=await open(b,original||testUrl+'&still=1'),d=new Driver(p,q);
+  const p=await open(b),q=await open(b,(original||testUrl)+'&still=1'),d=new Driver(p,q);
   await start(d);
   for(const mode of ['still','reduced']){
     if(mode==='still')await p.evaluate(()=>document.documentElement.classList.add('dachnik-off'));
@@ -179,7 +179,7 @@ async function isolation(b){
     await d.each(t=>t.evaluate(id=>{PP_TEST.startPatient(id,{seed:1});PP_TEST.skipTo('operation')},id));
     await d.wait(120);
     const s=await d.step();await d.click('tool:'+s.tool);await d.move(s.points[0]);await d.wait(120);
-    assert.equal(await p.locator('#board [data-art^="dachnik-op/"]').count(),0);
+    assert.equal(await p.locator('#board [data-art^="working/"]').count(),0);
     await compare(p,q,'patient '+id);
     result.other.push(id);
   }
